@@ -7,7 +7,7 @@ const fo=o=>o>0?'+'+o:String(o);
 const pc=(x,d=1)=>x.toFixed(d)+'%';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const TABS=[['picks','Picks'],['board','Board'],['tracker','My tickets'],['record','Record'],['tools','Tools'],['method','Method']];
+const TABS=[['picks','Picks'],['board','Board'],['odds','Odds'],['tracker','My tickets'],['record','Record'],['tools','Tools'],['method','Method']];
 const S={tab:'picks',P:null,R:null,res:{},dates:[],date:'',slip:new Set(),tickets:store.get('tickets',[]),limit:store.get('limit',0),
  f:{tier:'all',book:'all',game:'all',mk:'all',q:'',start:false,noq:false,minEdge:0,sort:'edge'},sg:{n:3,book:'any'}};
 const edge=x=>x.C-x.be;
@@ -23,7 +23,7 @@ function drawHead(){
  $('#hd').innerHTML=`<div class=brand>NBA<span>edge</span></div><nav>${TABS.map(([k,v])=>`<a data-act=tab data-k=${k} class="${S.tab===k?'on':''}">${v}${k==='tracker'&&S.tickets.some(t=>t.status==='open')?' <span class=chip>'+S.tickets.filter(t=>t.status==='open').length+'</span>':''}</a>`).join('')}</nav>
  <div class=meta><select id=ds>${S.dates.map(d=>`<option ${d===S.date?'selected':''}>${d}</option>`).join('')}</select>
  <span class="chip ${S.P.status==='valid'?'':'w'}">${esc(S.P.status)}</span><span class=chip>21+</span></div>`;
- $('#ft').innerHTML=`Model output for research, not advice, and no guarantee of any result. Prices are snapshots; confirm at the book. Same-team and same-game legs are one correlated bet. 21+ only. If gambling stops being fun, call 1-800-GAMBLER. No sportsbook is affiliated with this site and there are no promo links.`;
+ $('#ft').innerHTML=`Model output for research, not advice, and no guarantee of any result. Prices are snapshots; confirm at the book. Same-team and same-game legs are one correlated bet. 21+ only. If gambling stops being fun, call 1-800-GAMBLER. No sportsbook is affiliated with this site and there are no promo links. Odds page data comes from The Odds API.`;
 }
 
 /* ---------- pick cards ---------- */
@@ -156,10 +156,12 @@ function drawMethod(){$('#main').innerHTML=`<div class=card style="max-width:780
  <p><b>Both-clear rule.</b> Listed only if Sam and data each clear break-even by 4+ points, price between -200 and +130, sample 10+, bench players at 20+ minutes.</p>
  <p><b>Tiers.</b> High: edge 10+ and each side 2+ over break-even. Medium: 5 to 10. Hold: wait for inactives. Edges at -150 or worse and plus-money alternate rungs are shrunk by hand.</p>
  <p><b>Slip.</b> Joint chance is the product of leg chances. Books price same-game parlays with their own correlation, so the displayed price is an estimate.</p>
+ <p><b>Odds page.</b> A separate snapshot of player-prop prices at eight books from The Odds API. It is not part of the model. Difference compares the best price with the next-best price by profit per $1 staked. Consensus averages the no-vig chance over books that list both sides.</p>
  <p class=mut><b>Limits.</b> Team-level plus shot-type matchup. Player-vs-opponent history and scheme checks were not run on the first cards. Prices are snapshots.</p></div>`}
 
 /* ---------- router / events ---------- */
-function draw(){drawHead();({picks:drawPicks,board:drawBoard,tracker:drawTracker,record:drawRecord,tools:drawTools,method:drawMethod})[S.tab]();drawSlip()}
+function drawOdds(){window.NBAOdds?NBAOdds.draw($('#main')):($('#main').textContent='The odds module did not load.')}
+function draw(){document.body.classList.toggle('oddsTab',S.tab==='odds');drawHead();({picks:drawPicks,board:drawBoard,odds:drawOdds,tracker:drawTracker,record:drawRecord,tools:drawTools,method:drawMethod})[S.tab]();drawSlip()}
 function refresh(){drawHead();if(S.tab==='picks')drawPicks();else if(S.tab==='board')updTable();drawSlip()}
 function setTab(k){S.tab=k;history.replaceState(null,'','#'+k);draw();scrollTo(0,0)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=+t.dataset.id;

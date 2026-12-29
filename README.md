@@ -1,8 +1,11 @@
-# NBA picks
+# NBA Edge
 
-Static site: daily picks (`index.html`), parlay builder (`builder.html`), method (`method.html`). No build step.
+Daily NBA prop picks from a blended model (Sam The Model Man's projections, used with his permission, plus a shot-zone data model), a graded record, and a parlay builder.
 
-- Daily data: `data/YYYY-MM-DD/picks.json`; dates listed in `data/dates.json`.
-- Record: `data/record.json`. Cards built on stale data stay in the log marked excluded.
-- Local preview: `python3 -m http.server` in this folder.
-- Sam's projections are used with his permission. Keep this repo private unless that changes.
+- Open `index.html` (GitHub Pages serves it). No build step.
+- Data: `data/YYYY-MM-DD/picks.json`, dates in `data/dates.json`, record log in `data/record.json`.
+- Grading: after games finish, add `data/YYYY-MM-DD/results.json` as `{"<leg id>":"W"|"L"|"V"}`; the Record tab computes hit rates by tier, prop and price band.
+- Tickets and the daily limit are stored in the visitor's own browser only.
+- Local preview: `python3 -m http.server`.
+
+For research only. 21+. Help line: 1-800-GAMBLER.

@@ -1,26 +1,8 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>NBA picks</title><link rel=stylesheet href=style.css>
-<body><div id=h></div><main id=m>Loading</main><div id=f></div>
-<script src=common.js></script><script>
-$('#h').innerHTML=nav('i');$('#f').innerHTML=FOOT;
-(async()=>{
- const dates=await j('data/dates.json');const q=new URLSearchParams(location.search).get('d');
- const d=dates.includes(q)?q:dates[dates.length-1];
- const [P,R]=await Promise.all([j('data/'+d+'/picks.json'),j('data/record.json')]);
- const rows=t=>P.legs.filter(x=>x.tier===t).map(x=>`<tr><td><b>${esc(x.player)}</b> <span class=mut>${x.team}</span><br><span class="small mut">${x.game}</span></td>
- <td>${MK[x.market]} o${x.line}</td><td class=n>${fmtO(x.odds)}<br><span class="small mut">${x.book}</span></td>
- <td class=n>${x.S.toFixed(0)}/${x.U.toFixed(0)}/<b>${x.C.toFixed(0)}</b></td><td class=n>${x.be.toFixed(0)}</td>
- <td class="n ${x.C-x.be>=0?'pos':'neg'}">${(x.C-x.be>=0?'+':'')+(x.C-x.be).toFixed(1)}</td><td class=n>${Math.round(x.minutes)}${x.starter?'S':'B'}</td>
- <td>${x.flags.map(f=>`<span class=tag>${esc(f)}</span>`).join('')}${x.note?`<div class="small mut">${esc(x.note)}</div>`:''}</td></tr>`).join('');
- const tbl=(t,title)=>{const r=rows(t);return r?`<h2>${title}</h2><div class=card style="padding:0;overflow-x:auto"><table><tr><th>Player<th>Prop<th class=n>Price<th class=n>S/U/C %<th class=n>Break-even %<th class=n>Edge<th class=n>Min<th>Notes</tr>${r}</table></div>`:''};
- const ages=Object.entries(P.data_ages).map(([k,v])=>`<tr><td>${esc(k.replace(/_/g,' '))}<td>${esc(v)}</tr>`).join('');
- const rec=R.entries.map(e=>`<tr><td>${e.date}<td>${e.sport} ${esc(e.card)}<td>${e.counts?'<span class="tag high">counts</span>':'<span class="tag hold">excluded</span>'}<td>${Object.entries(e.results).map(([k,v])=>esc(k.replace(/_/g,' '))+' '+esc(v)).join(', ')}<td class="small mut">${esc(e.note||e.reason||'')}</tr>`).join('');
- $('#m').innerHTML=`<div class=row><h2 style="margin:0">Card for ${d}</h2><span class="tag ${P.status==='valid'?'high':'hold'}">${P.status}</span>
- <select id=ds>${dates.map(x=>`<option ${x===d?'selected':''}>${x}</option>`).join('')}</select></div>
- <div class=card><div class=small><b>Data ages (ET).</b> Check these first.</div><table>${ages}</table></div>
- ${tbl('high','High')}${tbl('medium','Medium')}${tbl('hold','Hold until inactives')}
- <p class="small mut">S = Sam's projection only, U = underlying data only, C = 50/50 blend. High = edge 10+ with S and U both over break-even by 2+. Edge = C minus break-even, in points. Open the <a href="builder.html" style="color:var(--acc)">parlay builder</a> for the full board.</p>
- <h2>Limits</h2><div class=card><ul class=small>${P.limits.map(x=>`<li>${esc(x)}`).join('')}</ul></div>
- <h2>Record</h2><div class=card style="padding:0;overflow-x:auto"><table><tr><th>Date<th>Card<th>Status<th>Results<th>Note</tr>${rec}</table></div>`;
- $('#ds').onchange=e=>location.search='?d='+e.target.value;
-})().catch(e=>{$('#m').textContent='Could not load data: '+e.message+'. Serve this folder over http (python3 -m http.server) or open it on GitHub Pages.'});
-</script>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NBA Edge: daily prop picks and parlay builder</title>
+<meta name="description" content="Daily NBA prop picks from a blended model, a graded record, and a smart parlay builder.">
+<link rel="stylesheet" href="style.css"></head>
+<body><div id="app"><header id="hd"></header><div class="wrap"><main id="main">Loading</main><aside id="slip" class="slip"></aside></div><footer id="ft"></footer></div>
+<button id="fab" class="fab" aria-label="Open slip"></button><div id="toast" class="toast"></div>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,176 @@
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const MKL={pts:'PTS',reb:'REB',ast:'AST',fg3m:'3PM'};
+const dec=o=>o>0?1+o/100:1+100/-o;
+const am=d=>d>=2?'+'+Math.round((d-1)*100):String(Math.round(-100/(d-1)));
+const fo=o=>o>0?'+'+o:String(o);
+const pc=(x,d=1)=>x.toFixed(d)+'%';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const TABS=[['picks','Picks'],['board','Board'],['tracker','My tickets'],['record','Record'],['tools','Tools'],['method','Method']];
+const S={tab:'picks',P:null,R:null,res:{},dates:[],date:'',slip:new Set(),tickets:store.get('tickets',[]),limit:store.get('limit',0),
+ f:{tier:'all',book:'all',game:'all',mk:'all',q:'',start:false,noq:false,minEdge:0,sort:'edge'},sg:{n:3,book:'any'}};
+const edge=x=>x.C-x.be;
+const byId=id=>S.P.legs.find(l=>l.id===id);
+const slipLegs=()=>[...S.slip].map(byId).filter(Boolean);
+const saveSlip=()=>store.set('slip',{date:S.date,ids:[...S.slip]});
+async function j(p,opt){const r=await fetch(p,{cache:'no-store'});if(!r.ok){if(opt)return null;throw new Error(p+' '+r.status)}return r.json()}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+function calc(legs){const d=legs.reduce((a,x)=>a*dec(x.odds),1);const f=k=>legs.reduce((a,x)=>a*x[k]/100,1);return{d,be:1/d,pj:f('C'),ps:f('S'),pu:f('U')}}
+
+/* ---------- header / footer ---------- */
+function drawHead(){
+ $('#hd').innerHTML=`<div class=brand>NBA<span>edge</span></div><nav>${TABS.map(([k,v])=>`<a data-act=tab data-k=${k} class="${S.tab===k?'on':''}">${v}${k==='tracker'&&S.tickets.some(t=>t.status==='open')?' <span class=chip>'+S.tickets.filter(t=>t.status==='open').length+'</span>':''}</a>`).join('')}</nav>
+ <div class=meta><select id=ds>${S.dates.map(d=>`<option ${d===S.date?'selected':''}>${d}</option>`).join('')}</select>
+ <span class="chip ${S.P.status==='valid'?'':'w'}">${esc(S.P.status)}</span><span class=chip>21+</span></div>`;
+ $('#ft').innerHTML=`Model output for research, not advice, and no guarantee of any result. Prices are snapshots; confirm at the book. Same-team and same-game legs are one correlated bet. 21+ only. If gambling stops being fun, call 1-800-GAMBLER. No sportsbook is affiliated with this site and there are no promo links.`;
+}
+
+/* ---------- pick cards ---------- */
+function pbar(x){return `<div class=pb title="Fill = blended chance. Tick = break-even."><i style="width:${Math.min(100,x.C)}%"></i><b style="left:${Math.min(99,x.be)}%"></b></div>`}
+function flags(x){return `<div class=fl>${x.flags.map(f=>`<span class="chip ${/question|spread/.test(f)?'w':''}">${esc(f)}</span>`).join('')}</div>`}
+function card(x){const inn=S.slip.has(x.id);return `<div class="pcard ${inn?'in':''}"><div class=ph><span class="tier ${x.tier}">${x.tier}</span><span class=gm>${x.game}</span></div>
+ <div class=pn>${esc(x.player)} <small>${x.team}</small></div>
+ <div class=pp>${MKL[x.market]} <b>over ${x.line}</b> <span class=price>${fo(x.odds)}</span> <span class=bk>${esc(x.book)}</span></div>
+ ${pbar(x)}<div class=nums>Sam <b>${x.S.toFixed(0)}</b> · Data <b>${x.U.toFixed(0)}</b> · Blend <b>${x.C.toFixed(0)}%</b> · Break-even ${x.be.toFixed(0)}% · <span class=edge>+${edge(x).toFixed(1)}</span></div>
+ <div class=nums>${Math.round(x.minutes)} min ${x.starter?'starter':'bench'} · Sam ${x.sam_proj} · Model ${x.model_proj}</div>
+ ${flags(x)}${x.note?`<div class=note>${esc(x.note)}</div>`:''}
+ <button data-act=tog data-id=${x.id} class="${inn?'':'pri'}">${inn?'Remove from slip':'Add to slip'}</button></div>`}
+function drawPicks(){
+ const L=S.P.legs,cnt=t=>L.filter(x=>x.tier===t).length;
+ const sec=(t,title)=>{const a=L.filter(x=>x.tier===t).sort((a,b)=>edge(b)-edge(a));return a.length?`<h2>${title}</h2><div class=cards>${a.map(card).join('')}</div>`:''};
+ $('#main').innerHTML=`<div class=strip><div class=stat><b>${cnt('high')}</b><span>High</span></div><div class=stat><b>${cnt('medium')}</b><span>Medium</span></div><div class=stat><b>${cnt('hold')}</b><span>Hold for inactives</span></div><div class=stat><b>${L.length}</b><span>Props on the board</span></div></div>
+ <div class=card style="margin:10px 0"><div class=sm><b>Data ages (ET).</b> ${Object.entries(S.P.data_ages).map(([k,v])=>`<span class=chip>${esc(k.replace(/_/g,' '))}: ${esc(v)}</span>`).join(' ')}</div></div>
+ ${sec('high','High')}${sec('medium','Medium')}${sec('hold','Hold until inactives')}
+ <h2>Tonight's games</h2><div class=games>${S.P.games.map(g=>`<div class=g data-act=game data-g="${g.game}"><b>${g.game}</b><span>${g.tip} ET · ${g.spread}</span><br><span>${L.filter(x=>x.game===g.game).length} props</span></div>`).join('')}</div>
+ <h2>Limits</h2><div class=card><ul class=sm style="margin:0;padding-left:18px">${S.P.limits.map(x=>`<li>${esc(x)}`).join('')}</ul></div>`;
+}
+
+/* ---------- board ---------- */
+function visible(){const f=S.f;return S.P.legs.filter(x=>(f.tier==='all'||(f.tier==='picks'?x.tier!=='board':x.tier===f.tier))&&(f.book==='all'||x.book===f.book)&&(f.game==='all'||x.game===f.game)&&(f.mk==='all'||x.market===f.mk)&&(!f.q||x.player.toLowerCase().includes(f.q))&&(!f.start||x.starter)&&(!f.noq||!x.questionable)&&edge(x)>=f.minEdge)
+ .sort((a,b)=>f.sort==='edge'?edge(b)-edge(a):f.sort==='chance'?b.C-a.C:f.sort==='price'?dec(b.odds)-dec(a.odds):a.player.localeCompare(b.player))}
+function valueMap(rows){const W=640,H=300,m={l:42,r:14,t:14,b:34};const xs=[38,66],ys=[48,80];const X=v=>m.l+(v-xs[0])/(xs[1]-xs[0])*(W-m.l-m.r),Y=v=>H-m.b-(v-ys[0])/(ys[1]-ys[0])*(H-m.t-m.b);
+ const col={high:'var(--acc)',medium:'var(--acc2)',hold:'var(--warn)',board:'var(--mut)'};
+ let s=`<svg class=map viewBox="0 0 ${W} ${H}" role=img aria-label="Blended chance versus break-even"><line x1=${X(38)} y1=${Y(38)} x2=${X(66)} y2=${Y(66)} stroke="var(--warn)" stroke-dasharray="4 4"/><text x=${X(60)} y=${Y(58)} fill="var(--warn)" font-size=11>no edge</text>`;
+ for(let v=40;v<=65;v+=5)s+=`<text x=${X(v)} y=${H-14} fill="var(--mut)" font-size=11 text-anchor=middle>${v}</text>`;for(let v=50;v<=80;v+=10)s+=`<text x=8 y=${Y(v)+4} fill="var(--mut)" font-size=11>${v}</text>`;
+ s+=`<text x=${W/2} y=${H-2} fill="var(--mut)" font-size=11 text-anchor=middle>Break-even % (price)</text><text x=52 y=12 fill="var(--mut)" font-size=11>Blended chance %</text>`;
+ rows.forEach(x=>{s+=`<circle data-act=tog data-id=${x.id} cx=${X(x.be)} cy=${Y(x.C)} r=${S.slip.has(x.id)?8:5.5} fill="${col[x.tier]}"><title>${esc(x.player)} ${MKL[x.market]} o${x.line} ${fo(x.odds)} · ${x.C.toFixed(0)}% vs ${x.be.toFixed(0)}%</title></circle>`});
+ return s+'</svg>'}
+function updTable(){const rows=visible();
+ $('#vm').innerHTML=valueMap(rows);
+ $('#tb').innerHTML=rows.map(x=>`<tr class="row ${S.slip.has(x.id)?'in':''}" data-act=tog data-id=${x.id}><td><b>${esc(x.player)}</b> <span class=mut>${x.team}</span> ${x.tier!=='board'?`<span class="tier ${x.tier}">${x.tier}</span>`:''}<br><span class="mut sm">${x.game} · ${esc(x.book)}</span></td><td>${MKL[x.market]} o${x.line}</td><td class=n>${fo(x.odds)}</td><td class=n>${x.S.toFixed(0)}</td><td class=n>${x.U.toFixed(0)}</td><td class=n><b>${x.C.toFixed(0)}</b></td><td class=n>${x.be.toFixed(0)}</td><td class="n ${edge(x)>=0?'pos':'neg'}">${edge(x)>=0?'+':''}${edge(x).toFixed(1)}</td><td class=n>${Math.round(x.minutes)}${x.starter?'S':'B'}</td><td>${x.flags.length?`<span class="chip ${x.flags.some(f=>/question|spread/.test(f))?'w':''}" title="${esc(x.flags.join(', '))}">${x.flags.length}</span>`:''}</td></tr>`).join('')||'<tr><td colspan=10 class=mut>No props match these filters.</td></tr>';
+ $('#cnt').textContent=rows.length+' props'}
+function drawBoard(){const L=S.P.legs,u=k=>[...new Set(L.map(x=>x[k]))].sort(),f=S.f,o=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+ $('#main').innerHTML=`<div class=bar><select data-f=tier><option value=all>All tiers</option><option value=picks ${f.tier==='picks'?'selected':''}>Picks only</option><option value=high ${f.tier==='high'?'selected':''}>High</option><option value=medium ${f.tier==='medium'?'selected':''}>Medium</option><option value=hold ${f.tier==='hold'?'selected':''}>Hold</option></select>
+ <select data-f=book><option value=all>All books</option>${o(u('book'),f.book)}</select><select data-f=game><option value=all>All games</option>${o(u('game'),f.game)}</select>
+ <select data-f=mk><option value=all>All props</option>${Object.entries(MKL).map(([k,v])=>`<option value=${k} ${f.mk===k?'selected':''}>${v}</option>`).join('')}</select>
+ <input data-f=q placeholder="Search player" value="${esc(f.q)}" style="width:140px"><select data-f=sort><option value=edge>Sort: edge</option><option value=chance ${f.sort==='chance'?'selected':''}>Sort: chance</option><option value=price ${f.sort==='price'?'selected':''}>Sort: price</option><option value=name ${f.sort==='name'?'selected':''}>Sort: name</option></select>
+ <label class=sm><input type=checkbox data-f=start ${f.start?'checked':''}> starters</label><label class=sm><input type=checkbox data-f=noq ${f.noq?'checked':''}> hide questionable</label>
+ <label class=sm>min edge <input type=number data-f=minEdge step=1 min=0 value=${f.minEdge} style="width:60px"></label><span class="mut sm" id=cnt></span></div>
+ <h2>Value map</h2><div id=vm></div><p class="mut sm">Above the dashed line a prop has an edge. Tap a dot to add or remove it from your slip.</p>
+ <h2>All props</h2><div class=card style="padding:0;overflow-x:auto"><table><thead><tr><th>Player<th>Prop<th class=n>Price<th class=n>Sam<th class=n>Data<th class=n>Blend<th class=n>BE<th class=n>Edge<th class=n>Min<th></tr></thead><tbody id=tb></tbody></table></div>`;
+ updTable()}
+
+/* ---------- slip ---------- */
+function suggest(kind){const{n,book}=S.sg;const books=book==='any'?[...new Set(S.P.legs.map(x=>x.book))]:[book];let best=null;
+ for(const b of books){const c=S.P.legs.filter(x=>x.book===b&&x.tier!=='hold'&&!x.questionable).sort((a,c2)=>kind==='safe'?c2.C-a.C:edge(c2)-edge(a));
+  const pick=[],g=new Set(),p=new Set();for(const x of c){if(g.has(x.game)||p.has(x.player))continue;pick.push(x);g.add(x.game);p.add(x.player);if(pick.length===n)break}
+  if(pick.length<n)continue;const k=calc(pick);const sc=kind==='safe'?k.pj:k.pj-k.be;if(!best||sc>best.sc)best={pick,sc}}
+ return best&&best.pick}
+function drawSlip(){const legs=slipLegs(),el=$('#slip');const books=[...new Set(S.P.legs.map(x=>x.book))].sort();
+ $('#fab').textContent='Slip ('+legs.length+')';
+ const sug=`<div class=sg><select data-sg=n>${[2,3,4,5].map(n=>`<option value=${n} ${S.sg.n===n?'selected':''}>${n} legs</option>`).join('')}</select><select data-sg=book><option value=any>Any book</option>${books.map(b=>`<option ${S.sg.book===b?'selected':''}>${esc(b)}</option>`).join('')}</select><button data-act=sug data-k=safe>Highest chance</button><button data-act=sug data-k=value>Best edge</button></div><div class="mut sm">Suggestions use one book, one leg per game, no questionable players.</div>`;
+ if(!legs.length){el.innerHTML=`<h3>Slip</h3><p class="mut sm">Add props from Picks or Board, or let the builder suggest a ticket.</p>${sug}`;return}
+ const c=calc(legs),books2=new Set(legs.map(x=>x.book)),gc={};legs.forEach(x=>gc[x.game]=(gc[x.game]||0)+1);
+ const w=[];if(books2.size>1)w.push('Legs sit at '+books2.size+' books ('+[...books2].join(', ')+'). A parlay needs one book.');
+ const sg=Object.entries(gc).filter(([g,n])=>n>1);if(sg.length)w.push('Same-game legs ('+sg.map(([g,n])=>g+' x'+n).join(', ')+') are one correlated bet, and books may price or refuse the combo.');
+ if(legs.some(x=>x.questionable))w.push('Includes a questionable player. Wait for inactives.');
+ if(legs.some(x=>x.flags.some(f=>/^spread/.test(f))))w.push('Includes a leg from a game with a 9+ point spread.');
+ if(legs.length>1)w.push('Per-leg edges stack, and so does model error. A big combined edge does not make the ticket safe.');
+ const e=(c.pj-c.be)*100;const units=store.get('units',1);
+ const drop=legs.length>1?legs.map(x=>{const r=legs.filter(y=>y!==x),k=calc(r);return `<tr><td>${esc(x.player.split(' ').slice(-1))} ${MKL[x.market]}<td class=n>${am(k.d)}<td class=n>${pc(k.pj*100)}<td class="n ${k.pj>=k.be?'pos':'neg'}">${((k.pj-k.be)*100).toFixed(1)}</tr>`}).join(''):'';
+ el.innerHTML=`<h3>Slip (${legs.length}) <button class=ghost data-act=clear>Clear</button></h3>
+ ${legs.map(x=>`<div class=leg><div>${esc(x.player)}<small>${MKL[x.market]} over ${x.line} · ${esc(x.book)} · ${x.game}</small></div><div>${fo(x.odds)} <button data-act=tog data-id=${x.id} class=ghost title=remove>×</button></div></div>`).join('')}
+ <div style="margin-top:8px"><div class=kv><span>Parlay price</span><b class=pos style="font-size:20px">${am(c.d)}</b></div><div class=kv><span>Break-even</span><b>${pc(c.be*100)}</b></div>
+ <div class=kv><span>Joint chance (blend)</span><b>${pc(c.pj*100)}</b></div><div class="kv mut sm"><span>Sam only / data only</span><span>${pc(c.ps*100)} / ${pc(c.pu*100)}</span></div>
+ <div class=kv><span>Edge</span><b class="${e>=0?'pos':'neg'}">${e>=0?'+':''}${e.toFixed(1)} pts</b></div><div class="kv mut sm"><span>Games / teams</span><span>${new Set(legs.map(x=>x.game)).size} / ${new Set(legs.map(x=>x.team)).size}</span></div></div>
+ <div class=in2><label class=sm>Units <input id=units type=number min=0 step=0.05 value=${units} style="width:80px"></label><span class="sm mut" id=pay></span></div>
+ <div class=in2><button class=pri data-act=save>Save ticket</button><button data-act=copy>Copy</button><button data-act=share>Share link</button></div>
+ ${w.map(t=>`<div class=warn>${esc(t)}</div>`).join('')}
+ ${drop?`<div class="mut sm" style="margin-top:8px">Without each leg</div><table class=sm><tr><th>Drop<th class=n>Price<th class=n>Joint<th class=n>Edge</tr>${drop}</table>`:''}
+ <h3 style="margin-top:14px">Suggest a ticket</h3>${sug}`;
+ const pay=()=>{const v=+$('#units').value||0;store.set('units',v);$('#pay').textContent='Profit if it hits: '+(v*(c.d-1)).toFixed(2)};pay();$('#units').oninput=pay}
+
+/* ---------- tracker ---------- */
+function tstats(){const st=S.tickets.filter(t=>t.status!=='open'&&t.status!=='void');let net=0,staked=0,won=0;
+ S.tickets.forEach(t=>{if(t.status==='won'){net+=t.units*(t.dec-1);staked+=t.units;won++}else if(t.status==='lost'){net-=t.units;staked+=t.units}});
+ return{n:S.tickets.length,settled:st.length,won,net,staked}}
+function drawTracker(){const s=tstats(),today=new Date().toISOString().slice(0,10),ts=S.tickets.filter(t=>t.date===S.date).reduce((a,t)=>a+(+t.units||0),0);
+ $('#main').innerHTML=`<div class=strip><div class=stat><b>${s.n}</b><span>Tickets</span></div><div class=stat><b>${s.settled?pc(s.won/s.settled*100,0):'n/a'}</b><span>Hit rate (${s.settled} settled)</span></div><div class=stat><b class="${s.net>=0?'pos':'neg'}">${s.net>=0?'+':''}${s.net.toFixed(2)}</b><span>Net units</span></div><div class=stat><b>${s.staked?pc(s.net/s.staked*100,0):'n/a'}</b><span>ROI on settled</span></div></div>
+ <div class=card style="margin:10px 0"><div class=in2><label class=sm>Daily limit (units, optional) <input id=lim type=number min=0 step=0.5 value=${S.limit||''} style="width:90px"></label><span class="sm ${S.limit&&ts>S.limit?'neg':'mut'}">Staked on ${S.date}: ${ts.toFixed(2)}${S.limit?' of '+S.limit:''}${S.limit&&ts>S.limit?'. Over your limit.':''}</span></div><div class="mut sm">Tickets are saved in this browser only. Log every ticket, including the losses, so the net number is honest.</div></div>
+ <h2>Tickets</h2>${S.tickets.length?[...S.tickets].reverse().map(t=>`<div class="tk ${t.status}"><div class=ph><b>${t.date} · ${t.legs.length}-leg ${t.price}</b><span class=chip>${t.status}</span></div>${t.legs.map(l=>`<div class=sm>${esc(l.player)} ${MKL[l.market]} o${l.line} ${fo(l.odds)} <span class=mut>${esc(l.book)}</span></div>`).join('')}<div class="sm mut">${t.units} unit(s) · est. chance ${pc(t.pj*100)}</div><div class=in2>${['won','lost','void','open'].map(k=>`<button data-act=set data-id=${t.id} data-k=${k} class="${t.status===k?'pri':''}">${k}</button>`).join('')}<button class=ghost data-act=del data-id=${t.id}>delete</button></div></div>`).join(''):'<p class=mut>No tickets yet. Build a slip and press Save ticket.</p>'}`;
+ $('#lim').onchange=e=>{S.limit=+e.target.value||0;store.set('limit',S.limit);drawTracker()}}
+
+/* ---------- record ---------- */
+const band=o=>o<=-150?'-150 or worse':o<=-111?'-149 to -111':o<=109?'-110 to +109':'+110 or better';
+function drawRecord(){const rows={tier:{},market:{},band:{}};let tot=0;
+ Object.entries(S.res).forEach(([d,r])=>{const p=r.__legs;if(!p)return;p.forEach(x=>{const v=r[x.id];if(v!=='W'&&v!=='L')return;tot++;[['tier',x.tier],['market',MKL[x.market]],['band',band(x.odds)]].forEach(([k,n])=>{const o=rows[k][n]=rows[k][n]||{w:0,l:0};v==='W'?o.w++:o.l++})})});
+ const tb=k=>Object.entries(rows[k]).map(([n,o])=>`<tr><td>${esc(n)}<td class=n>${o.w}-${o.l}<td class=n>${pc(o.w/(o.w+o.l)*100,0)}</tr>`).join('')||'<tr><td colspan=3 class=mut>Waiting on graded cards.</td></tr>';
+ $('#main').innerHTML=`<p class="mut sm">Every graded card is logged here. Cards built on stale data stay in the log, marked excluded, and do not count. ${tot} graded props so far.</p>
+ <div class=grid2><div class=card><h2>By tier</h2><table>${tb('tier')}</table></div><div class=card><h2>By prop</h2><table>${tb('market')}</table></div><div class=card><h2>By price band</h2><table>${tb('band')}</table></div></div>
+ <h2>Card log</h2><div class=card style="padding:0;overflow-x:auto"><table><tr><th>Date<th>Card<th>Status<th>Results<th>Note</tr>${S.R.entries.map(e=>`<tr><td>${e.date}<td>${e.sport} ${esc(e.card)}<td><span class="chip ${e.counts?'':'w'}">${e.counts?'counts':'excluded'}</span><td>${Object.entries(e.results).map(([k,v])=>esc(k.replace(/_/g,' '))+' '+esc(v)).join(', ')}<td class="mut sm">${esc(e.note||e.reason||'')}</tr>`).join('')}</table></div>
+ <p class="mut sm">${esc(S.R.tiers.note)}</p>`}
+
+/* ---------- tools ---------- */
+function drawTools(){$('#main').innerHTML=`<div class=grid2>
+ <div class=card><h2>Odds converter</h2><div class=in2><input id=t1 placeholder="American odds, e.g. -140" style="width:100%"></div><div id=t1o class="sm mut">Enter odds to see decimal, break-even and payout.</div></div>
+ <div class=card><h2>Edge check</h2><div class=in2><input id=t2a placeholder="Odds" style="width:48%"><input id=t2b placeholder="Your win %" style="width:48%"></div><div id=t2o class="sm mut">Shows expected value per 1 unit at your probability.</div></div>
+ <div class=card><h2>Parlay price</h2><div class=in2><input id=t3 placeholder="Odds separated by commas" style="width:100%"></div><div id=t3o class="sm mut">Multiplies the legs. Same-game legs may be priced differently by the book.</div></div></div>`;
+ const p=s=>parseFloat(String(s).replace('+',''));
+ $('#t1').oninput=e=>{const o=p(e.target.value);if(!o||Math.abs(o)<100){$('#t1o').textContent='Enter odds like -140 or +120.';return}const d=dec(o);$('#t1o').textContent='Decimal '+d.toFixed(3)+' · break-even '+pc(100/d)+' · risk 1 to win '+(d-1).toFixed(2)};
+ const ev=()=>{const o=p($('#t2a').value),q=p($('#t2b').value);if(!o||Math.abs(o)<100||!q){$('#t2o').textContent='Enter odds and your win probability.';return}const d=dec(o),e=q/100*(d-1)-(1-q/100);$('#t2o').textContent='Break-even '+pc(100/d)+' · edge '+(q-100/d).toFixed(1)+' pts · EV per unit '+(e>=0?'+':'')+e.toFixed(3)};$('#t2a').oninput=ev;$('#t2b').oninput=ev;
+ $('#t3').oninput=e=>{const a=e.target.value.split(',').map(p).filter(x=>x&&Math.abs(x)>=100);if(!a.length){$('#t3o').textContent='Enter two or more odds.';return}const d=a.reduce((s,o)=>s*dec(o),1);$('#t3o').textContent=a.length+' legs · price '+am(d)+' · break-even '+pc(100/d)}}
+
+function drawMethod(){$('#main').innerHTML=`<div class=card style="max-width:780px"><h2>How the numbers are made</h2>
+ <p><b>Inputs.</b> Sam The Model Man's projections (used with his permission), pbpstats totals and with/without-teammate splits, NBA.com tracking, FantasyPros defense vs position, ESPN box scores and injuries, RotoWire lineups and Presser Wire. Each card lists the age of every input. Stale inputs are refreshed first; if a refresh fails the card does not count toward the record.</p>
+ <p><b>Data side.</b> Built by shot zone and type. Points use a player's attempts and FG% by zone against what the opponent allows by zone, plus free throws. Rebounds use the opponent's shot mix by miss type times the player's rebound rate on each. Assists use the player's assist mix by zone against what the opponent allows. Minutes come from recent games, expected starters, who is out and the spread. Recent hit rates are not used in the probability.</p>
+ <p><b>Blend.</b> 50% Sam, 50% data. Points use a normal distribution, rebounds, assists and threes a negative binomial, with extra variance for bench players.</p>
+ <p><b>Both-clear rule.</b> Listed only if Sam and data each clear break-even by 4+ points, price between -200 and +130, sample 10+, bench players at 20+ minutes.</p>
+ <p><b>Tiers.</b> High: edge 10+ and each side 2+ over break-even. Medium: 5 to 10. Hold: wait for inactives. Edges at -150 or worse and plus-money alternate rungs are shrunk by hand.</p>
+ <p><b>Slip.</b> Joint chance is the product of leg chances. Books price same-game parlays with their own correlation, so the displayed price is an estimate.</p>
+ <p class=mut><b>Limits.</b> Team-level plus shot-type matchup. Player-vs-opponent history and scheme checks were not run on the first cards. Prices are snapshots.</p></div>`}
+
+/* ---------- router / events ---------- */
+function draw(){drawHead();({picks:drawPicks,board:drawBoard,tracker:drawTracker,record:drawRecord,tools:drawTools,method:drawMethod})[S.tab]();drawSlip()}
+function refresh(){drawHead();if(S.tab==='picks')drawPicks();else if(S.tab==='board')updTable();drawSlip()}
+function setTab(k){S.tab=k;history.replaceState(null,'','#'+k);draw();scrollTo(0,0)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=+t.dataset.id;
+ if(a==='tab')return setTab(t.dataset.k);
+ if(a==='tog'){S.slip.has(id)?S.slip.delete(id):S.slip.add(id);saveSlip();return refresh()}
+ if(a==='game'){S.f.game=t.dataset.g;S.f.tier='all';return setTab('board')}
+ if(a==='clear'){S.slip.clear();saveSlip();return refresh()}
+ if(a==='sug'){const r=suggest(t.dataset.k);if(!r)return toast('Not enough legs at that book for '+S.sg.n+' separate games.');S.slip=new Set(r.map(x=>x.id));saveSlip();refresh();return toast('Slip set to the '+(t.dataset.k==='safe'?'highest-chance':'best-edge')+' '+S.sg.n+'-leg ticket')}
+ if(a==='save'){const legs=slipLegs(),c=calc(legs);S.tickets.push({id:Date.now(),date:S.date,legs:legs.map(x=>({player:x.player,market:x.market,line:x.line,odds:x.odds,book:x.book,game:x.game})),price:am(c.d),dec:c.d,units:+($('#units').value)||0,pj:c.pj,status:'open'});store.set('tickets',S.tickets);drawHead();return toast('Ticket saved. Track it under My tickets.')}
+ if(a==='copy'){const legs=slipLegs(),c=calc(legs);const txt=legs.map(x=>`${x.player} ${MKL[x.market]} over ${x.line} ${fo(x.odds)} (${x.book})`).join('\n')+`\nParlay ${am(c.d)} · est. ${pc(c.pj*100)} vs break-even ${pc(c.be*100)}`;try{navigator.clipboard.writeText(txt);toast('Copied')}catch(x){toast('Copy not available here')}return}
+ if(a==='share'){const u=location.href.split('#')[0]+'#slip='+[...S.slip].join('.');try{navigator.clipboard.writeText(u);toast('Link copied')}catch(x){toast(u)}return}
+ if(a==='set'){const k=S.tickets.find(x=>x.id===id);if(k){k.status=t.dataset.k;store.set('tickets',S.tickets);drawHead();drawTracker()}return}
+ if(a==='del'){S.tickets=S.tickets.filter(x=>x.id!==id);store.set('tickets',S.tickets);drawHead();return drawTracker()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='ds'){S.date=t.value;S.slip.clear();return load(S.date)}
+ if(t.dataset.f){const k=t.dataset.f;S.f[k]=t.type==='checkbox'?t.checked:k==='minEdge'?(+t.value||0):t.value;return updTable()}
+ if(t.dataset.sg){S.sg[t.dataset.sg]=t.dataset.sg==='n'?+t.value:t.value}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f==='q'){S.f.q=t.value.toLowerCase();updTable()}});
+$('#fab').onclick=()=>$('#slip').classList.toggle('open');
+
+async function load(d){
+ S.P=await j('data/'+d+'/picks.json');S.date=d;
+ const stored=store.get('slip',null);const m=location.hash.match(/slip=([\d.]+)/);
+ const ids=m?m[1].split('.').map(Number):(stored&&stored.date===d?stored.ids:[]);S.slip=new Set(ids.filter(i=>S.P.legs.some(l=>l.id===i)));
+ draw()}
+(async()=>{try{
+ S.dates=await j('data/dates.json');S.R=await j('data/record.json');
+ for(const d of S.dates){const r=await j('data/'+d+'/results.json',true);const p=await j('data/'+d+'/picks.json',true);if(r&&p){r.__legs=p.legs;S.res[d]=r}}
+ const h=location.hash.replace('#','').split('=')[0];if(TABS.some(t=>t[0]===h))S.tab=h;
+ await load(S.dates[S.dates.length-1]);
+}catch(e){$('#main').textContent='Could not load data: '+e.message+'. Serve this folder over http (python3 -m http.server) or open the GitHub Pages link.'}})();
+})();

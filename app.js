@@ -113,13 +113,31 @@ function drawTracker(){const s=tstats(),today=new Date().toISOString().slice(0,1
 
 /* ---------- record ---------- */
 const band=o=>o<=-150?'-150 or worse':o<=-111?'-149 to -111':o<=109?'-110 to +109':'+110 or better';
-function drawRecord(){const rows={tier:{},market:{},band:{}};let tot=0;
- Object.entries(S.res).forEach(([d,r])=>{const p=r.__legs;if(!p)return;p.forEach(x=>{const v=r[x.id];if(v!=='W'&&v!=='L')return;tot++;[['tier',x.tier],['market',MKL[x.market]],['band',band(x.odds)]].forEach(([k,n])=>{const o=rows[k][n]=rows[k][n]||{w:0,l:0};v==='W'?o.w++:o.l++})})});
- const tb=k=>Object.entries(rows[k]).map(([n,o])=>`<tr><td>${esc(n)}<td class=n>${o.w}-${o.l}<td class=n>${pc(o.w/(o.w+o.l)*100,0)}</tr>`).join('')||'<tr><td colspan=3 class=mut>Waiting on graded cards.</td></tr>';
- $('#main').innerHTML=`<p class="mut sm">Every graded card is logged here. Cards built on stale data stay in the log, marked excluded, and do not count. ${tot} graded props so far.</p>
- <div class=grid2><div class=card><h2>By tier</h2><table>${tb('tier')}</table></div><div class=card><h2>By prop</h2><table>${tb('market')}</table></div><div class=card><h2>By price band</h2><table>${tb('band')}</table></div></div>
- <h2>Card log</h2><div class=card style="padding:0;overflow-x:auto"><table><tr><th>Date<th>Card<th>Status<th>Results<th>Note</tr>${S.R.entries.map(e=>`<tr><td>${e.date}<td>${e.sport} ${esc(e.card)}<td><span class="chip ${e.counts?'':'w'}">${e.counts?'counts':'excluded'}</span><td>${Object.entries(e.results).map(([k,v])=>esc(k.replace(/_/g,' '))+' '+esc(v)).join(', ')}<td class="mut sm">${esc(e.note||e.reason||'')}</tr>`).join('')}</table></div>
- <p class="mut sm">${esc(S.R.tiers.note)}</p>`}
+const gOn=(e,g)=>g.counts!==undefined?g.counts:e.counts!==false;
+const wl=(w,l,v)=>w+'-'+l+(v?'-'+v:'');
+const pct=(w,l)=>w+l?Math.round(w/(w+l)*100)+'%':'n/a';
+function drawRecord(){
+ const T={nba:[0,0],nfl_plays:[0,0],nfl_td:[0,0],sam_fav:[0,0]},tiers={},days=new Set();
+ S.R.entries.forEach(e=>(e.groups||[]).forEach(g=>{if(!gOn(e,g))return;if(T[g.cat]){T[g.cat][0]+=g.w;T[g.cat][1]+=g.l}if(g.cat==='nba'&&g.tiers)Object.entries(g.tiers).forEach(([k,v])=>{const t=tiers[k]=tiers[k]||[0,0];t[0]+=v[0];t[1]+=v[1]});if(g.cat!=='sam_fav')days.add(e.date)}));
+ const rows={market:{},band:{}};let tot=0;
+ Object.entries(S.res).forEach(([d,r])=>{const p=r.__legs;if(!p)return;p.forEach(x=>{const v=r[x.id];if(v!=='W'&&v!=='L')return;tot++;[['market',MKL[x.market]],['band',band(x.odds)]].forEach(([k,n])=>{const o=rows[k][n]=rows[k][n]||{w:0,l:0};v==='W'?o.w++:o.l++})})});
+ const nb=T.nba,sf=T.sam_fav,known=Object.values(tiers).reduce((a,t)=>a+t[0]+t[1],0);
+ const stat=(t,lab,sub)=>`<div class=stat><b>${wl(t[0],t[1])}</b><span>${lab} \u00b7 ${pct(t[0],t[1])}${sub?' \u00b7 '+sub:''}</span></div>`;
+ const tn={high:'High',medium:'Medium',medium_low:'Medium-low',low:'Low'};
+ const trs=['high','medium','medium_low','low'].filter(k=>tiers[k]).map(k=>`<tr><td>${tn[k]}<td class=n>${wl(tiers[k][0],tiers[k][1])}<td class=n>${pct(tiers[k][0],tiers[k][1])}</tr>`).join('');
+ const tb=k=>Object.entries(rows[k]).map(([n,o])=>`<tr><td>${esc(n)}<td class=n>${o.w}-${o.l}<td class=n>${pct(o.w,o.l)}</tr>`).join('');
+ const log=S.R.entries.map(e=>{const gs=e.groups||[];const sum=gs.filter(g=>g.cat!=='sam_fav'&&g.cat!=='pra').map(g=>esc(g.name)+' <b>'+wl(g.w,g.l,g.v)+'</b>'+(g.units!=null?' <span class=\"mut\">('+(g.units>=0?'+':'')+g.units+'u)</span>':'')).join('<br>')||'<span class=mut>Not graded yet</span>';
+  const ex=gs.filter(g=>g.cat==='sam_fav'||g.cat==='pra').map(g=>esc(g.name)+' '+wl(g.w,g.l,g.v)+(g.units!=null?' ('+(g.units>=0?'+':'')+g.units+'u)':'')).join(' \u00b7 ');
+  const det=gs.some(g=>g.legs)||e.note||e.lesson||ex?`<details><summary class=\"sm mut\" style=\"cursor:pointer\">Details</summary>${gs.filter(g=>g.legs).map(g=>`<div class=sm><b>${esc(g.name)}</b><ul style=\"margin:2px 0 6px;padding-left:18px\">${g.legs.map(l=>'<li>'+esc(l)).join('')}</ul></div>`).join('')}${ex?`<div class=sm>Also tracked: ${ex}</div>`:''}${e.note?`<div class=\"sm mut\">${esc(e.note)}</div>`:''}${e.lesson?`<div class=sm style=\"margin-top:4px\"><b>Takeaway:</b> ${esc(e.lesson)}</div>`:''}</details>`:'';
+  const st=e.status==='pending'?'pending':e.counts===false?'excluded':'counts';
+  return `<tr><td style=\"white-space:nowrap\">${e.date}<td>${e.sport}<td>${esc(e.card)}<td><span class=\"chip ${st==='counts'?'':'w'}\" title=\"${esc(e.reason||'')}\">${st}</span><td>${sum}${e.reason?`<div class=\"sm mut\">${esc(e.reason)}</div>`:''}${det}</tr>`}).join('');
+ $('#main').innerHTML=`<p class=\"mut sm\" style=\"max-width:780px\">${esc(S.R.history_note||'')}</p>
+ <div class=strip>${stat(nb,'NBA card props')}${stat(T.nfl_plays,'NFL plays')}${stat(T.nfl_td,'NFL anytime TD, top 3 per game')}<div class=stat><b>${days.size}</b><span>Days counted</span></div></div>
+ <div class=card style=\"margin:10px 0\"><div class=sm><b>For comparison:</b> Sam's favorites page went ${wl(sf[0],sf[1])} (${pct(sf[0],sf[1])}) on the three days I graded it. Those are his picks, not this card. That page includes unders and different lines, and it counts days when my card was excluded.</div></div>
+ <div class=grid2><div class=card><h2>NBA by tier</h2><table>${trs||'<tr><td class=mut>No tiers saved yet.</tr>'}</table><div class=\"mut sm\">Tier detail exists for ${known} of ${nb[0]+nb[1]} counted props. The early cards only saved some tiers.</div></div>
+ ${tot?`<div class=card><h2>By prop (new format)</h2><table>${tb('market')}</table></div><div class=card><h2>By price band (new format)</h2><table>${tb('band')}</table></div>`:`<div class=card><h2>By prop and price band</h2><div class=\"mut sm\">These fill in from the Dec 29 card onward, when each prop gets a graded result file.</div></div>`}</div>
+ <h2>Daily log</h2><div class=card style=\"padding:0;overflow-x:auto\"><table><tr><th>Date<th>Sport<th>Card<th>Status<th>Result</tr>${log}</table></div>
+ <p class=\"mut sm\">${esc(S.R.tiers.note)} Units are flat 1u at the prices on the card and were only logged on some days, so they are not summed. Hit rates are small samples and move a lot day to day.</p>`}
 
 /* ---------- tools ---------- */
 function drawTools(){$('#main').innerHTML=`<div class=grid2>

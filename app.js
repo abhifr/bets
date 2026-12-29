@@ -8,7 +8,7 @@ const pc=(x,d=1)=>x.toFixed(d)+'%';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const TABS=[['picks','Picks'],['board','Board'],['odds','Odds'],['tracker','My tickets'],['record','Record'],['tools','Tools'],['method','Method']];
-const S={tab:'picks',P:null,R:null,res:{},cl:{},dates:[],date:'',slip:new Set(),tickets:store.get('tickets',[]),limit:store.get('limit',0),
+const S={tab:'picks',P:null,R:null,res:{},cl:{},T:{},dates:[],date:'',slip:new Set(),tickets:store.get('tickets',[]),limit:store.get('limit',0),
  f:{tier:'all',book:'all',game:'all',mk:'all',q:'',start:false,noq:false,minEdge:0,sort:'edge'},sg:{n:3,book:'any'}};
 const edge=x=>x.C-x.be;
 const byId=id=>S.P.legs.find(l=>l.id===id);
@@ -35,7 +35,7 @@ function card(x){const inn=S.slip.has(x.id);return `<div class="pcard ${inn?'in'
  ${pbar(x)}<div class=nums>Sam <b>${x.S.toFixed(0)}</b> · Data <b>${x.U.toFixed(0)}</b> · Blend <b>${x.C.toFixed(0)}%</b> · Break-even ${x.be.toFixed(0)}% · <span class=edge>+${edge(x).toFixed(1)}</span></div>
  <div class=nums>${Math.round(x.minutes)} min ${x.starter?'starter':'bench'} · Sam ${x.sam_proj} · Model ${x.model_proj}</div>
  ${flags(x)}${x.note?`<div class=note>${esc(x.note)}</div>`:''}
- <button data-act=tog data-id=${x.id} class="${inn?'':'pri'}">${inn?'Remove from slip':'Add to slip'}</button></div>`}
+ ${S.T[x.id]?`<button data-act=tr data-id=${x.id}>Breakdown</button>`:''}<button data-act=tog data-id=${x.id} class="${inn?'':'pri'}">${inn?'Remove from slip':'Add to slip'}</button></div>`}
 function drawPicks(){
  const L=S.P.legs,cnt=t=>L.filter(x=>x.tier===t).length;
  const sec=(t,title)=>{const a=L.filter(x=>x.tier===t).sort((a,b)=>edge(b)-edge(a));return a.length?`<h2>${title}</h2><div class=cards>${a.map(card).join('')}</div>`:''};
@@ -58,7 +58,7 @@ function valueMap(rows){const W=640,H=300,m={l:42,r:14,t:14,b:34};const xs=[38,6
  return s+'</svg>'}
 function updTable(){const rows=visible();
  $('#vm').innerHTML=valueMap(rows);
- $('#tb').innerHTML=rows.map(x=>`<tr class="row ${S.slip.has(x.id)?'in':''}" data-act=tog data-id=${x.id}><td><b>${esc(x.player)}</b> <span class=mut>${x.team}</span> ${x.tier!=='board'?`<span class="tier ${x.tier}">${x.tier}</span>`:''}<br><span class="mut sm">${x.game} · ${esc(x.book)}</span></td><td>${MKL[x.market]} o${x.line}</td><td class=n>${fo(x.odds)}</td><td class=n>${x.S.toFixed(0)}</td><td class=n>${x.U.toFixed(0)}</td><td class=n><b>${x.C.toFixed(0)}</b></td><td class=n>${x.be.toFixed(0)}</td><td class="n ${edge(x)>=0?'pos':'neg'}">${edge(x)>=0?'+':''}${edge(x).toFixed(1)}</td><td class=n>${Math.round(x.minutes)}${x.starter?'S':'B'}</td><td>${x.flags.length?`<span class="chip ${x.flags.some(f=>/question|spread/.test(f))?'w':''}" title="${esc(x.flags.join(', '))}">${x.flags.length}</span>`:''}</td></tr>`).join('')||'<tr><td colspan=10 class=mut>No props match these filters.</td></tr>';
+ $('#tb').innerHTML=rows.map(x=>`<tr class="row ${S.slip.has(x.id)?'in':''}" data-act=tog data-id=${x.id}><td><b>${esc(x.player)}</b> <span class=mut>${x.team}</span> ${x.tier!=='board'?`<span class="tier ${x.tier}">${x.tier}</span>`:''}<br><span class="mut sm">${x.game} · ${esc(x.book)}</span>${S.T[x.id]?` <button data-act=tr data-id=${x.id} class="ghost sm">Breakdown</button>`:''}</td><td>${MKL[x.market]} o${x.line}</td><td class=n>${fo(x.odds)}</td><td class=n>${x.S.toFixed(0)}</td><td class=n>${x.U.toFixed(0)}</td><td class=n><b>${x.C.toFixed(0)}</b></td><td class=n>${x.be.toFixed(0)}</td><td class="n ${edge(x)>=0?'pos':'neg'}">${edge(x)>=0?'+':''}${edge(x).toFixed(1)}</td><td class=n>${Math.round(x.minutes)}${x.starter?'S':'B'}</td><td>${x.flags.length?`<span class="chip ${x.flags.some(f=>/question|spread/.test(f))?'w':''}" title="${esc(x.flags.join(', '))}">${x.flags.length}</span>`:''}</td></tr>`).join('')||'<tr><td colspan=10 class=mut>No props match these filters.</td></tr>';
  $('#cnt').textContent=rows.length+' props'}
 function drawBoard(){const L=S.P.legs,u=k=>[...new Set(L.map(x=>x[k]))].sort(),f=S.f,o=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
  $('#main').innerHTML=`<div class=bar><select data-f=tier><option value=all>All tiers</option><option value=picks ${f.tier==='picks'?'selected':''}>Picks only</option><option value=high ${f.tier==='high'?'selected':''}>High</option><option value=medium ${f.tier==='medium'?'selected':''}>Medium</option><option value=hold ${f.tier==='hold'?'selected':''}>Hold</option></select>
@@ -179,11 +179,12 @@ function drawTools(){$('#main').innerHTML=`<div class=grid2>
 
 function drawMethod(){$('#main').innerHTML=`<div class=card style="max-width:780px"><h2>How the numbers are made</h2>
  <p><b>Inputs.</b> Sam The Model Man's projections (used with his permission), pbpstats totals and with/without-teammate splits, NBA.com tracking, FantasyPros defense vs position, ESPN box scores and injuries, RotoWire lineups and Presser Wire. Each card lists the age of every input. Stale inputs are refreshed first; if a refresh fails the card does not count toward the record.</p>
- <p><b>Data side.</b> Built by shot zone and type. Points use a player's attempts and FG% by zone against what the opponent allows by zone, plus free throws. Rebounds use the opponent's shot mix by miss type times the player's rebound rate on each. Assists use the player's assist mix by zone against what the opponent allows. Minutes come from recent games, expected starters, who is out and the spread. Recent hit rates are not used in the probability.</p>
+ <p><b>Data side.</b> Built by shot zone and type. Points use a player's attempts and FG% by zone against what the opponent allows by zone, plus free throws. Rebounds use the opponent's shot mix by miss type times the player's rebound rate on each. Assists use the player's assist mix by zone against what the opponent allows. Minutes come from recent games, expected starters, who is out and the spread. Recent hit rates enter only as the capped nudge described under Hit rate.</p>
  <p><b>Blend.</b> 50% Sam, 50% data. Points use a normal distribution, rebounds, assists and threes a negative binomial, with extra variance for bench players.</p>
  <p><b>Both-clear rule.</b> Listed only if Sam and data each clear break-even by 4+ points, price between -200 and +130, sample 10+, bench players at 20+ minutes.</p>
  <p><b>Tiers.</b> High: edge 10+ and each side 2+ over break-even. Medium: 5 to 10. Hold: wait for inactives. Edges at -150 or worse and plus-money alternate rungs are shrunk by hand.</p>
  <p><b>Slip.</b> Joint chance is the product of leg chances. Books price same-game parlays with their own correlation, so the displayed price is an estimate.</p>
+ <p><b>Hit rate.</b> A prop's recent hit rate is shrunk toward the blend with a prior worth 10 games. The gap becomes a nudge of at most 3 points, and only when the matchup read (shot-zone or defense data) points the same way. A hot streak against a bad matchup gets no nudge. Each Breakdown shows the nudge and the reason, and the calibration check compares the blend with and without it.</p>
  <p><b>Odds page.</b> A separate snapshot of player-prop prices at eight books from The Odds API. It is not part of the model. Difference compares the best price with the next-best price by profit per $1 staked. Consensus averages the no-vig chance over books that list both sides.</p>
  <p class=mut><b>Limits.</b> Team-level plus shot-type matchup. Player-vs-opponent history and scheme checks were not run on the first cards. Prices are snapshots.</p></div>`}
 
@@ -194,6 +195,7 @@ function refresh(){drawHead();if(S.tab==='picks')drawPicks();else if(S.tab==='bo
 function setTab(k){S.tab=k;history.replaceState(null,'','#'+k);draw();scrollTo(0,0)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=+t.dataset.id;
  if(a==='tab')return setTab(t.dataset.k);
+ if(a==='tr'){if(window.NBATrends)NBATrends.open(byId(id),S.T[id]);return}
  if(a==='tog'){S.slip.has(id)?S.slip.delete(id):S.slip.add(id);saveSlip();return refresh()}
  if(a==='game'){S.f.game=t.dataset.g;S.f.tier='all';return setTab('board')}
  if(a==='clear'){S.slip.clear();saveSlip();return refresh()}
@@ -211,7 +213,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f==='q'){S.f
 $('#fab').onclick=()=>$('#slip').classList.toggle('open');
 
 async function load(d){
- S.P=await j('data/'+d+'/picks.json');S.date=d;
+ S.P=await j('data/'+d+'/picks.json');S.date=d;S.T=(await j('data/'+d+'/trends.json',true))||{};
  const stored=store.get('slip',null);const m=location.hash.match(/slip=([\d.]+)/);
  const ids=m?m[1].split('.').map(Number):(stored&&stored.date===d?stored.ids:[]);S.slip=new Set(ids.filter(i=>S.P.legs.some(l=>l.id===i)));
  draw()}

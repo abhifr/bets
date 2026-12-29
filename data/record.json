@@ -1,0 +1,31 @@
+{
+ "entries": [
+  {
+   "date": "2026-12-28",
+   "sport": "NFL",
+   "card": "MNF NYG@DET",
+   "counts": true,
+   "results": {
+    "plays": "2/3",
+    "td_top3_per_game": "1/3"
+   },
+   "note": "DET 17, NYG 10."
+  },
+  {
+   "date": "2026-12-28",
+   "sport": "NBA",
+   "card": "Dec 28 NBA",
+   "counts": false,
+   "reason": "Built on a pbpstats cache from Dec 21-22. Excluded from the record.",
+   "results": {
+    "high_medium": "4/5",
+    "low": "3/13",
+    "pass_list_would_have_won": "8/10",
+    "sam_favorites": "10/12"
+   }
+  }
+ ],
+ "tiers": {
+  "note": "High = edge 10+ with S and U both over breakeven by 2+; Medium = 5 to 10; Hold = wait for inactives."
+ }
+}

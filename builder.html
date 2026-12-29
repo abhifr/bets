@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Parlay builder</title><link rel=stylesheet href=style.css>
+<body><div id=h></div><main><div id=top>Loading</div><div class=grid><div><div class=row id=filters></div><div class=card style="padding:0;overflow-x:auto"><table id=t></table></div></div><div class=slip><div class=card id=slip></div></div></div></main><div id=f></div>
+<script src=common.js></script><script>
+$('#h').innerHTML=nav('b');$('#f').innerHTML=FOOT;
+let P,sel=new Set(),F={tier:'all',book:'all',game:'all',mk:'all',q:'',same:true};
+const gv=x=>x;
+function visible(){return P.legs.filter(x=>(F.tier==='all'||(F.tier==='picks'?x.tier!=='board':x.tier===F.tier))&&(F.book==='all'||x.book===F.book)&&(F.game==='all'||x.game===F.game)&&(F.mk==='all'||x.market===F.mk)&&(!F.q||x.player.toLowerCase().includes(F.q)))
+ .sort((a,b)=>(b.C-b.be)-(a.C-a.be))}
+function drawT(){
+ $('#t').innerHTML='<tr><th><th>Player<th>Prop<th class=n>Price<th class=n>C %<th class=n>Edge<th></tr>'+visible().map(x=>`<tr class="leg ${sel.has(x.id)?'sel':''}" data-id="${x.id}"><td>${sel.has(x.id)?'&#10003;':''}<td><b>${esc(x.player)}</b> <span class=mut>${x.team}</span> ${x.tier!=='board'?`<span class="tag ${x.tier}">${x.tier}</span>`:''}<br><span class="small mut">${x.game} &middot; ${x.book}</span>
+ <td>${MK[x.market]} o${x.line}<td class=n>${fmtO(x.odds)}<td class=n>${x.C.toFixed(0)}<td class="n ${x.C-x.be>=0?'pos':'neg'}">${(x.C-x.be>=0?'+':'')+(x.C-x.be).toFixed(1)}<td>${x.flags.length?'<span class=tag title="'+esc(x.flags.join(', '))+'">'+x.flags.length+' flag'+(x.flags.length>1?'s':'')+'</span>':''}</tr>`).join('');
+ document.querySelectorAll('tr.leg').forEach(r=>r.onclick=()=>{const id=+r.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);drawT();drawS()});
+}
+function calc(legs){const d=legs.reduce((a,x)=>a*dec(x.odds),1);const pj=legs.reduce((a,x)=>a*x.C/100,1);const ps=legs.reduce((a,x)=>a*x.S/100,1);const pu=legs.reduce((a,x)=>a*x.U/100,1);return {d,be:1/d,pj,ps,pu}}
+function drawS(){
+ const legs=P.legs.filter(x=>sel.has(x.id));const el=$('#slip');
+ if(!legs.length){el.innerHTML='<b>Slip</b><p class="small mut">Tap legs in the table to add them.</p>';return}
+ const c=calc(legs);const games=new Set(legs.map(x=>x.game)),books=new Set(legs.map(x=>x.book)),teams=new Set(legs.map(x=>x.team));
+ const warn=[];if(books.size>1)warn.push('Legs are at '+books.size+' different books ('+[...books].join(', ')+'). A parlay has to sit at one book; filter by book.');
+ const gc={};legs.forEach(x=>gc[x.game]=(gc[x.game]||0)+1);const sg=Object.entries(gc).filter(([g,n])=>n>1);
+ if(sg.length)warn.push('Same-game legs ('+sg.map(([g,n])=>g+' x'+n).join(', ')+') count as one correlated bet. Independent math below is a floor on joint probability for same-direction overs, and the book may price or refuse the combo differently.');
+ if(legs.some(x=>x.questionable))warn.push('Includes a questionable player. Wait for inactives.');
+ if(legs.some(x=>x.flags.some(f=>f.startsWith('spread'))))warn.push('Includes a leg from a 9+ point spread game.');
+ const edge=(c.pj-c.be)*100;if(legs.length>1)warn.push('Per-leg edges stack in a parlay, and so does model error. A large combined edge means each leg is individually thin on certainty, not that the ticket is safe.');
+ const drop=legs.length>1?legs.map(x=>{const r=legs.filter(y=>y!==x);const k=calc(r);return `<tr><td>${esc(x.player.split(' ').slice(-1))} ${MK[x.market]}<td class=n>${am(k.d)}<td class=n>${pct(k.pj*100)}<td class="n ${k.pj-k.be>=0?'pos':'neg'}">${((k.pj-k.be)*100).toFixed(1)}</tr>`}).join(''):'';
+ const u=+($('#units')?$('#units').value:1)||1;
+ el.innerHTML=`<b>Slip: ${legs.length} leg${legs.length>1?'s':''}</b>
+ <table>${legs.map(x=>`<tr><td>${esc(x.player)}<br><span class="small mut">${MK[x.market]} o${x.line} &middot; ${x.book}</span><td class=n>${fmtO(x.odds)}<td class=n><button data-r="${x.id}" title=remove>x</button></tr>`).join('')}</table>
+ <table style="margin-top:8px"><tr><td>Parlay price (product of legs)<td class=n><b>${am(c.d)}</b></tr><tr><td>Break-even<td class=n>${pct(c.be*100)}</tr>
+ <tr><td>Joint probability, blend (C)<td class=n><b>${pct(c.pj*100)}</b></tr><tr><td class=small>Sam only (S) / underlying only (U)<td class="n small">${pct(c.ps*100)} / ${pct(c.pu*100)}</tr>
+ <tr><td>Edge<td class="n ${edge>=0?'pos':'neg'}"><b>${(edge>=0?'+':'')+edge.toFixed(1)} pts</b></tr><tr><td>Distinct games / teams<td class=n>${games.size} / ${teams.size}</tr></table>
+ <div class=row><label class=small>Units <input id=units type=number min=0 step=0.05 value=${u} style="width:80px"></label><span class=small id=pay></span></div>
+ ${warn.map(w=>`<p class="small" style="color:var(--warn)">${esc(w)}</p>`).join('')}
+ ${drop?`<div class="small mut" style="margin-top:6px">Without each leg</div><table class=small><tr><th>Drop<th class=n>Price<th class=n>Joint<th class=n>Edge</tr>${drop}</table>`:''}
+ <div class=row><button id=clr>Clear</button></div>`;
+ const pay=()=>{const v=+$('#units').value||0;$('#pay').textContent='Pays '+(v*(c.d-1)).toFixed(2)+' profit on '+v+' unit(s) if it hits ('+pct(c.pj*100)+' est.)'};pay();$('#units').oninput=pay;
+ $('#clr').onclick=()=>{sel.clear();drawT();drawS()};el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{sel.delete(+b.dataset.r);drawT();drawS()});
+}
+(async()=>{
+ const dates=await j('data/dates.json');P=await j('data/'+dates[dates.length-1]+'/picks.json');
+ $('#top').innerHTML=`<div class=small mut><b>${P.date}</b> &middot; status ${P.status} &middot; board snapshot ${esc(P.data_ages.sam_board)}. Overs only. Prices move; confirm at the book.</div>`;
+ const opt=(a,v)=>[...new Set(a)].sort().map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+ $('#filters').innerHTML=`<select id=ft><option value=all>All tiers</option><option value=picks>Picks only</option><option value=high>High</option><option value=medium>Medium</option><option value=hold>Hold</option></select>
+ <select id=fb><option value=all>All books</option>${opt(P.legs.map(x=>x.book))}</select><select id=fg><option value=all>All games</option>${opt(P.legs.map(x=>x.game))}</select>
+ <select id=fm><option value=all>All props</option>${Object.entries(MK).map(([k,v])=>`<option value=${k}>${v}</option>`).join('')}</select><input id=fq placeholder="Player" style="width:120px">`;
+ [['ft','tier'],['fb','book'],['fg','game'],['fm','mk']].forEach(([i,k])=>$('#'+i).onchange=e=>{F[k]=e.target.value;drawT()});$('#fq').oninput=e=>{F.q=e.target.value.toLowerCase();drawT()};
+ drawT();drawS();
+})().catch(e=>{$('#top').textContent='Could not load data: '+e.message+'. Serve this folder over http (python3 -m http.server) or open it on GitHub Pages.'});
+</script>

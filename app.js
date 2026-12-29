@@ -8,7 +8,7 @@ const pc=(x,d=1)=>x.toFixed(d)+'%';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const TABS=[['picks','Picks'],['board','Board'],['odds','Odds'],['tracker','My tickets'],['record','Record'],['tools','Tools'],['method','Method']];
-const S={tab:'picks',P:null,R:null,res:{},dates:[],date:'',slip:new Set(),tickets:store.get('tickets',[]),limit:store.get('limit',0),
+const S={tab:'picks',P:null,R:null,res:{},cl:{},dates:[],date:'',slip:new Set(),tickets:store.get('tickets',[]),limit:store.get('limit',0),
  f:{tier:'all',book:'all',game:'all',mk:'all',q:'',start:false,noq:false,minEdge:0,sort:'edge'},sg:{n:3,book:'any'}};
 const edge=x=>x.C-x.be;
 const byId=id=>S.P.legs.find(l=>l.id===id);
@@ -134,10 +134,38 @@ function drawRecord(){
  $('#main').innerHTML=`<p class=\"mut sm\" style=\"max-width:780px\">${esc(S.R.history_note||'')}</p>
  <div class=strip>${stat(nb,'NBA card props')}${stat(T.nfl_plays,'NFL plays')}${stat(T.nfl_td,'NFL anytime TD, top 3 per game')}<div class=stat><b>${days.size}</b><span>Days counted</span></div></div>
  <div class=card style=\"margin:10px 0\"><div class=sm><b>For comparison:</b> Sam's favorites page went ${wl(sf[0],sf[1])} (${pct(sf[0],sf[1])}) on the three days I graded it. Those are his picks, not this card. That page includes unders and different lines, and it counts days when my card was excluded.</div></div>
+ ${quality()}
  <div class=grid2><div class=card><h2>NBA by tier</h2><table>${trs||'<tr><td class=mut>No tiers saved yet.</tr>'}</table><div class=\"mut sm\">Tier detail exists for ${known} of ${nb[0]+nb[1]} counted props. The early cards only saved some tiers.</div></div>
  ${tot?`<div class=card><h2>By prop (new format)</h2><table>${tb('market')}</table></div><div class=card><h2>By price band (new format)</h2><table>${tb('band')}</table></div>`:`<div class=card><h2>By prop and price band</h2><div class=\"mut sm\">These fill in from the Dec 29 card onward, when each prop gets a graded result file.</div></div>`}</div>
  <h2>Daily log</h2><div class=card style=\"padding:0;overflow-x:auto\"><table><tr><th>Date<th>Sport<th>Card<th>Status<th>Result</tr>${log}</table></div>
  <p class=\"mut sm\">${esc(S.R.tiers.note)} Units are flat 1u at the prices on the card and were only logged on some days, so they are not summed. Hit rates are small samples and move a lot day to day.</p>`}
+
+/* ---------- price and calibration checks ---------- */
+function quality(){
+ const av=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null,f1=v=>v==null?'-':(v>=0?'+':'')+v.toFixed(1),sh=a=>a.length?Math.round(100*a.filter(v=>v>0).length/a.length)+'%':'-';
+ const L=[];Object.entries(S.cl).forEach(([d,c])=>(c.__legs||[]).forEach(x=>{const g=c.legs[x.id];if(g)L.push({...g,tier:x.tier})}));
+ const bk=L.filter(g=>g.clv_book!=null).map(g=>g.clv_book),ec=L.filter(g=>g.edge_cons!=null).map(g=>g.edge_cons);
+ const cnt=k=>L.filter(g=>g.st===k).length;
+ let clv;
+ if(!L.length)clv=`<div class=card><h2>Price vs closing line</h2><div class="mut sm">Not started yet. Closing prices are pulled shortly before each tip starting with the Dec 29 card. Closing line value is the usual early test of an edge, because results alone take hundreds of bets to separate skill from luck.</div></div>`;
+ else{
+  const tr=['high','medium','hold','board'].map(t=>{const a=L.filter(g=>g.tier===t),b=a.filter(g=>g.clv_book!=null).map(g=>g.clv_book),e=a.filter(g=>g.edge_cons!=null).map(g=>g.edge_cons);return a.length?`<tr><td>${t}<td class=n>${a.length}<td class=n>${f1(av(b))}<td class=n>${f1(av(e))}</tr>`:''}).join('');
+  clv=`<div class=card><h2>Price vs closing line</h2>
+  <div class=strip><div class=stat><b>${f1(av(bk))}</b><span>Avg points vs close at same book \u00b7 n=${bk.length} \u00b7 beat it ${sh(bk)}</span></div>
+  <div class=stat><b>${f1(av(ec))}</b><span>Avg points vs closing consensus \u00b7 n=${ec.length} \u00b7 beat it ${sh(ec)}</span></div></div>
+  <table><tr><th>Tier<th class=n>Legs<th class=n>vs same book<th class=n>vs consensus</tr>${tr}</table>
+  <div class="mut sm">${L.length} legs checked: ${cnt('matched')} matched, ${cnt('line_moved')} line moved, ${cnt('no_market')} not posted at close. Positive means the price taken beat the close, in percentage points of win chance. Same-book needs that book to still post the line, so Fanatics picks are not covered. A few days of this is noise. The signal is the average staying above zero across hundreds of legs.</div></div>`}
+ const C=[];Object.values(S.res).forEach(r=>(r.__legs||[]).forEach(x=>{const v=r[x.id];if((v==='W'||v==='L')&&x.C!=null)C.push({x,y:v==='W'?1:0})}));
+ let cal;
+ if(!C.length)cal=`<div class=card><h2>Calibration</h2><div class="mut sm">Fills in after the first graded card with saved probabilities (Dec 29). When the model says 65%, about 65% of those props should hit. The Brier score below compares Sam, the data side, the blend and the break-even price on the same legs.</div></div>`;
+ else{
+  const br=k=>av(C.map(({x,y})=>{const p=(k==='be'?x.be:x[k])/100;return (p-y)*(p-y)})),base=(()=>{const m=av(C.map(c=>c.y));return m*(1-m)})();
+  const bins=[[0,50],[50,55],[55,60],[60,65],[65,70],[70,101]].map(([a,b])=>{const z=C.filter(c=>c.x.C>=a&&c.x.C<b);return z.length?`<tr><td>${b>100?a+'%+':a+'-'+b+'%'}<td class=n>${z.length}<td class=n>${av(z.map(c=>c.x.C)).toFixed(0)}%<td class=n>${Math.round(100*av(z.map(c=>c.y)))}%</tr>`:''}).join('');
+  const bs=[['Sam','S'],['Data side','U'],['Blend','C'],['Break-even price','be']].map(([n,k])=>`<tr><td>${n}<td class=n>${br(k).toFixed(3)}</tr>`).join('');
+  cal=`<div class=card><h2>Calibration</h2><table><tr><th>Blend says<th class=n>Legs<th class=n>Predicted<th class=n>Hit</tr>${bins}</table>
+  <table style="margin-top:8px"><tr><th>Brier score (lower is better)<th class=n></tr>${bs}<tr><td>Always the average hit rate<td class=n>${base.toFixed(3)}</tr></table>
+  <div class="mut sm">${C.length} graded legs${C.length<150?', too few to read much into. Legs in the same game move together, so the real sample is smaller.':'.'} A blend that beats the break-even price is the sign of an edge. A blend that does not is the sign of overconfidence.</div></div>`}
+ return `<div class=grid2>${clv}${cal}</div>`}
 
 /* ---------- tools ---------- */
 function drawTools(){$('#main').innerHTML=`<div class=grid2>
@@ -189,7 +217,7 @@ async function load(d){
  draw()}
 (async()=>{try{
  S.dates=await j('data/dates.json');S.R=await j('data/record.json');
- for(const d of S.dates){const r=await j('data/'+d+'/results.json',true);const p=await j('data/'+d+'/picks.json',true);if(r&&p){r.__legs=p.legs;S.res[d]=r}}
+ for(const d of S.dates){const r=await j('data/'+d+'/results.json',true);const p=await j('data/'+d+'/picks.json',true);if(r&&p){r.__legs=p.legs;S.res[d]=r}const c=await j('data/'+d+'/closing.json',true);if(c&&p){c.__legs=p.legs;S.cl[d]=c}}
  const h=location.hash.replace('#','').split('=')[0];if(TABS.some(t=>t[0]===h))S.tab=h;
  await load(S.dates[S.dates.length-1]);
 }catch(e){$('#main').textContent='Could not load data: '+e.message+'. Serve this folder over http (python3 -m http.server) or open the GitHub Pages link.'}})();

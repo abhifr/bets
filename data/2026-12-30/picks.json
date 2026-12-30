@@ -1,0 +1,301 @@
+{
+ "date": "2026-12-30",
+ "status": "valid",
+ "generated": "2026-12-30T11:35:00-05:00",
+ "data_ages": {
+  "sam_board": "2026-12-30 09:29 ET build, re-read 11:10 AM ET, prices unchanged since the build",
+  "pbpstats_totals_team_opp": "2026-12-30 10:50 AM ET",
+  "pbpstats_wowy": "2026-12-30 about 10:55 to 11:10 AM ET (17 key outs). No sample for Porzingis, Moody, D. Green (WAS) and Davis, Butler (GSW)",
+  "nba_tracking_fantasypros_dvp": "NBA.com tracking and play types 2026-12-30 about 11:00 AM ET. FantasyPros defense vs position not refreshed",
+  "espn_box_scores": "through 12-29 (all final)",
+  "injuries_lineups": "ESPN injuries 11:06 AM ET, RotoWire expected lineups and PresserWire game pages about 11 AM ET"
+ },
+ "limits": [
+  "Official card under the current rules: 60% Sam and 40% model blend, Sam must qualify, game-script mixture for starters, max 2 official plays per team and per player and 3 per game. Nothing cleared High. Five Medium plays and four Board legs.",
+  "Held, not recommended: all Wizards and Warriors props, because there is no with/without sample for Porzingis, Moody, D. Green (WAS) and Davis, Butler (GSW). Questionable players are held until inactives: Duren, T. Smith (DET), Bey (NOP), K. George (WAS), W. Riley, Quickley, Bittle, D. Carter, J. Brown, Shamet, Eason, Richard. Players with no games for their new team (traded) are held, including Michael Porter Jr.",
+  "Unders come only from Sam's favorites page. Bassey rebounds under is held (GSW). Paul Reed Jr. rebounds under could not be scored (no pbpstats row). Jalen Green points under 15.5 (edge 4.7), Zion Williamson points under 22.5 (edge 5.9, ESPN BET price) and Fears points under 14.5 (edge below 0) did not reach the 6-point bar.",
+  "All five official plays are points props and three are bench players. The model and Sam disagree most on Sensabaugh (Sam 15.2, model 8.8). The with/without data does not back a bigger role: his usage is 18.3 without Peterson against 23.6 with him (6 games), and he has scored 7 or 8 in two of his last three. Treat him as the least stable leg. George, Sensabaugh, Hayes and Bailey are all one UTA game script, so count them as one correlated bet.",
+  "No player-versus-opponent history check was run for this card. Prices are Sam's 9:29 AM board and were not refreshed at the books. Recheck lineups and every price near tip.",
+  "Bench legs use L5 minutes with a haircut under 20 minutes. Duren is listed Out by ESPN and questionable by RotoWire: if he sits, more minutes go to Huerter and the DET guards."
+ ],
+ "games": [
+  {
+   "game": "NOP@DET",
+   "tip": "7:00",
+   "spread": "DET -8.5"
+  },
+  {
+   "game": "WAS@TOR",
+   "tip": "7:30",
+   "spread": "TOR -7.5"
+  },
+  {
+   "game": "BOS@CHI",
+   "tip": "8:00",
+   "spread": "BOS -12.5"
+  },
+  {
+   "game": "PHI@PHX",
+   "tip": "9:00",
+   "spread": "PHX -3.5"
+  },
+  {
+   "game": "NYK@UTA",
+   "tip": "9:00",
+   "spread": "NYK -4.5"
+  },
+  {
+   "game": "HOU@GSW",
+   "tip": "10:00",
+   "spread": "HOU -7.5"
+  }
+ ],
+ "legs": [
+  {
+   "player": "Brice Sensabaugh",
+   "team": "UTA",
+   "game": "NYK@UTA",
+   "market": "pts",
+   "side": "over",
+   "line": 6.5,
+   "odds": -125,
+   "book": "Fanatics",
+   "S": 88.4,
+   "U": 65.8,
+   "C0": 82.2,
+   "C": 80.0,
+   "be": 55.6,
+   "minutes": 18.4,
+   "starter": false,
+   "questionable": false,
+   "sam_proj": 15.18,
+   "model_proj": 8.75,
+   "source": "board",
+   "tier": "medium",
+   "flags": [
+    "bench role",
+    "hit-rate nudge applied",
+    "Sam and model projections far apart"
+   ],
+   "id": 1
+  },
+  {
+   "player": "Keyonte George",
+   "team": "UTA",
+   "game": "NYK@UTA",
+   "market": "pts",
+   "side": "over",
+   "line": 19.5,
+   "odds": 122,
+   "book": "FanDuel",
+   "S": 61.8,
+   "U": 52.9,
+   "C0": 58.4,
+   "C": 55.4,
+   "be": 45.0,
+   "minutes": 34,
+   "starter": true,
+   "questionable": false,
+   "sam_proj": 23.45,
+   "model_proj": 21.45,
+   "source": "board",
+   "tier": "medium",
+   "flags": [
+    "plus-money rung (tail assumptions)",
+    "hit-rate nudge applied"
+   ],
+   "id": 2
+  },
+  {
+   "player": "Kevin Huerter",
+   "team": "DET",
+   "game": "NOP@DET",
+   "market": "pts",
+   "side": "over",
+   "line": 11.5,
+   "odds": 118,
+   "book": "DraftKings",
+   "S": 58.5,
+   "U": 52.3,
+   "C0": 56.1,
+   "C": 54.9,
+   "be": 45.9,
+   "minutes": 29.5,
+   "starter": false,
+   "questionable": false,
+   "sam_proj": 12.94,
+   "model_proj": 11.87,
+   "source": "board",
+   "tier": "medium",
+   "flags": [
+    "plus-money rung (tail assumptions)",
+    "bench role",
+    "hit-rate nudge applied"
+   ],
+   "id": 3
+  },
+  {
+   "player": "Daniss Jenkins",
+   "team": "DET",
+   "game": "NOP@DET",
+   "market": "pts",
+   "side": "over",
+   "line": 14.5,
+   "odds": -102,
+   "book": "FanDuel",
+   "S": 68.3,
+   "U": 55.5,
+   "C0": 63.5,
+   "C": 60.8,
+   "be": 50.5,
+   "minutes": 33.4,
+   "starter": true,
+   "questionable": false,
+   "sam_proj": 19.21,
+   "model_proj": 16.53,
+   "source": "board",
+   "tier": "medium",
+   "flags": [
+    "hit-rate nudge applied"
+   ],
+   "id": 4
+  },
+  {
+   "player": "Tre Jones",
+   "team": "CHI",
+   "game": "BOS@CHI",
+   "market": "pts",
+   "side": "over",
+   "line": 11.5,
+   "odds": 105,
+   "book": "Fanatics",
+   "S": 66.5,
+   "U": 53.2,
+   "C0": 61.6,
+   "C": 61.6,
+   "be": 48.8,
+   "minutes": 20,
+   "starter": false,
+   "questionable": false,
+   "sam_proj": 14.52,
+   "model_proj": 12.02,
+   "source": "board",
+   "tier": "medium",
+   "flags": [
+    "plus-money rung (tail assumptions)",
+    "bench role",
+    "spread 9+ (blowout minutes risk)"
+   ],
+   "id": 5
+  },
+  {
+   "player": "Jaxson Hayes",
+   "team": "UTA",
+   "game": "NYK@UTA",
+   "market": "pts",
+   "side": "over",
+   "line": 9.5,
+   "odds": 105,
+   "book": "Fanatics",
+   "S": 62.9,
+   "U": 54.3,
+   "C0": 59.6,
+   "C": 59.6,
+   "be": 48.8,
+   "minutes": 24.8,
+   "starter": false,
+   "questionable": false,
+   "sam_proj": 11.59,
+   "model_proj": 10.14,
+   "source": "board",
+   "tier": "board",
+   "flags": [
+    "plus-money rung (tail assumptions)",
+    "bench role",
+    "capped: 2 per team or player or 3 per game"
+   ],
+   "id": 6
+  },
+  {
+   "player": "Ace Bailey",
+   "team": "UTA",
+   "game": "NYK@UTA",
+   "market": "pts",
+   "side": "over",
+   "line": 14.5,
+   "odds": 120,
+   "book": "FanDuel",
+   "S": 64.5,
+   "U": 49.4,
+   "C0": 58.9,
+   "C": 58.9,
+   "be": 45.5,
+   "minutes": 34,
+   "starter": true,
+   "questionable": false,
+   "sam_proj": 18.32,
+   "model_proj": 15.41,
+   "source": "board",
+   "tier": "board",
+   "flags": [
+    "plus-money rung (tail assumptions)",
+    "capped: 2 per team or player or 3 per game"
+   ],
+   "id": 7
+  },
+  {
+   "player": "Derik Queen",
+   "team": "NOP",
+   "game": "NOP@DET",
+   "market": "reb",
+   "side": "over",
+   "line": 5.5,
+   "odds": 100,
+   "book": "FanDuel",
+   "S": 63.7,
+   "U": 56.2,
+   "C0": 60.8,
+   "C": 58.6,
+   "be": 50.0,
+   "minutes": 20,
+   "starter": false,
+   "questionable": false,
+   "sam_proj": 6.92,
+   "model_proj": 6.31,
+   "source": "board",
+   "tier": "board",
+   "flags": [
+    "plus-money rung (tail assumptions)",
+    "bench role",
+    "hit-rate nudge applied"
+   ],
+   "id": 8
+  },
+  {
+   "player": "Jamison Battle",
+   "team": "TOR",
+   "game": "WAS@TOR",
+   "market": "pts",
+   "side": "over",
+   "line": 9.5,
+   "odds": -105,
+   "book": "Fanatics",
+   "S": 63.4,
+   "U": 53.7,
+   "C0": 59.8,
+   "C": 59.8,
+   "be": 51.2,
+   "minutes": 20.8,
+   "starter": false,
+   "questionable": false,
+   "sam_proj": 11.69,
+   "model_proj": 10.05,
+   "source": "board",
+   "tier": "board",
+   "flags": [
+    "bench role"
+   ],
+   "id": 9
+  }
+ ]
+}

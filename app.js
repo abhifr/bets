@@ -120,7 +120,7 @@ function drawRecord(){
  const T={nba:[0,0],nfl_plays:[0,0],nfl_td:[0,0],sam_fav:[0,0]},tiers={},days=new Set();
  S.R.entries.forEach(e=>(e.groups||[]).forEach(g=>{if(!gOn(e,g))return;if(T[g.cat]){T[g.cat][0]+=g.w;T[g.cat][1]+=g.l}if(g.cat==='nba'&&g.tiers)Object.entries(g.tiers).forEach(([k,v])=>{const t=tiers[k]=tiers[k]||[0,0];t[0]+=v[0];t[1]+=v[1]});if(g.cat!=='sam_fav')days.add(e.date)}));
  const rows={market:{},band:{}};let tot=0;
- Object.entries(S.res).forEach(([d,r])=>{const p=r.__legs;if(!p)return;p.forEach(x=>{const v=r[x.id];if(v!=='W'&&v!=='L')return;tot++;[['market',MKL[x.market]],['band',band(x.odds)]].forEach(([k,n])=>{const o=rows[k][n]=rows[k][n]||{w:0,l:0};v==='W'?o.w++:o.l++})})});
+ Object.entries(S.res).forEach(([d,r])=>{const p=r.__legs;if(!p)return;p.forEach(x=>{const v=r[x.id];if(v!=='W'&&v!=='L')return;if(x.tier!=='high'&&x.tier!=='medium')return;tot++;[['market',MKL[x.market]],['band',band(x.odds)]].forEach(([k,n])=>{const o=rows[k][n]=rows[k][n]||{w:0,l:0};v==='W'?o.w++:o.l++})})});
  const nb=T.nba,sf=T.sam_fav,known=Object.values(tiers).reduce((a,t)=>a+t[0]+t[1],0);
  const stat=(t,lab,sub)=>`<div class=stat><b>${wl(t[0],t[1])}</b><span>${lab} \u00b7 ${pct(t[0],t[1])}${sub?' \u00b7 '+sub:''}</span></div>`;
  const tn={high:'High',medium:'Medium',medium_low:'Medium-low',low:'Low'};

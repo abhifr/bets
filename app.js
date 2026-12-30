@@ -9,7 +9,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const TABS=[['picks','Picks'],['board','Board'],['odds','Odds'],['tracker','My tickets'],['record','Record'],['tools','Tools'],['method','Method']];
 const S={tab:'picks',P:null,R:null,res:{},cl:{},T:{},dates:[],date:'',slip:new Set(),tickets:store.get('tickets',[]),limit:store.get('limit',0),
- f:{tier:'all',book:'all',game:'all',mk:'all',q:'',start:false,noq:false,minEdge:0,sort:'edge'},sg:{n:3,book:'any'}};
+ f:{tier:'all',book:'all',game:'all',mk:'all',q:'',start:false,noq:false,minEdge:-100,sort:'edge'},sg:{n:3,book:'any'}};
 const edge=x=>x.C-x.be;
 const byId=id=>S.P.legs.find(l=>l.id===id);
 const slipLegs=()=>[...S.slip].map(byId).filter(Boolean);
@@ -66,7 +66,7 @@ function drawBoard(){const L=S.P.legs,u=k=>[...new Set(L.map(x=>x[k]))].sort(),f
  <select data-f=mk><option value=all>All props</option>${Object.entries(MKL).map(([k,v])=>`<option value=${k} ${f.mk===k?'selected':''}>${v}</option>`).join('')}</select>
  <input data-f=q placeholder="Search player" value="${esc(f.q)}" style="width:140px"><select data-f=sort><option value=edge>Sort: edge</option><option value=chance ${f.sort==='chance'?'selected':''}>Sort: chance</option><option value=price ${f.sort==='price'?'selected':''}>Sort: price</option><option value=name ${f.sort==='name'?'selected':''}>Sort: name</option></select>
  <label class=sm><input type=checkbox data-f=start ${f.start?'checked':''}> starters</label><label class=sm><input type=checkbox data-f=noq ${f.noq?'checked':''}> hide questionable</label>
- <label class=sm>min edge <input type=number data-f=minEdge step=1 min=0 value=${f.minEdge} style="width:60px"></label><span class="mut sm" id=cnt></span></div>
+ <label class=sm>min edge <input type=number data-f=minEdge step=1 min=-100 value=${f.minEdge} style="width:60px"></label><span class="mut sm" id=cnt></span></div>
  <h2>Value map</h2><div id=vm></div><p class="mut sm">Above the dashed line a prop has an edge. Tap a dot to add or remove it from your slip.</p>
  <h2>All props</h2><div class=card style="padding:0;overflow-x:auto"><table><thead><tr><th>Player<th>Prop<th class=n>Price<th class=n>Sam<th class=n>Data<th class=n>Blend<th class=n>BE<th class=n>Edge<th class=n>Min<th></tr></thead><tbody id=tb></tbody></table></div>`;
  updTable()}

@@ -38,7 +38,7 @@ function open(leg,t){
  ${wo?`<h4>Without a teammate</h4><table class=tt><tr><th>Teammate<th class=n>Avg without<th class=n>Change<th class=n>Games</tr>${wo}</table>`:''}
  ${rankTbl(t.zones,t.zone_head||'Zone',t.opp||'Opponent')}
  ${rankTbl(t.pt,'Set up by',t.opp||'Opponent')}
- ${playTbl(t.play,t.opp||'Opponent')}
+ ${leg.market==='pts'?playTbl(t.play,t.opp||'Opponent'):''}
  ${t.zones||t.pt?'<div class="mut sm">Rank 30 means the opponent allows the largest share there, which favors him when it is where he gets his production. Green is 21 to 30, red is 1 to 10.</div>':''}
  ${t.read?`<div class=tbox>${esc(t.read)}</div>`:''}${pre}${adj}
  <div class="mut sm" style="margin-top:8px">${esc(t.src||'')}</div></div>`;

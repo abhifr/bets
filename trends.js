@@ -16,7 +16,15 @@ function chart(t,line,over){
  return s+`<line x1=0 x2=${W} y1=${Y(line)} y2=${Y(line)} stroke="var(--warn)" stroke-dasharray="4 3"/><text x=${W-4} y=${Y(line)-4} text-anchor=end font-size=10 fill="var(--warn)">line ${line}</text></svg>`}
 function rankTbl(rows,head,k){
  if(!rows||!rows.length)return '';
- return `<table class=tt><tr><th>${head}<th class=n>His share<th class=n>${esc(k)} allows<th class=n>Rank</tr>${rows.map(r=>`<tr><td>${esc(r.z)}<td class=n>${r.sh}%<td class=n>${r.opp}%<td class=n><span class="rk ${r.rk>=21?'good':r.rk<=10?'bad':''}">${r.rk}</span></tr>`).join('')}</table>`}
+ return `<table class=tt><tr><th>${head}<th class=n>His share<th class=n>${esc(k)} allows<th class=n>Rank</tr>${rows.map(r=>{const lo=r.sh<12;return `<tr${lo?' style="opacity:.45"':''}><td>${esc(r.z)}<td class=n>${r.sh}%<td class=n>${r.opp}%<td class=n><span class="rk ${lo?'':(r.rk>=21?'good':r.rk<=10?'bad':'')}">${r.rk}</span></tr>`}).join('')}</table><div class="mut sm">Grey rows are under 12% of his total and carry little weight.</div>`}
+function rebTbl(rows,k){
+ if(!rows||!rows.length)return '';
+ return `<h4>Rebounds by miss location</h4><table class=tt><tr><th>Miss location<th class=n>His rebound %<th class=n>Share of ${esc(k)} misses<th class=n>Rank</tr>${rows.map(r=>`<tr><td>${esc(r.z)}<td class=n>${r.p}%<td class=n>${r.sh}%<td class=n><span class="rk ${r.rk>=21?'good':r.rk<=10?'bad':''}">${r.rk}</span></tr>`).join('')}</table><div class="mut sm">His rebound % is the share of defensive misses from that spot he grabs while on the floor. Rank 30 means the opponent misses the largest share of its shots from there. Opponent offensive rebounding is included in the matchup factor.</div>`}
+function mxTbl(m,k){
+ if(!m)return '';
+ const TL={G:'high-assist players',B:'high-rebound players',W:'other players'};const w=m.w||[1,1,1];const p=v=>(v>=0?'+':'')+(v/10).toFixed(1)+'%';
+ const rows=[['All players against '+k,m.raw[0],w[0]],['Players like him ('+(TL[m.type]||'')+')',m.raw[1],w[1]],['His mix against their weak and strong spots',m.raw[2],w[2]]];
+ return `<h4>Matchup</h4><table class=tt><tr><th>Source<th class=n>Seen<th class=n>Weight<th class=n>Counted</tr>${rows.map(r=>`<tr><td>${esc(r[0])}<td class=n>${p(r[1])}<td class=n>${r[2]}<td class=n>${p(r[1]*r[2])}</tr>`).join('')}<tr><td><b>Matchup factor</b><td><td><td class=n><b>x${(m.M/1000).toFixed(3)}</b></tr></table><div class="mut sm">Seen is how much more or less than their usual numbers players have produced against ${esc(k)} this season, measured on game results. The weight is what held up when the same measure was tested on games it had not seen. His mix counts at half. The factor is capped at x0.82 to x1.18.</div>`}
 function playTbl(p,k){
  if(!p||!p.rows||!p.rows.length)return '';
  const d=p.f>=1?'about '+Math.round((p.f-1)*100)+'% more':'about '+Math.round((1-p.f)*100)+'% less';
@@ -33,7 +41,8 @@ function open(leg,t){
  if(!leg||!t)return;close();
  const over=leg.side!=='under',line=leg.line,L=t.log||[];
  const hits=L.filter(g=>over?g.v>line:g.v<line).length,avg=L.length?L.reduce((a,g)=>a+g.v,0)/L.length:null;
- const wo=(t.without||[]).map(w=>`<tr><td>${esc(w.p)}${w.st?` <span class="chip w">${esc(w.st)}</span>`:''}<td class=n>${w.avg.toFixed(1)}<td class=n>${w.base!=null?sg(w.avg-w.base):''}<td class=n>${w.n}${w.n<5?' <span class="chip w">small</span>':''}</tr>`).join('');
+ const GPt=(window.NBATrends&&window.NBATrends.GP&&window.NBATrends.GP[leg.team])||null;
+ const wo=(t.without||[]).map(w=>{const pr=(GPt&&w.base!=null)?Math.max(0,Math.min(1,1-w.n/GPt)):null;const bl=pr!=null?pr*w.base+(1-pr)*w.avg:w.base;return `<tr><td>${esc(w.p)}${w.st?` <span class="chip w">${esc(w.st)}</span>`:''}<td class=n>${w.avg.toFixed(1)}<td class=n>${bl!=null?bl.toFixed(1):''}<td class=n>${bl!=null?sg(w.avg-bl):''}<td class=n>${w.n}${w.n<5?' <span class="chip w">small</span>':''}</tr>`}).join('');
  const a=t.adj;
  const pw=(t.presser||[]).map(p=>`<div class=sm style="margin:4px 0"><span class=chip>${esc(p.tag||'note')}</span> ${esc(p.text)} <span class=mut>${esc(p.who||'')}${p.when?' · '+esc(p.when):''}</span></div>`).join('');
  const pre=pw?`<div class=tbox><b>PresserWire</b>${pw}</div>`:'';
@@ -43,7 +52,9 @@ function open(leg,t){
  <h3>${esc(leg.player)} <small class=mut>${esc(leg.team)} · ${esc(leg.game)}</small></h3>
  <div class=pp>${MKL[leg.market]} <b>${over?'over':'under'} ${line}</b> <span class=price>${fo(leg.odds)}</span> <span class=bk>${esc(leg.book)}</span></div>
  ${L.length?`<div class=tbox><b>${hits} of ${L.length}</b> ${over?'over':'under'} ${line} · avg ${avg.toFixed(1)} (${sg(avg-line)} vs line)</div><div style="overflow-x:auto">${chart(t,line,over)}</div>`:''}
- ${wo?`<h4>Without a teammate</h4><table class=tt><tr><th>Teammate<th class=n>Avg without<th class=n>Change<th class=n>Games</tr>${wo}</table>`:''}
+ ${wo?`<h4>Without a teammate</h4><table class=tt><tr><th>Teammate<th class=n>Avg without<th class=n>Season baseline<th class=n>Gap<th class=n>Games out</tr>${wo}</table><div class="mut sm">The baseline is his season average with the games the teammate missed already counted. Only the gap to it is new tonight, so a teammate who has been out for most of the season changes little.</div>`:''}
+ ${mxTbl(t.mx,t.opp||'Opponent')}
+ ${rebTbl(t.rz,t.opp||'Opponent')}
  ${rankTbl(t.zones,t.zone_head||'Zone',t.opp||'Opponent')}
  ${rankTbl(t.pt,'Assist type',t.opp||'Opponent')}
  ${passTbl(t.pass)}
@@ -57,6 +68,7 @@ function open(leg,t){
 function close(){const e=document.getElementById('tm');if(e)e.remove()}
 document.addEventListener('click',e=>{const t=e.target;if(t.id==='tm'||(t.closest&&t.closest('[data-tc]')))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const nzf=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
 function build(leg,B){
  const e=B.P&&B.P[leg.player];if(!e)return null;const T=leg.team,opp=(leg.game||'').split('@').filter(x=>x!==T)[0],o=B.O[opp];if(!o)return null;
  const MX={pts:0,reb:1,ast:2,fg3m:3},mk=leg.market,over=leg.side!=='under';
@@ -67,17 +79,22 @@ function build(leg,B){
  const ZN=['At rim','Short mid','Long mid','Corner 3','Above-break 3'];let rows=null,rd1='';
  if(mk==='pts'&&e.z){rows=ZN.map((z,i)=>({z,sh:e.z[i],opp:o.z[i][0],rk:o.z[i][1]}));t.zones=rows;t.zone_head='Shot zone'}
  else if(mk==='fg3m'&&e.z&&e.z[3]+e.z[4]>0){const c=Math.round(100*e.z[3]/(e.z[3]+e.z[4]));rows=[{z:'Corner 3',sh:c,opp:o.c3[0],rk:o.c3[1]},{z:'Above-break 3',sh:100-c,opp:100-o.c3[0],rk:31-o.c3[1]}];t.zones=rows;t.zone_head='3-pt zone'}
+ else if(mk==='reb'&&B.RZP&&B.RZP[nzf(leg.player)]&&B.RZT&&B.RZT[opp]){const RN=['At rim','Short mid','Long mid','Corner 3','Above-break 3'],pp=B.RZP[nzf(leg.player)],tt=B.RZT[opp];t.rz=RN.map((z,i)=>({z,p:pp[i],sh:tt[i][0],rk:tt[i][1]}))}
  else if(mk==='reb'&&e.r){t.zones=[{z:'2-pt misses',sh:e.r[0],opp:o.m[0],rk:o.m[1]},{z:'3-pt misses',sh:e.r[1],opp:100-o.m[0],rk:31-o.m[1]}];t.zone_head='Miss type'}
  else if(mk==='ast'&&e.a){rows=ZN.map((z,i)=>({z,sh:e.a[i],opp:o.a[i][0],rk:o.a[i][1]}));t.pt=rows}
  if(e.p&&e.p.length){const L=['Isolation','Trans','PnR ball','PnR roll man','Post-up','Spot-up','Handoff','Cut','Off screen','Putback','Misc'];
   const pr=e.p.filter(r=>o.pl[r[0]]).map(r=>({t:L[r[0]],sh:r[1],ppp:r[2],opp:o.pl[r[0]][0],rk:o.pl[r[0]][1],x:B.lgp[r[0]]}));
   if(pr.length){const sw=pr.reduce((a,r)=>a+r.sh,0),f=pr.reduce((a,r)=>a+r.sh*r.opp/r.x,0)/sw;pr.forEach(r=>delete r.x);t.play={rows:pr,f:Math.round(f*100)/100}}}
- if(mk==='reb'&&t.zones)rd1=ln+' rebounds '+e.r[0]+'% of defensive 2-pt misses and '+e.r[1]+'% of 3-pt misses; '+o.m[0]+'% of '+opp+' misses are 2s (rank '+o.m[1]+' of 30, 30 = most).';
- else if(rows){const fav=rows.filter(r=>r.rk>=21),pool=fav.length?fav:rows,r=pool.slice().sort((a,b)=>b.sh-a.sh)[0];
-  const what=mk==='ast'?'of his assists come from '+r.z.toLowerCase():'of his '+(mk==='fg3m'?'threes come from ':'shots come from ')+r.z.toLowerCase();
-  rd1=ln+': '+r.sh+'% '+what+'; '+opp+' allow '+r.opp+'% there (rank '+r.rk+' of 30, 30 = most).'}
- const w=t.without.slice().sort((a,b)=>Math.abs(b.avg-b.base)-Math.abs(a.avg-a.base))[0];
- const rd2=w?' Largest swing with a teammate out: '+w.p+' out, '+w.st+' '+w.avg+' against '+w.base+' with him ('+w.n+' games).':'';
+ if(mk==='reb'&&t.rz){const c=t.rz.map(r=>({r,w:r.p*r.sh})).sort((a,b)=>b.w-a.w)[0].r;rd1=ln+' gets most of his rebounds against '+opp+' from '+c.z.toLowerCase()+' misses: he grabs '+c.p+'% of those and '+c.sh+'% of '+opp+' misses come from there (rank '+c.rk+' of 30, 30 = most).'}
+ else if(mk==='reb'&&t.zones)rd1=ln+' rebounds '+e.r[0]+'% of defensive 2-pt misses and '+e.r[1]+'% of 3-pt misses; '+o.m[0]+'% of '+opp+' misses are 2s (rank '+o.m[1]+' of 30, 30 = most).';
+ else if(rows){const big=rows.filter(r=>r.sh>=12),fav=big.filter(r=>r.rk>=21).sort((a,b)=>b.sh-a.sh),tough=big.filter(r=>r.rk<=10).sort((a,b)=>b.sh-a.sh);
+  const what=r=>mk==='ast'?'of his assists come from '+r.z.toLowerCase():'of his '+(mk==='fg3m'?'threes come from ':'shots come from ')+r.z.toLowerCase();
+  if(fav.length)rd1=ln+': '+fav[0].sh+'% '+what(fav[0])+'; '+opp+' allow '+fav[0].opp+'% there (rank '+fav[0].rk+' of 30, 30 = most).';
+  else if(tough.length)rd1=ln+': '+tough[0].sh+'% '+what(tough[0])+', and '+opp+' allow only '+tough[0].opp+'% there (rank '+tough[0].rk+' of 30).';
+  else rd1=ln+': no zone that is a large part of his mix stands out as a weakness or strength for '+opp+'.'}
+ const GPb=(B.GP||{})[T];const blw=x=>{const pr=GPb?Math.max(0,Math.min(1,1-x.n/GPb)):null;return pr!=null?pr*x.base+(1-pr)*x.avg:x.base};
+ const w=t.without.slice().sort((a,b)=>Math.abs(b.avg-blw(b))-Math.abs(a.avg-blw(a)))[0];
+ const rd2=w&&Math.abs(w.avg-blw(w))>=0.05?' Largest gap with a teammate out: '+w.p+' out, '+w.st+' '+w.avg+' against a season baseline of '+blw(w).toFixed(2)+' ('+w.n+' games missed, already part of the baseline).':'';
  let rd3='';
  const PS=B.S&&B.S[leg.player];
  if(mk==='ast'&&PS){const rws=PS.r.map(r=>({p:r[0],sh:r[1],ast:r[2],fga:r[3],fg:r[4],f:r[5]||0}));
@@ -93,7 +110,9 @@ function build(leg,B){
    const best=ap.slice().sort((a,b)=>(b.sh*(b.rk>=21?1.5:1))-(a.sh*(a.rk>=21?1.5:1)))[0];
    if(best&&best.rk>=21)rd4=' '+best.sh+'% of his assists are '+best.z.toLowerCase()+'; '+opp+' allow '+best.opp+'% of theirs there (rank '+best.rk+' of 30).'}
   if(A&&A[0]>0){t.src2={ast:A[0],rows:[['Drives',A[1],A[2]],['Post touches',A[3],A[4]],['Elbow touches',A[5],A[6]],['Paint touches',A[7],A[8]]].map(r=>({n:r[0],ast:r[1],t:r[2],sh:Math.round(100*r[1]/A[0])}))}}}
- t.read=(rd1+rd2+rd3+rd4).trim();
+  let rd0='';const MXp=B.MX&&B.MX[leg.player];
+ if(MXp){const c=MXp[{pts:1,reb:2,ast:3,fg3m:4}[mk]];if(c){t.mx={type:MXp[0],raw:[c[0],c[1],c[2]],M:c[3],w:(B.MW||{})[mk==='fg3m'?'t3':mk]};const sgp=v=>(v>=0?'+':'')+(v/10).toFixed(1)+'%';rd0='Matchup factor '+(c[3]/1000).toFixed(3)+': '+opp+' have allowed '+sgp(c[0])+' to all players and '+sgp(c[1])+' more to players like him; his mix adds '+sgp(c[2])+'. '}}
+ t.read=(rd0+rd1+rd2+rd3+rd4).trim();
  const a=B.adj&&B.adj[leg.id];
  if(a){const hr=over?a[0]:1-a[0],ap=a[1]!==0;t.adj={applied:ap,pts:Math.round(a[1]*1000)/10,why:'Recent hit rate '+Math.round(hr*100)+'% '+(over?'over ':'under ')+leg.line+' over up to 10 games. Blend '+(+leg.C).toFixed(1)+'%. '+(ap?'Hit rate and matchup point the same way, so the nudge applies.':'No nudge.')}}
  t.presser=[];

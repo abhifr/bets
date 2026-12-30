@@ -26,7 +26,7 @@ function build(d){
 }
 async function load(){
  if(O.d||O.err)return;
- try{const r=await fetch('data/odds.json',{cache:'no-store'});if(!r.ok)throw new Error('odds.json '+r.status);O.d=await r.json();build(O.d)}
+ try{const r=await fetch((window.DB||'')+'data/odds.json',{cache:'no-store'});if(!r.ok)throw new Error('odds.json '+r.status);O.d=await r.json();build(O.d)}
  catch(e){O.err=e.message}
 }
 function filt(){

@@ -19,13 +19,13 @@ const mchip=x=>{if(!x.mr)return'';const r=x.mr[0],n=x.mr[1],k=Math.ceil(n/6),c=r
 const byId=id=>S.P.legs.find(l=>l.id===id);
 const slipLegs=()=>[...S.slip].map(byId).filter(Boolean);
 const saveSlip=()=>store.set('slip',{date:S.date,ids:[...S.slip]});
-async function j(p,opt){const r=await fetch(p,{cache:'no-store'});if(!r.ok){if(opt)return null;throw new Error(p+' '+r.status)}return r.json()}
+async function j(p,opt){const r=await fetch((window.DB||'')+p,{cache:'no-store'});if(!r.ok){if(opt)return null;throw new Error(p+' '+r.status)}return r.json()}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 function calc(legs){const d=legs.reduce((a,x)=>a*dec(x.odds),1);const f=k=>legs.reduce((a,x)=>a*x[k]/100,1);return{d,be:1/d,pj:f('C'),ps:f('S'),pu:f('U')}}
 
 /* ---------- header / footer ---------- */
 function drawHead(){
- $('#hd').innerHTML=`<div class=brand>NBA<span>edge</span></div><nav>${TABS.map(([k,v])=>`<a data-act=tab data-k=${k} class="${S.tab===k?'on':''}">${v}${k==='tracker'&&S.tickets.some(t=>t.status==='open')?' <span class=chip>'+S.tickets.filter(t=>t.status==='open').length+'</span>':''}</a>`).join('')}<a href="nfl/">NFL</a></nav>
+ $('#hd').innerHTML=`<div class=brand>NBA<span>edge</span></div><nav>${TABS.map(([k,v])=>`<a data-act=tab data-k=${k} class="${S.tab===k?'on':''}">${v}${k==='tracker'&&S.tickets.some(t=>t.status==='open')?' <span class=chip>'+S.tickets.filter(t=>t.status==='open').length+'</span>':''}</a>`).join('')}<a href="../nfl/">NFL</a></nav>
  <div class=meta><select id=ds>${S.dates.map(d=>`<option ${d===S.date?'selected':''}>${d}</option>`).join('')}</select>
  <span class="chip ${S.P.status==='valid'?'':'w'}">${esc(S.P.status)}</span><span class=chip>21+</span></div>`;
  $('#ft').innerHTML=`Model output for research, not advice, and no guarantee of any result. Prices are snapshots; confirm at the book. Same-team and same-game legs are one correlated bet. 21+ only. If gambling stops being fun, call 1-800-GAMBLER. No sportsbook is affiliated with this site and there are no promo links. Odds page data comes from The Odds API.`;

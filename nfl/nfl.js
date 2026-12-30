@@ -18,7 +18,7 @@ const kick=g=>{try{return new Date(g.kick).toLocaleString([],{weekday:'short',mo
 
 function drawHead(){
  const st=S.P?S.P.status:'no slate yet';
- $('#hd').innerHTML=`<div class=brand>NFL<span>edge</span></div><nav>${TABS.map(([k,v])=>`<a data-k=${k} class="${S.tab===k?'on':''}">${v}</a>`).join('')}<a href="../">NBA</a></nav>
+ $('#hd').innerHTML=`<div class=brand>NFL<span>edge</span></div><nav>${TABS.map(([k,v])=>`<a data-k=${k} class="${S.tab===k?'on':''}">${v}</a>`).join('')}<a href="../nba/">NBA</a></nav>
  <div class=meta>${S.weeks.length?`<select id=ws>${S.weeks.map(w=>`<option value="${esc(w.id)}" ${S.wk&&w.id===S.wk.id?'selected':''}>${esc(w.label)}</option>`).join('')}</select>`:''}<span class="chip ${S.P&&S.P.status==='valid'?'':'w'}">${esc(st)}</span><span class=chip>21+</span></div>`;
  $('#ft').innerHTML='Model output for research, not advice, and no guarantee of any result. Prices are snapshots from DraftKings; confirm at the book. Same-team and same-game legs are one correlated bet. 21+ only. If gambling stops being fun, call 1-800-GAMBLER. No sportsbook is affiliated with this site and there are no promo links.';
 }

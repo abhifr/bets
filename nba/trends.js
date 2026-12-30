@@ -121,12 +121,12 @@ function build(leg,B){
  if(MXp){const c=MXp[{pts:1,reb:2,ast:3,fg3m:4}[mk]];if(c){const lab={pts:'points',reb:'rebound',ast:'assist',fg3m:'three-point'}[mk];t.mx={type:((mk==='ast'||mk==='reb')&&MXp[5]!=null)?'A'+MXp[5]:MXp[0],raw:[c[0],c[1],c[2]],M:c[3],w:(B.MW||{})[mk==='fg3m'?'t3':mk],rk:leg.mr||null,mk,lab};const sgp=v=>(v>=0?'+':'')+(v/10).toFixed(1)+'%';rd0='Matchup factor '+(c[3]/1000).toFixed(3)+': '+opp+' have allowed '+sgp(c[0])+' to all players and '+sgp(c[1])+' more to players like him; his mix adds '+sgp(c[2])+'. '+(leg.mr?'Ranks #'+leg.mr[0]+' of '+leg.mr[1]+' for '+lab+' matchups tonight. ':'')}}
  if(B.H&&B.H[leg.player]&&leg.hv){t.hist=B.H[leg.player];t.hv=leg.hv}
  let rdH='';if(leg.hv&&leg.hv[0]>=3){const ov=leg.side!=='under';rdH=' History against '+opp+': '+leg.hv[1]+' of the last '+leg.hv[0]+' meetings went '+(ov?'over ':'under ')+leg.line+', averaging '+leg.hv[4]+' in '+leg.hv[5]+' minutes (context only, not counted in the blend).'}
- t.read=(rd0+rd1+rd2+rd3+rd4+rdH).trim();
+ t.rd0=rd0.trim();t.rdH=rdH.trim();t.read=(rd0+rd1+rd2+rd3+rd4+rdH).trim();
  if(!t.read)t.read='No matchup read for him: his sample with this team is too small for the zone and matchup tables, so only the Sam and model projections apply.';
  const a=B.adj&&B.adj[leg.id];
  if(a){const hr=over?a[0]:1-a[0],ap=a[1]!==0;t.adj={applied:ap,pts:Math.round(a[1]*1000)/10,why:'Recent hit rate '+Math.round(hr*100)+'% '+(over?'over ':'under ')+leg.line+' over up to 10 games. Blend '+(+leg.C).toFixed(1)+'%. '+(ap?'Hit rate and matchup point the same way, so the nudge applies.':'No nudge.')}}
  t.presser=[];
- t.src='pbpstats totals and WOWY (pulled 10:50 to 11:10 AM ET Dec 30), NBA.com play types (11 AM), ESPN box scores through 12-29. Without-teammate figures are usage (or reb per 36); n is games the teammate missed. Built from the per-player data file; no PresserWire notes were posted at 11 AM.';
+ t.src='pbpstats totals and WOWY (10:50 to 11:10 AM ET Dec 30), NBA.com play types and tracking (11 AM), ESPN box scores through 12-29. Injuries and expected lineups re-read 3:20 PM ET and PresserWire game pages read 3:35 PM ET (their notes are 1 to 3 days old, none posted today). Without-teammate figures are usage (or reb per 36); n is games the teammate missed.';
  return t}
 window.NBATrends={open,close,build};
 })();

@@ -23,6 +23,8 @@ function open(leg,t){
  const hits=L.filter(g=>over?g.v>line:g.v<line).length,avg=L.length?L.reduce((a,g)=>a+g.v,0)/L.length:null;
  const wo=(t.without||[]).map(w=>`<tr><td>${esc(w.p)}${w.st?` <span class="chip w">${esc(w.st)}</span>`:''}<td class=n>${w.avg.toFixed(1)}<td class=n>${w.base!=null?sg(w.avg-w.base):''}<td class=n>${w.n}${w.n<5?' <span class="chip w">small</span>':''}</tr>`).join('');
  const a=t.adj;
+ const pw=(t.presser||[]).map(p=>`<div class=sm style="margin:4px 0"><span class=chip>${esc(p.tag||'note')}</span> ${esc(p.text)} <span class=mut>${esc(p.who||'')}${p.when?' · '+esc(p.when):''}</span></div>`).join('');
+ const pre=pw?`<div class=tbox><b>PresserWire</b>${pw}</div>`:'';
  const adj=a?`<div class=tbox><b>Hit-rate nudge: ${a.applied?sg(a.pts):'none'}</b> <span class="mut sm">${esc(a.why||'')}</span></div>`:'';
  const el=document.createElement('div');el.className='tm';el.id='tm';
  el.innerHTML=`<div class=tmc role=dialog aria-modal=true><button class="ghost tmx" data-tc=1>Close</button>
@@ -33,7 +35,7 @@ function open(leg,t){
  ${rankTbl(t.zones,t.zone_head||'Zone',t.opp||'Opponent')}
  ${rankTbl(t.pt,'Set up by',t.opp||'Opponent')}
  ${t.zones||t.pt?'<div class="mut sm">Rank 30 means the opponent allows the largest share there, which favors him when it is where he gets his production. Green is 21 to 30, red is 1 to 10.</div>':''}
- ${t.read?`<div class=tbox>${esc(t.read)}</div>`:''}${adj}
+ ${t.read?`<div class=tbox>${esc(t.read)}</div>`:''}${pre}${adj}
  <div class="mut sm" style="margin-top:8px">${esc(t.src||'')}</div></div>`;
  document.body.appendChild(el)}
 function close(){const e=document.getElementById('tm');if(e)e.remove()}

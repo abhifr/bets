@@ -26,6 +26,9 @@ function passTbl(p){
  const ch=f=>f===1?' <span class="chip w">out</span>':f===2?' <span class="chip w">questionable</span>':'';
  const ex=p.rows.filter(r=>r.f).reduce((a,r)=>a+r.sh,0);
  return `<h4>Who he sets up</h4><table class=tt><tr><th>Teammate<th class=n>His passes<th class=n>AST/g<th class=n>FGA/g<th class=n>FG%</tr>${p.rows.map(r=>`<tr><td>${esc(r.p)}${ch(r.f)}<td class=n>${r.sh}%<td class=n>${r.ast.toFixed(1)}<td class=n>${r.fga.toFixed(1)}<td class=n>${r.fg}%</tr>`).join('')}</table><div class="mut sm">NBA.com passing tracking. His passes: share of his passes that go to each teammate. AST/g and FGA/g: assists and shots the teammate gets off his passes per game, with the teammate's FG% on them. He makes ${p.pass} passes and gets ${p.ast} assists per game on ${p.fga} shots created.${ex?` ${ex}% of his passes go to the listed teammates who are out or questionable tonight.`:''}</div>`}
+function srcTbl(s){
+ if(!s||!s.rows||!s.rows.length)return '';
+ return `<h4>How he gets the ball</h4><table class=tt><tr><th>Touch type<th class=n>Touches/g<th class=n>His AST/g<th class=n>Share of his AST</tr>${s.rows.map(r=>`<tr><td>${esc(r.n)}<td class=n>${r.t.toFixed(1)}<td class=n>${r.ast.toFixed(1)}<td class=n>${r.sh}%</tr>`).join('')}</table><div class="mut sm">NBA.com tracking, per game: assists that came on a possession where he drove, or got a post, elbow or paint touch first. The touch types overlap, so the shares do not add to 100. He averages ${s.ast} assists per game.</div>`}
 function open(leg,t){
  if(!leg||!t)return;close();
  const over=leg.side!=='under',line=leg.line,L=t.log||[];
@@ -44,6 +47,8 @@ function open(leg,t){
  ${rankTbl(t.zones,t.zone_head||'Zone',t.opp||'Opponent')}
  ${rankTbl(t.pt,'Assist type',t.opp||'Opponent')}
  ${passTbl(t.pass)}
+ ${t.ap?rankTbl(t.ap,'Assist profile',t.opp||'Opponent')+`<div class="mut sm">From ESPN play-by-play, ${t.apn} of his assists this season. His share is how his assists split. The opponent column is the share of assisted baskets they have allowed. Transition means the basket came within 8 seconds of the possession starting: my approximation, not Synergy tagging.</div>`:''}
+ ${srcTbl(t.src2)}
  ${leg.market==='pts'?playTbl(t.play,t.opp||'Opponent'):''}
  ${t.zones||t.pt?'<div class="mut sm">Rank 30 means the opponent allows the largest share there, which favors him when it is where he gets his production. Green is 21 to 30, red is 1 to 10.</div>':''}
  ${t.read?`<div class=tbox>${esc(t.read)}</div>`:''}${pre}${adj}
@@ -81,7 +86,14 @@ function build(leg,B){
    const ou=rws.filter(r=>r.f===1),qs=rws.filter(r=>r.f===2);
    if(ou.length)rd3+=' Out tonight: '+ou.map(r=>r.p+' ('+r.sh+'%)').join(', ')+'.';
    if(qs.length)rd3+=' Questionable: '+qs.map(r=>r.p+' ('+r.sh+'%)').join(', ')+'.'}}
- t.read=(rd1+rd2+rd3).trim();
+ let rd4='';
+ if(mk==='ast'){const X=B.X&&B.X[leg.player],ot=B.OT&&B.OT[opp],A=B.A&&B.A[leg.player];
+  if(X&&ot){const ap=[];if(X[1]!=null)ap.push({z:'Transition',sh:X[1],opp:ot.t[0],rk:ot.t[1]});
+   ap.push({z:'Assists on threes',sh:X[2],opp:ot['3'][0],rk:ot['3'][1]},{z:'At the rim (layups, dunks, cuts)',sh:X[3],opp:ot.r[0],rk:ot.r[1]},{z:'On jumpers',sh:X[4],opp:ot.m[0],rk:ot.m[1]});t.ap=ap;t.apn=X[0];
+   const best=ap.slice().sort((a,b)=>(b.sh*(b.rk>=21?1.5:1))-(a.sh*(a.rk>=21?1.5:1)))[0];
+   if(best&&best.rk>=21)rd4=' '+best.sh+'% of his assists are '+best.z.toLowerCase()+'; '+opp+' allow '+best.opp+'% of theirs there (rank '+best.rk+' of 30).'}
+  if(A&&A[0]>0){t.src2={ast:A[0],rows:[['Drives',A[1],A[2]],['Post touches',A[3],A[4]],['Elbow touches',A[5],A[6]],['Paint touches',A[7],A[8]]].map(r=>({n:r[0],ast:r[1],t:r[2],sh:Math.round(100*r[1]/A[0])}))}}}
+ t.read=(rd1+rd2+rd3+rd4).trim();
  const a=B.adj&&B.adj[leg.id];
  if(a){const hr=over?a[0]:1-a[0],ap=a[1]!==0;t.adj={applied:ap,pts:Math.round(a[1]*1000)/10,why:'Recent hit rate '+Math.round(hr*100)+'% '+(over?'over ':'under ')+leg.line+' over up to 10 games. Blend '+(+leg.C).toFixed(1)+'%. '+(ap?'Hit rate and matchup point the same way, so the nudge applies.':'No nudge.')}}
  t.presser=[];

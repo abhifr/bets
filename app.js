@@ -213,7 +213,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f==='q'){S.f
 $('#fab').onclick=()=>$('#slip').classList.toggle('open');
 
 async function load(d){
- S.P=await j('data/'+d+'/picks.json');S.date=d;S.T=(await j('data/'+d+'/trends.json',true))||{};
+ S.P=await j('data/'+d+'/picks.json');S.date=d;S.T=(await j('data/'+d+'/trends.json',true))||{};{const B=await j('data/'+d+'/bd.json',true);if(B&&window.NBATrends&&NBATrends.build)S.P.legs.forEach(x=>{if(!S.T[x.id]){try{const t=NBATrends.build(x,B);if(t)S.T[x.id]=t}catch(e){}}})}
  const stored=store.get('slip',null);const m=location.hash.match(/slip=([\d.]+)/);
  const ids=m?m[1].split('.').map(Number):(stored&&stored.date===d?stored.ids:[]);S.slip=new Set(ids.filter(i=>S.P.legs.some(l=>l.id===i)));
  draw()}

@@ -46,5 +46,32 @@ function open(leg,t){
 function close(){const e=document.getElementById('tm');if(e)e.remove()}
 document.addEventListener('click',e=>{const t=e.target;if(t.id==='tm'||(t.closest&&t.closest('[data-tc]')))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-window.NBATrends={open,close};
+function build(leg,B){
+ const e=B.P&&B.P[leg.player];if(!e)return null;const T=leg.team,opp=(leg.game||'').split('@').filter(x=>x!==T)[0],o=B.O[opp];if(!o)return null;
+ const MX={pts:0,reb:1,ast:2,fg3m:3},mk=leg.market,over=leg.side!=='under';
+ const gl=B.G[T]||[],lv=(e.l&&e.l[MX[mk]])||[],log=[];lv.forEach((v,i)=>{if(v!=null&&gl[i])log.push({d:gl[i][0],o:gl[i][1],v})});
+ const t={log,opp},ln=leg.player.replace(/ (Jr\.?|Sr\.?|II|III|IV)$/,'').split(' ').pop();
+ const tmo=(B.Tm[T]||{}).out||[],wk=mk==='reb'?'r':'u',stn=wk==='r'?'reb per 36':'usage';
+ t.without=((e.w&&e.w[wk])||[]).map(r=>({p:tmo[r[0]],st:stn,avg:r[2],base:r[1],n:r[3]}));
+ const ZN=['At rim','Short mid','Long mid','Corner 3','Above-break 3'];let rows=null,rd1='';
+ if(mk==='pts'&&e.z){rows=ZN.map((z,i)=>({z,sh:e.z[i],opp:o.z[i][0],rk:o.z[i][1]}));t.zones=rows;t.zone_head='Shot zone'}
+ else if(mk==='fg3m'&&e.z&&e.z[3]+e.z[4]>0){const c=Math.round(100*e.z[3]/(e.z[3]+e.z[4]));rows=[{z:'Corner 3',sh:c,opp:o.c3[0],rk:o.c3[1]},{z:'Above-break 3',sh:100-c,opp:100-o.c3[0],rk:31-o.c3[1]}];t.zones=rows;t.zone_head='3-pt zone'}
+ else if(mk==='reb'&&e.r){t.zones=[{z:'2-pt misses',sh:e.r[0],opp:o.m[0],rk:o.m[1]},{z:'3-pt misses',sh:e.r[1],opp:100-o.m[0],rk:31-o.m[1]}];t.zone_head='Miss type'}
+ else if(mk==='ast'&&e.a){rows=ZN.map((z,i)=>({z,sh:e.a[i],opp:o.a[i][0],rk:o.a[i][1]}));t.pt=rows}
+ if(e.p&&e.p.length){const L=['Isolation','Trans','PnR ball','PnR roll man','Post-up','Spot-up','Handoff','Cut','Off screen','Putback','Misc'];
+  const pr=e.p.filter(r=>o.pl[r[0]]).map(r=>({t:L[r[0]],sh:r[1],ppp:r[2],opp:o.pl[r[0]][0],rk:o.pl[r[0]][1],x:B.lgp[r[0]]}));
+  if(pr.length){const sw=pr.reduce((a,r)=>a+r.sh,0),f=pr.reduce((a,r)=>a+r.sh*r.opp/r.x,0)/sw;pr.forEach(r=>delete r.x);t.play={rows:pr,f:Math.round(f*100)/100}}}
+ if(mk==='reb'&&t.zones)rd1=ln+' rebounds '+e.r[0]+'% of defensive 2-pt misses and '+e.r[1]+'% of 3-pt misses; '+o.m[0]+'% of '+opp+' misses are 2s (rank '+o.m[1]+' of 30, 30 = most).';
+ else if(rows){const fav=rows.filter(r=>r.rk>=21),pool=fav.length?fav:rows,r=pool.slice().sort((a,b)=>b.sh-a.sh)[0];
+  const what=mk==='ast'?'of his assists come from '+r.z.toLowerCase():'of his '+(mk==='fg3m'?'threes come from ':'shots come from ')+r.z.toLowerCase();
+  rd1=ln+': '+r.sh+'% '+what+'; '+opp+' allow '+r.opp+'% there (rank '+r.rk+' of 30, 30 = most).'}
+ const w=t.without.slice().sort((a,b)=>Math.abs(b.avg-b.base)-Math.abs(a.avg-a.base))[0];
+ const rd2=w?' Largest swing with a teammate out: '+w.p+' out, '+w.st+' '+w.avg+' against '+w.base+' with him ('+w.n+' games).':'';
+ t.read=(rd1+rd2).trim();
+ const a=B.adj&&B.adj[leg.id];
+ if(a){const hr=over?a[0]:1-a[0],ap=a[1]!==0;t.adj={applied:ap,pts:Math.round(a[1]*1000)/10,why:'Recent hit rate '+Math.round(hr*100)+'% '+(over?'over ':'under ')+leg.line+' over up to 10 games. Blend '+(+leg.C).toFixed(1)+'%. '+(ap?'Hit rate and matchup point the same way, so the nudge applies.':'No nudge.')}}
+ t.presser=[];
+ t.src='pbpstats totals and WOWY (pulled 10:50 to 11:10 AM ET Dec 30), NBA.com play types (11 AM), ESPN box scores through 12-29. Without-teammate figures are usage (or reb per 36); n is games the teammate missed. Built from the per-player data file; no PresserWire notes were posted at 11 AM.';
+ return t}
+window.NBATrends={open,close,build};
 })();

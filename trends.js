@@ -21,6 +21,11 @@ function playTbl(p,k){
  if(!p||!p.rows||!p.rows.length)return '';
  const d=p.f>=1?'about '+Math.round((p.f-1)*100)+'% more':'about '+Math.round((1-p.f)*100)+'% less';
  return `<h4>Play types</h4><table class=tt><tr><th>Play type<th class=n>His share<th class=n>His PPP<th class=n>${esc(k)} allows<th class=n>Rank</tr>${p.rows.map(r=>`<tr><td>${esc(r.t)}<td class=n>${r.sh}%<td class=n>${r.ppp.toFixed(2)}<td class=n>${r.opp.toFixed(2)}<td class=n><span class="rk ${r.rk>=21?'good':r.rk<=10?'bad':''}">${r.rk}</span></tr>`).join('')}</table><div class="mut sm">Points per possession by NBA.com play type. Rank 30 means the opponent allows the most points per possession on that play type. Weighted by his play mix, ${esc(k)} allows ${d} than the league average (factor ${p.f.toFixed(2)}).</div>`}
+function passTbl(p){
+ if(!p||!p.rows||!p.rows.length)return '';
+ const ch=f=>f===1?' <span class="chip w">out</span>':f===2?' <span class="chip w">questionable</span>':'';
+ const ex=p.rows.filter(r=>r.f).reduce((a,r)=>a+r.sh,0);
+ return `<h4>Who he sets up</h4><table class=tt><tr><th>Teammate<th class=n>His passes<th class=n>AST/g<th class=n>FGA/g<th class=n>FG%</tr>${p.rows.map(r=>`<tr><td>${esc(r.p)}${ch(r.f)}<td class=n>${r.sh}%<td class=n>${r.ast.toFixed(1)}<td class=n>${r.fga.toFixed(1)}<td class=n>${r.fg}%</tr>`).join('')}</table><div class="mut sm">NBA.com passing tracking. His passes: share of his passes that go to each teammate. AST/g and FGA/g: assists and shots the teammate gets off his passes per game, with the teammate's FG% on them. He makes ${p.pass} passes and gets ${p.ast} assists per game on ${p.fga} shots created.${ex?` ${ex}% of his passes go to the listed teammates who are out or questionable tonight.`:''}</div>`}
 function open(leg,t){
  if(!leg||!t)return;close();
  const over=leg.side!=='under',line=leg.line,L=t.log||[];
@@ -37,7 +42,8 @@ function open(leg,t){
  ${L.length?`<div class=tbox><b>${hits} of ${L.length}</b> ${over?'over':'under'} ${line} · avg ${avg.toFixed(1)} (${sg(avg-line)} vs line)</div><div style="overflow-x:auto">${chart(t,line,over)}</div>`:''}
  ${wo?`<h4>Without a teammate</h4><table class=tt><tr><th>Teammate<th class=n>Avg without<th class=n>Change<th class=n>Games</tr>${wo}</table>`:''}
  ${rankTbl(t.zones,t.zone_head||'Zone',t.opp||'Opponent')}
- ${rankTbl(t.pt,'Set up by',t.opp||'Opponent')}
+ ${rankTbl(t.pt,'Assist type',t.opp||'Opponent')}
+ ${passTbl(t.pass)}
  ${leg.market==='pts'?playTbl(t.play,t.opp||'Opponent'):''}
  ${t.zones||t.pt?'<div class="mut sm">Rank 30 means the opponent allows the largest share there, which favors him when it is where he gets his production. Green is 21 to 30, red is 1 to 10.</div>':''}
  ${t.read?`<div class=tbox>${esc(t.read)}</div>`:''}${pre}${adj}
@@ -67,7 +73,15 @@ function build(leg,B){
   rd1=ln+': '+r.sh+'% '+what+'; '+opp+' allow '+r.opp+'% there (rank '+r.rk+' of 30, 30 = most).'}
  const w=t.without.slice().sort((a,b)=>Math.abs(b.avg-b.base)-Math.abs(a.avg-a.base))[0];
  const rd2=w?' Largest swing with a teammate out: '+w.p+' out, '+w.st+' '+w.avg+' against '+w.base+' with him ('+w.n+' games).':'';
- t.read=(rd1+rd2).trim();
+ let rd3='';
+ const PS=B.S&&B.S[leg.player];
+ if(mk==='ast'&&PS){const rws=PS.r.map(r=>({p:r[0],sh:r[1],ast:r[2],fga:r[3],fg:r[4],f:r[5]||0}));
+  if(rws.length){t.pass={rows:rws,pass:PS.t[0],ast:PS.t[1],fga:PS.t[2]};
+   rd3=' Top target: '+rws[0].p+' ('+rws[0].sh+'% of his passes, '+rws[0].ast+' AST/g, '+rws[0].fg+' FG%).';
+   const ou=rws.filter(r=>r.f===1),qs=rws.filter(r=>r.f===2);
+   if(ou.length)rd3+=' Out tonight: '+ou.map(r=>r.p+' ('+r.sh+'%)').join(', ')+'.';
+   if(qs.length)rd3+=' Questionable: '+qs.map(r=>r.p+' ('+r.sh+'%)').join(', ')+'.'}}
+ t.read=(rd1+rd2+rd3).trim();
  const a=B.adj&&B.adj[leg.id];
  if(a){const hr=over?a[0]:1-a[0],ap=a[1]!==0;t.adj={applied:ap,pts:Math.round(a[1]*1000)/10,why:'Recent hit rate '+Math.round(hr*100)+'% '+(over?'over ':'under ')+leg.line+' over up to 10 games. Blend '+(+leg.C).toFixed(1)+'%. '+(ap?'Hit rate and matchup point the same way, so the nudge applies.':'No nudge.')}}
  t.presser=[];

@@ -11,12 +11,13 @@
   "injuries_lineups": "ESPN injuries 11:06 AM ET, RotoWire expected lineups and PresserWire game pages about 11 AM ET"
  },
  "limits": [
-  "Official card under the current rules: 60% Sam and 40% model blend, Sam must qualify, game-script mixture for starters, max 2 official plays per team and per player and 3 per game. Nothing cleared High. Five Medium plays and four Board legs.",
-  "Held, not recommended: all Wizards and Warriors props, because there is no with/without sample for Porzingis, Moody, D. Green (WAS) and Davis, Butler (GSW). Questionable players are held until inactives: Duren, T. Smith (DET), Bey (NOP), K. George (WAS), W. Riley, Quickley, Bittle, D. Carter, J. Brown, Shamet, Eason, Richard. Players with no games for their new team (traded) are held, including Michael Porter Jr.",
-  "Unders come only from Sam's favorites page. Bassey rebounds under is held (GSW). Paul Reed Jr. rebounds under could not be scored (no pbpstats row). Jalen Green points under 15.5 (edge 4.7), Zion Williamson points under 22.5 (edge 5.9, ESPN BET price) and Fears points under 14.5 (edge below 0) did not reach the 6-point bar.",
-  "All five official plays are points props and three are bench players. The model and Sam disagree most on Sensabaugh (Sam 15.2, model 8.8). The with/without data does not back a bigger role: his usage is 18.3 without Peterson against 23.6 with him (6 games), and he has scored 7 or 8 in two of his last three. Treat him as the least stable leg. George, Sensabaugh, Hayes and Bailey are all one UTA game script, so count them as one correlated bet.",
-  "No player-versus-opponent history check was run for this card. Prices are Sam's 9:29 AM board and were not refreshed at the books. Recheck lineups and every price near tip.",
-  "Bench legs use L5 minutes with a haircut under 20 minutes. Duren is listed Out by ESPN and questionable by RotoWire: if he sits, more minutes go to Huerter and the DET guards."
+  "Official card under the current rules: 60% Sam and 40% model blend, Sam must qualify, max 2 official plays per team and per player and 3 per game. Nothing cleared High. Five Medium plays. This is the 11:30 AM rerun with two changes: the starter blowout weight now scales with the spread (35% times spread over 7, kept between 15% and 55%) instead of a flat 35%, and Washington and Golden State are scored instead of held.",
+  "The official plays came out the same as the first run. The scaling is a first-pass calibration and is not backtested.",
+  "Teams with no with/without data (Porzingis, Moody, D. Green out for WAS; Davis, Butler out for GSW) are scored with no teammate-out adjustment and capped at Board, because minutes for the players left are probably understated. Only one leg from those teams reached the Board: Bassey rebounds under 9.5. He had 13, 13 and 12 rebounds in his three 29 to 30 minute games and the model assumes 19.5 minutes, so treat that leg as the weakest on the card.",
+  "Questionable players are held until inactives: Duren, T. Smith (DET), Bey (NOP), K. George (WAS), W. Riley, Quickley, Bittle, D. Carter, J. Brown, Shamet, Eason, Richard. Players with no games for their new team (traded) are held, including Michael Porter Jr. Paul Reed Jr. rebounds under could not be scored (no pbpstats row). Fears points under 14.5 does not clear. No assist or three-point prop cleared the bar.",
+  "Three unders are on the Board from Sam's favorites page: Bassey (above), Jalen Green points under 15.5 and Zion Williamson points under 22.5 (ESPN BET price, not one of your books).",
+  "All five official plays are points props and three are bench players. The model and Sam disagree most on Sensabaugh (Sam 15.2, model 8.8). The with/without data does not back a bigger role: his usage is 18.3 without Peterson against 23.6 with him (6 games), and he has scored 7 or 8 in two of his last three. Treat him as the least stable official leg. George, Sensabaugh, Hayes and Bailey are all one UTA game script, so count them as one correlated bet.",
+  "No player-versus-opponent history check was run for this card. Prices are Sam's 9:29 AM board and were not refreshed at the books. Recheck lineups and every price near tip. Duren is listed Out by ESPN and questionable by RotoWire: if he sits, more minutes go to Huerter and the DET guards."
  ],
  "games": [
   {
@@ -296,6 +297,88 @@
     "bench role"
    ],
    "id": 9
+  },
+  {
+   "player": "Charles Bassey",
+   "team": "GSW",
+   "game": "HOU@GSW",
+   "market": "reb",
+   "side": "under",
+   "line": 9.5,
+   "odds": -137,
+   "book": "DraftKings",
+   "S": 80.5,
+   "U": 89.4,
+   "C0": 84.4,
+   "C": 84.4,
+   "be": 57.8,
+   "minutes": 19.5,
+   "starter": true,
+   "questionable": false,
+   "sam_proj": 7.8,
+   "model_proj": 6.59,
+   "source": "favorites",
+   "tier": "board",
+   "flags": [
+    "no teammate-out adjustment (Davis, Butler new to GSW, no sample)",
+    "minutes uncertain: model assumes 19.5",
+    "capped at Board for no with/without data"
+   ],
+   "id": 10
+  },
+  {
+   "player": "Jalen Green",
+   "team": "NOP",
+   "game": "NOP@DET",
+   "market": "pts",
+   "side": "under",
+   "line": 15.5,
+   "odds": -136,
+   "book": "FanDuel",
+   "S": 69.2,
+   "U": 63.1,
+   "C0": 66.8,
+   "C": 63.8,
+   "be": 57.6,
+   "minutes": 29.6,
+   "starter": true,
+   "questionable": false,
+   "sam_proj": 13.7,
+   "model_proj": 14.73,
+   "source": "favorites",
+   "tier": "board",
+   "flags": [
+    "price -136",
+    "hit-rate nudge applied"
+   ],
+   "id": 11
+  },
+  {
+   "player": "Zion Williamson",
+   "team": "NOP",
+   "game": "NOP@DET",
+   "market": "pts",
+   "side": "under",
+   "line": 22.5,
+   "odds": -125,
+   "book": "ESPN BET",
+   "S": 66.1,
+   "U": 61.0,
+   "C0": 64.1,
+   "C": 62.7,
+   "be": 55.6,
+   "minutes": 34,
+   "starter": true,
+   "questionable": false,
+   "sam_proj": 21.0,
+   "model_proj": 22.06,
+   "source": "favorites",
+   "tier": "board",
+   "flags": [
+    "ESPN BET price (not one of your books)",
+    "hit-rate nudge applied"
+   ],
+   "id": 12
   }
  ]
 }

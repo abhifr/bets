@@ -17,6 +17,10 @@ function chart(t,line,over){
 function rankTbl(rows,head,k){
  if(!rows||!rows.length)return '';
  return `<table class=tt><tr><th>${head}<th class=n>His share<th class=n>${esc(k)} allows<th class=n>Rank</tr>${rows.map(r=>`<tr><td>${esc(r.z)}<td class=n>${r.sh}%<td class=n>${r.opp}%<td class=n><span class="rk ${r.rk>=21?'good':r.rk<=10?'bad':''}">${r.rk}</span></tr>`).join('')}</table>`}
+function playTbl(p,k){
+ if(!p||!p.rows||!p.rows.length)return '';
+ const d=p.f>=1?'about '+Math.round((p.f-1)*100)+'% more':'about '+Math.round((1-p.f)*100)+'% less';
+ return `<h4>Play types</h4><table class=tt><tr><th>Play type<th class=n>His share<th class=n>His PPP<th class=n>${esc(k)} allows<th class=n>Rank</tr>${p.rows.map(r=>`<tr><td>${esc(r.t)}<td class=n>${r.sh}%<td class=n>${r.ppp.toFixed(2)}<td class=n>${r.opp.toFixed(2)}<td class=n><span class="rk ${r.rk>=21?'good':r.rk<=10?'bad':''}">${r.rk}</span></tr>`).join('')}</table><div class="mut sm">Points per possession by NBA.com play type. Rank 30 means the opponent allows the most points per possession on that play type. Weighted by his play mix, ${esc(k)} allows ${d} than the league average (factor ${p.f.toFixed(2)}).</div>`}
 function open(leg,t){
  if(!leg||!t)return;close();
  const over=leg.side!=='under',line=leg.line,L=t.log||[];
@@ -34,6 +38,7 @@ function open(leg,t){
  ${wo?`<h4>Without a teammate</h4><table class=tt><tr><th>Teammate<th class=n>Avg without<th class=n>Change<th class=n>Games</tr>${wo}</table>`:''}
  ${rankTbl(t.zones,t.zone_head||'Zone',t.opp||'Opponent')}
  ${rankTbl(t.pt,'Set up by',t.opp||'Opponent')}
+ ${playTbl(t.play,t.opp||'Opponent')}
  ${t.zones||t.pt?'<div class="mut sm">Rank 30 means the opponent allows the largest share there, which favors him when it is where he gets his production. Green is 21 to 30, red is 1 to 10.</div>':''}
  ${t.read?`<div class=tbox>${esc(t.read)}</div>`:''}${pre}${adj}
  <div class="mut sm" style="margin-top:8px">${esc(t.src||'')}</div></div>`;

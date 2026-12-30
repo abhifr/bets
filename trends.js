@@ -14,6 +14,12 @@ function chart(t,line,over){
   <text x=${x+bw/2} y=${base+14} text-anchor=middle font-size=10 fill="var(--mut)">${esc(g.d)}</text>
   <text x=${x+bw/2} y=${base+26} text-anchor=middle font-size=10 fill="var(--mut)">${esc(g.o)}</text>`});
  return s+`<line x1=0 x2=${W} y1=${Y(line)} y2=${Y(line)} stroke="var(--warn)" stroke-dasharray="4 3"/><text x=${W-4} y=${Y(line)-4} text-anchor=end font-size=10 fill="var(--warn)">line ${line}</text></svg>`}
+function histTbl(h,leg,t){
+ if(!h||!h.length)return '';
+ const ix={pts:2,reb:3,ast:4,fg3m:5}[leg.market],ov=leg.side!=='under',ln=leg.line,hv=t.hv;
+ const rows=h.slice().reverse().map(r=>{const v=r[ix],hit=ov?v>ln:v<ln;return `<tr><td>${esc(r[0])}${r[6]?' <span class="chip">playoffs</span>':''}<td class=n>${r[1]}<td class="n ${hit?'pos':'neg'}">${v}</tr>`}).join('');
+ const sum=hv?`<div class="sm" style="margin:6px 0"><b>${hv[1]} of ${hv[0]}</b> last meetings ${ov?'over':'under'} ${ln} · ${hv[3]} of ${hv[2]} in all meetings with 10+ minutes</div>`:'';
+ return `<h4>History against ${esc(t.opp||'them')}</h4>${sum}<table class=tt><tr><th>Date<th class=n>Min<th class=n>${esc(MKL[leg.market])}</tr>${rows}</table><div class="mut sm">Any season, playoffs included, games with 10+ minutes, latest 10. On about 15,000 past meetings, once the team's overall effect and his own level that season are removed, his last 7 meetings explain almost none of the next one (slope 0.01 to 0.04). It is shown for context and is not counted in the blend.</div>`}
 function rankTbl(rows,head,k){
  if(!rows||!rows.length)return '';
  return `<table class=tt><tr><th>${head}<th class=n>His share<th class=n>${esc(k)} allows<th class=n>Rank</tr>${rows.map(r=>{const lo=r.sh<12;return `<tr${lo?' style="opacity:.45"':''}><td>${esc(r.z)}<td class=n>${r.sh}%<td class=n>${r.opp}%<td class=n><span class="rk ${lo?'':(r.rk>=21?'good':r.rk<=10?'bad':'')}">${r.rk}</span></tr>`}).join('')}</table><div class="mut sm">Grey rows are under 12% of his total and carry little weight.</div>`}
@@ -54,6 +60,7 @@ function open(leg,t){
  ${L.length?`<div class=tbox><b>${hits} of ${L.length}</b> ${over?'over':'under'} ${line} · avg ${avg.toFixed(1)} (${sg(avg-line)} vs line)</div><div style="overflow-x:auto">${chart(t,line,over)}</div>`:''}
  ${wo?`<h4>Without a teammate</h4><table class=tt><tr><th>Teammate<th class=n>Avg without<th class=n>Season baseline<th class=n>Gap<th class=n>Games out</tr>${wo}</table><div class="mut sm">The baseline is his season average with the games the teammate missed already counted. Only the gap to it is new tonight, so a teammate who has been out for most of the season changes little.</div>`:''}
  ${mxTbl(t.mx,t.opp||'Opponent')}
+ ${histTbl(t.hist,leg,t)}
  ${rebTbl(t.rz,t.opp||'Opponent')}
  ${rankTbl(t.zones,t.zone_head||'Zone',t.opp||'Opponent')}
  ${rankTbl(t.pt,'Assist type',t.opp||'Opponent')}
@@ -112,7 +119,9 @@ function build(leg,B){
   if(A&&A[0]>0){t.src2={ast:A[0],rows:[['Drives',A[1],A[2]],['Post touches',A[3],A[4]],['Elbow touches',A[5],A[6]],['Paint touches',A[7],A[8]]].map(r=>({n:r[0],ast:r[1],t:r[2],sh:Math.round(100*r[1]/A[0])}))}}}
   let rd0='';const MXp=B.MX&&B.MX[leg.player];
  if(MXp){const c=MXp[{pts:1,reb:2,ast:3,fg3m:4}[mk]];if(c){const lab={pts:'points',reb:'rebound',ast:'assist',fg3m:'three-point'}[mk];t.mx={type:MXp[0],raw:[c[0],c[1],c[2]],M:c[3],w:(B.MW||{})[mk==='fg3m'?'t3':mk],rk:leg.mr||null,mk,lab};const sgp=v=>(v>=0?'+':'')+(v/10).toFixed(1)+'%';rd0='Matchup factor '+(c[3]/1000).toFixed(3)+': '+opp+' have allowed '+sgp(c[0])+' to all players and '+sgp(c[1])+' more to players like him; his mix adds '+sgp(c[2])+'. '+(leg.mr?'Ranks #'+leg.mr[0]+' of '+leg.mr[1]+' for '+lab+' matchups tonight. ':'')}}
- t.read=(rd0+rd1+rd2+rd3+rd4).trim();
+ if(B.H&&B.H[leg.player]&&leg.hv){t.hist=B.H[leg.player];t.hv=leg.hv}
+ let rdH='';if(leg.hv&&leg.hv[0]>=3){const ov=leg.side!=='under';rdH=' History against '+opp+': '+leg.hv[1]+' of the last '+leg.hv[0]+' meetings went '+(ov?'over ':'under ')+leg.line+', averaging '+leg.hv[4]+' in '+leg.hv[5]+' minutes (context only, not counted in the blend).'}
+ t.read=(rd0+rd1+rd2+rd3+rd4+rdH).trim();
  if(!t.read)t.read='No matchup read for him: his sample with this team is too small for the zone and matchup tables, so only the Sam and model projections apply.';
  const a=B.adj&&B.adj[leg.id];
  if(a){const hr=over?a[0]:1-a[0],ap=a[1]!==0;t.adj={applied:ap,pts:Math.round(a[1]*1000)/10,why:'Recent hit rate '+Math.round(hr*100)+'% '+(over?'over ':'under ')+leg.line+' over up to 10 games. Blend '+(+leg.C).toFixed(1)+'%. '+(ap?'Hit rate and matchup point the same way, so the nudge applies.':'No nudge.')}}

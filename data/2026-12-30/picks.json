@@ -19,7 +19,8 @@
   "All five official plays are points props and three are bench players. The model and Sam disagree most on Sensabaugh (Sam 15.2, model 8.8). The with/without data does not back a bigger role: his usage is 18.3 without Peterson against 23.6 with him (6 games), and he has scored 7 or 8 in two of his last three. Treat him as the least stable official leg. George, Sensabaugh, Hayes and Bailey are all one UTA game script, so count them as one correlated bet.",
   "No player-versus-opponent history check was run for this card. Prices are Sam's 9:29 AM board and were not refreshed at the books. Recheck lineups and every price near tip. Duren is listed Out by ESPN and questionable by RotoWire: if he sits, more minutes go to Huerter and the DET guards.",
   "The Board tab now lists every scored prop (522), ranked by edge. Props flagged 'does not qualify' fail the Sam gate, the model gate or the 6-point edge bar and are there for reference only. Props from questionable players that would otherwise qualify sit under Hold. Players with no games for their new team are not scored.",
-  "Dec 30 1:30 PM model v2 (matchup rebuilt). Opponent effect is now measured on game results: for each opponent, how much more or less than their usual numbers players have produced against it this season (points, rebounds, assists, threes), with weights tested on games the measure had not seen (all players: 0.75 pts, 0.69 reb, 0.68 ast, 0.48 3PM; players like him: 0.25, 0.20, 0, 0.20). His shot, assist or rebound mix against the opponent's zone weaknesses counts at half weight. It replaces the old zone-ratio factor, which was shrunk by a flat 0.5. Rebounds now use his rebound % by miss location. Assists also keep the transition factor and the teammate-out adjustment. Teammate-out effects are measured against his season baseline, so long-term absences already in his numbers add little. Matchup factors run about x0.92 to x1.09 on this slate. One change to the official card: Derik Queen rebounds over 5.5 (+100, bench) now qualifies as Medium."
+  "Dec 30 1:30 PM model v2 (matchup rebuilt). Opponent effect is now measured on game results: for each opponent, how much more or less than their usual numbers players have produced against it this season (points, rebounds, assists, threes), with weights tested on games the measure had not seen (all players: 0.75 pts, 0.69 reb, 0.68 ast, 0.48 3PM; players like him: 0.25, 0.20, 0, 0.20). His shot, assist or rebound mix against the opponent's zone weaknesses counts at half weight. It replaces the old zone-ratio factor, which was shrunk by a flat 0.5. Rebounds now use his rebound % by miss location. Assists also keep the transition factor and the teammate-out adjustment. Teammate-out effects are measured against his season baseline, so long-term absences already in his numbers add little. Matchup factors run about x0.92 to x1.09 on this slate. One change to the official card: Derik Queen rebounds over 5.5 (+100, bench) now qualifies as Medium.",
+  "Dec 30 2:30 PM matchup ranks. Each prop shows its matchup rank among tonight's players with a prop in the same stat (1 is easiest), and among players of his type; the Board filters to the easiest or hardest 5, 10 or 15 and sorts by it. Three-point matchups now use his corner versus above-break split against what each opponent allows (volume and above-break shooting, shrunk toward average, half weight). Box scores cannot test that split, so it is structural. The change moved three-point blended chances by 0.07 points on average (max 0.4) and changed no tier."
  ],
  "games": [
   {
@@ -82,7 +83,14 @@
     "model v2: matchup x0.950"
    ],
    "id": 1,
-   "matchup": 0.95
+   "matchup": 0.95,
+   "mr": [
+    73,
+    80,
+    26,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Keyonte George",
@@ -111,7 +119,14 @@
     "model v2: matchup x0.926"
    ],
    "id": 2,
-   "matchup": 0.926
+   "matchup": 0.926,
+   "mr": [
+    80,
+    80,
+    35,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Kevin Huerter",
@@ -141,7 +156,14 @@
     "model v2: matchup x1.022"
    ],
    "id": 3,
-   "matchup": 1.022
+   "matchup": 1.022,
+   "mr": [
+    19,
+    80,
+    16,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Daniss Jenkins",
@@ -169,7 +191,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 4,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    12,
+    80,
+    10,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Tre Jones",
@@ -199,7 +228,14 @@
     "model v2: matchup x0.932"
    ],
    "id": 5,
-   "matchup": 0.932
+   "matchup": 0.932,
+   "mr": [
+    77,
+    80,
+    32,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jaxson Hayes",
@@ -230,7 +266,14 @@
     "model v2: matchup x0.947"
    ],
    "id": 6,
-   "matchup": 0.947
+   "matchup": 0.947,
+   "mr": [
+    74,
+    80,
+    17,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Ace Bailey",
@@ -260,7 +303,14 @@
     "model v2: matchup x0.950"
    ],
    "id": 7,
-   "matchup": 0.95
+   "matchup": 0.95,
+   "mr": [
+    72,
+    80,
+    25,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Derik Queen",
@@ -290,7 +340,14 @@
     "model v2: matchup x1.045"
    ],
    "id": 8,
-   "matchup": 1.045
+   "matchup": 1.045,
+   "mr": [
+    12,
+    72,
+    3,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jamison Battle",
@@ -318,7 +375,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 9,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    32,
+    80,
+    8,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Charles Bassey",
@@ -348,7 +412,14 @@
     "model v2: matchup x0.958"
    ],
    "id": 10,
-   "matchup": 0.958
+   "matchup": 0.958,
+   "mr": [
+    68,
+    72,
+    19,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jalen Green",
@@ -378,7 +449,14 @@
     "model v2: matchup x0.975"
    ],
    "id": 11,
-   "matchup": 0.975
+   "matchup": 0.975,
+   "mr": [
+    62,
+    80,
+    18,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Zion Williamson",
@@ -407,7 +485,14 @@
     "model v2: matchup x0.980"
    ],
    "id": 12,
-   "matchup": 0.98
+   "matchup": 0.98,
+   "mr": [
+    60,
+    80,
+    17,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Brice Sensabaugh",
@@ -438,7 +523,14 @@
     "model v2: matchup x0.950"
    ],
    "id": 13,
-   "matchup": 0.95
+   "matchup": 0.95,
+   "mr": [
+    73,
+    80,
+    26,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Brice Sensabaugh",
@@ -467,7 +559,14 @@
     "model v2: matchup x0.950"
    ],
    "id": 14,
-   "matchup": 0.95
+   "matchup": 0.95,
+   "mr": [
+    73,
+    80,
+    26,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Ausar Thompson",
@@ -497,7 +596,14 @@
     "model v2: matchup x1.019"
    ],
    "id": 15,
-   "matchup": 1.019
+   "matchup": 1.019,
+   "mr": [
+    27,
+    72,
+    14,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Brice Sensabaugh",
@@ -509,7 +615,7 @@
    "odds": 105,
    "book": "Fanatics",
    "S": 72.7,
-   "U": 43.2,
+   "U": 43.1,
    "C0": 62.8,
    "C": 59.8,
    "be": 48.8,
@@ -525,10 +631,17 @@
     "bench role",
     "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.012"
+    "model v2: matchup x1.010"
    ],
    "id": 16,
-   "matchup": 1.012
+   "matchup": 1.01,
+   "mr": [
+    14,
+    41,
+    6,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Ausar Thompson",
@@ -556,7 +669,14 @@
     "model v2: matchup x1.019"
    ],
    "id": 17,
-   "matchup": 1.019
+   "matchup": 1.019,
+   "mr": [
+    27,
+    72,
+    14,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Josh Giddey",
@@ -589,7 +709,14 @@
     "trans_factor": 0.986,
     "teammate_out_ast": -0.25
    },
-   "matchup": 0.95
+   "matchup": 0.95,
+   "mr": [
+    53,
+    64,
+    32,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Ausar Thompson",
@@ -622,7 +749,14 @@
     "trans_factor": 1.014,
     "teammate_out_ast": 0.15
    },
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    16,
+    64,
+    9,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Ace Bailey",
@@ -650,7 +784,14 @@
     "model v2: matchup x0.950"
    ],
    "id": 20,
-   "matchup": 0.95
+   "matchup": 0.95,
+   "mr": [
+    72,
+    80,
+    25,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Lauri Markkanen",
@@ -662,25 +803,32 @@
    "odds": 110,
    "book": "FanDuel",
    "S": 65.0,
-   "U": 40.3,
+   "U": 40.2,
    "C0": 56.1,
-   "C": 53.5,
+   "C": 53.4,
    "be": 47.6,
    "minutes": 34.0,
    "starter": true,
    "questionable": false,
    "sam_proj": 4.7,
-   "model_proj": 3.39,
+   "model_proj": 3.38,
    "source": "board",
    "tier": "board",
    "flags": [
     "plus-money rung (tail assumptions)",
     "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.012"
+    "model v2: matchup x1.010"
    ],
    "id": 21,
-   "matchup": 1.012
+   "matchup": 1.01,
+   "mr": [
+    15,
+    41,
+    7,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Daniss Jenkins",
@@ -709,7 +857,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 22,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    12,
+    80,
+    10,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Keyonte George",
@@ -737,7 +892,14 @@
     "model v2: matchup x0.926"
    ],
    "id": 23,
-   "matchup": 0.926
+   "matchup": 0.926,
+   "mr": [
+    80,
+    80,
+    35,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Ace Bailey",
@@ -765,7 +927,14 @@
     "model v2: matchup x0.950"
    ],
    "id": 24,
-   "matchup": 0.95
+   "matchup": 0.95,
+   "mr": [
+    72,
+    80,
+    25,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Isaiah Joe",
@@ -798,7 +967,14 @@
     "trans_factor": 1.01,
     "teammate_out_ast": -0.03
    },
-   "matchup": 1.029
+   "matchup": 1.029,
+   "mr": [
+    13,
+    64,
+    3,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Brandin Podziemski",
@@ -829,7 +1005,14 @@
     "model v2: matchup x0.993"
    ],
    "id": 26,
-   "matchup": 0.993
+   "matchup": 0.993,
+   "mr": [
+    53,
+    80,
+    16,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Brandin Podziemski",
@@ -859,7 +1042,14 @@
     "model v2: matchup x0.993"
    ],
    "id": 27,
-   "matchup": 0.993
+   "matchup": 0.993,
+   "mr": [
+    53,
+    80,
+    16,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Keyonte George",
@@ -887,7 +1077,14 @@
     "model v2: matchup x0.926"
    ],
    "id": 28,
-   "matchup": 0.926
+   "matchup": 0.926,
+   "mr": [
+    80,
+    80,
+    35,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Brandin Podziemski",
@@ -899,25 +1096,33 @@
    "odds": 100,
    "book": "BetMGM",
    "S": 63.1,
-   "U": 49.2,
+   "U": 49.3,
    "C0": 57.4,
-   "C": 57.1,
+   "C": 57.2,
    "be": 50.0,
    "minutes": 34.0,
    "starter": true,
    "questionable": false,
    "sam_proj": 3.6,
-   "model_proj": 2.9,
+   "model_proj": 2.91,
    "source": "board",
    "tier": "board",
    "flags": [
     "plus-money rung (tail assumptions)",
     "no teammate-out adjustment (new-team outs, no sample)",
+    "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.987"
+    "model v2: matchup x0.989"
    ],
    "id": 29,
-   "matchup": 0.987
+   "matchup": 0.989,
+   "mr": [
+    26,
+    41,
+    12,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Josh Giddey",
@@ -951,7 +1156,14 @@
     "trans_factor": 0.986,
     "teammate_out_ast": -0.25
    },
-   "matchup": 0.95
+   "matchup": 0.95,
+   "mr": [
+    53,
+    64,
+    32,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Brandin Podziemski",
@@ -981,7 +1193,14 @@
     "model v2: matchup x0.993"
    ],
    "id": 31,
-   "matchup": 0.993
+   "matchup": 0.993,
+   "mr": [
+    53,
+    80,
+    16,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Ace Bailey",
@@ -1010,7 +1229,14 @@
     "model v2: matchup x0.950"
    ],
    "id": 32,
-   "matchup": 0.95
+   "matchup": 0.95,
+   "mr": [
+    72,
+    80,
+    25,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Daniss Jenkins",
@@ -1040,7 +1266,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 33,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    12,
+    80,
+    10,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Josh Giddey",
@@ -1071,7 +1304,14 @@
     "model v2: matchup x0.978"
    ],
    "id": 34,
-   "matchup": 0.978
+   "matchup": 0.978,
+   "mr": [
+    60,
+    72,
+    26,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Keyonte George",
@@ -1100,7 +1340,14 @@
     "model v2: matchup x0.926"
    ],
    "id": 35,
-   "matchup": 0.926
+   "matchup": 0.926,
+   "mr": [
+    80,
+    80,
+    35,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Brandin Podziemski",
@@ -1131,7 +1378,14 @@
     "model v2: matchup x0.993"
    ],
    "id": 36,
-   "matchup": 0.993
+   "matchup": 0.993,
+   "mr": [
+    53,
+    80,
+    16,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Immanuel Quickley",
@@ -1164,7 +1418,14 @@
     "trans_factor": 0.991,
     "teammate_out_ast": 0.13
    },
-   "matchup": 1.037
+   "matchup": 1.037,
+   "mr": [
+    8,
+    64,
+    4,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Keyonte George",
@@ -1198,7 +1459,14 @@
     "trans_factor": 0.997,
     "teammate_out_ast": 0.3
    },
-   "matchup": 0.951
+   "matchup": 0.951,
+   "mr": [
+    52,
+    64,
+    31,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Isaiah Joe",
@@ -1231,7 +1499,14 @@
     "trans_factor": 1.01,
     "teammate_out_ast": -0.03
    },
-   "matchup": 1.029
+   "matchup": 1.029,
+   "mr": [
+    13,
+    64,
+    3,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Landry Shamet",
@@ -1261,7 +1536,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 40,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    29,
+    80,
+    6,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Daniss Jenkins",
@@ -1291,7 +1573,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 41,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    12,
+    80,
+    10,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Derik Queen",
@@ -1321,7 +1610,14 @@
     "model v2: matchup x1.045"
    ],
    "id": 42,
-   "matchup": 1.045
+   "matchup": 1.045,
+   "mr": [
+    12,
+    72,
+    3,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Isaiah Joe",
@@ -1350,7 +1646,14 @@
     "model v2: matchup x1.020"
    ],
    "id": 43,
-   "matchup": 1.02
+   "matchup": 1.02,
+   "mr": [
+    22,
+    80,
+    3,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Baylor Scheierman",
@@ -1381,7 +1684,14 @@
     "model v2: matchup x0.994"
    ],
    "id": 44,
-   "matchup": 0.994
+   "matchup": 0.994,
+   "mr": [
+    46,
+    72,
+    11,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Landry Shamet",
@@ -1410,7 +1720,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 45,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    29,
+    80,
+    6,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Collin Gillespie",
@@ -1443,7 +1760,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": 0.0
    },
-   "matchup": 1.008
+   "matchup": 1.008,
+   "mr": [
+    22,
+    64,
+    13,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Immanuel Quickley",
@@ -1476,7 +1800,14 @@
     "trans_factor": 0.991,
     "teammate_out_ast": 0.13
    },
-   "matchup": 1.037
+   "matchup": 1.037,
+   "mr": [
+    8,
+    64,
+    4,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Isaiah Joe",
@@ -1505,7 +1836,14 @@
     "model v2: matchup x1.020"
    ],
    "id": 48,
-   "matchup": 1.02
+   "matchup": 1.02,
+   "mr": [
+    22,
+    80,
+    3,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Isaiah Joe",
@@ -1535,7 +1873,14 @@
     "model v2: matchup x1.020"
    ],
    "id": 49,
-   "matchup": 1.02
+   "matchup": 1.02,
+   "mr": [
+    22,
+    80,
+    3,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Keyonte George",
@@ -1568,7 +1913,14 @@
     "trans_factor": 0.997,
     "teammate_out_ast": 0.3
    },
-   "matchup": 0.951
+   "matchup": 0.951,
+   "mr": [
+    52,
+    64,
+    31,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Tre Jones",
@@ -1598,7 +1950,14 @@
     "model v2: matchup x0.932"
    ],
    "id": 51,
-   "matchup": 0.932
+   "matchup": 0.932,
+   "mr": [
+    77,
+    80,
+    32,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Landry Shamet",
@@ -1628,7 +1987,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 52,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    29,
+    80,
+    6,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Saddiq Bey",
@@ -1659,7 +2025,14 @@
     "model v2: matchup x1.033"
    ],
    "id": 53,
-   "matchup": 1.033
+   "matchup": 1.033,
+   "mr": [
+    18,
+    72,
+    4,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Josh Giddey",
@@ -1690,7 +2063,14 @@
     "model v2: matchup x0.978"
    ],
    "id": 54,
-   "matchup": 0.978
+   "matchup": 0.978,
+   "mr": [
+    60,
+    72,
+    26,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Daniss Jenkins",
@@ -1723,7 +2103,14 @@
     "trans_factor": 1.01,
     "teammate_out_ast": -0.08
    },
-   "matchup": 1.03
+   "matchup": 1.03,
+   "mr": [
+    12,
+    64,
+    7,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Jamison Battle",
@@ -1735,7 +2122,7 @@
    "odds": -150,
    "book": "Fanatics",
    "S": 69.5,
-   "U": 55.5,
+   "U": 55.4,
    "C0": 64.4,
    "C": 64.4,
    "be": 60.0,
@@ -1750,10 +2137,17 @@
     "price -150 or worse (edge shrunk 3 points)",
     "bench role",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.983"
+    "model v2: matchup x0.981"
    ],
    "id": 56,
-   "matchup": 0.983
+   "matchup": 0.981,
+   "mr": [
+    27,
+    41,
+    13,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Svi Mykhailiuk",
@@ -1765,23 +2159,31 @@
    "odds": -110,
    "book": "Fanatics",
    "S": 61.7,
-   "U": 52.0,
-   "C0": 57.6,
+   "U": 52.2,
+   "C0": 57.7,
    "C": 57.5,
    "be": 52.4,
    "minutes": 24.0,
    "starter": true,
    "questionable": false,
    "sam_proj": 2.3,
-   "model_proj": 1.92,
+   "model_proj": 1.93,
    "source": "board",
    "tier": "board",
    "flags": [
+    "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.012"
+    "model v2: matchup x1.016"
    ],
    "id": 57,
-   "matchup": 1.012
+   "matchup": 1.016,
+   "mr": [
+    8,
+    41,
+    4,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Yaxel Lendeborg",
@@ -1812,7 +2214,14 @@
     "model v2: matchup x0.987"
    ],
    "id": 58,
-   "matchup": 0.987
+   "matchup": 0.987,
+   "mr": [
+    55,
+    80,
+    28,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Landry Shamet",
@@ -1842,7 +2251,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 59,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    29,
+    80,
+    6,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Landry Shamet",
@@ -1854,7 +2270,7 @@
    "odds": -161,
    "book": "DraftKings",
    "S": 70.6,
-   "U": 53.0,
+   "U": 52.9,
    "C0": 64.3,
    "C": 64.3,
    "be": 61.7,
@@ -1862,17 +2278,24 @@
    "starter": false,
    "questionable": true,
    "sam_proj": 2.7,
-   "model_proj": 1.91,
+   "model_proj": 1.9,
    "source": "board",
    "tier": "board",
    "flags": [
     "price -150 or worse (edge shrunk 3 points)",
     "bench role",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.997"
+    "model v2: matchup x0.994"
    ],
    "id": 60,
-   "matchup": 0.997
+   "matchup": 0.994,
+   "mr": [
+    24,
+    41,
+    10,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Duncan Robinson",
@@ -1902,7 +2325,14 @@
     "model v2: matchup x1.021"
    ],
    "id": 61,
-   "matchup": 1.021
+   "matchup": 1.021,
+   "mr": [
+    20,
+    80,
+    2,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Tre Jones",
@@ -1933,7 +2363,14 @@
     "model v2: matchup x0.932"
    ],
    "id": 62,
-   "matchup": 0.932
+   "matchup": 0.932,
+   "mr": [
+    77,
+    80,
+    32,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Duncan Robinson",
@@ -1962,7 +2399,14 @@
     "model v2: matchup x1.021"
    ],
    "id": 63,
-   "matchup": 1.021
+   "matchup": 1.021,
+   "mr": [
+    20,
+    80,
+    2,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jakob Poeltl",
@@ -1991,7 +2435,14 @@
     "model v2: matchup x1.053"
    ],
    "id": 64,
-   "matchup": 1.053
+   "matchup": 1.053,
+   "mr": [
+    10,
+    72,
+    2,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Collin Gillespie",
@@ -2021,7 +2472,14 @@
     "model v2: matchup x1.066"
    ],
    "id": 65,
-   "matchup": 1.066
+   "matchup": 1.066,
+   "mr": [
+    6,
+    72,
+    3,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Saddiq Bey",
@@ -2050,7 +2508,14 @@
     "model v2: matchup x1.033"
    ],
    "id": 66,
-   "matchup": 1.033
+   "matchup": 1.033,
+   "mr": [
+    18,
+    72,
+    4,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Jaxson Hayes",
@@ -2079,7 +2544,14 @@
     "model v2: matchup x0.947"
    ],
    "id": 67,
-   "matchup": 0.947
+   "matchup": 0.947,
+   "mr": [
+    74,
+    80,
+    17,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jakob Poeltl",
@@ -2108,7 +2580,14 @@
     "model v2: matchup x1.053"
    ],
    "id": 68,
-   "matchup": 1.053
+   "matchup": 1.053,
+   "mr": [
+    10,
+    72,
+    2,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Yaxel Lendeborg",
@@ -2138,7 +2617,14 @@
     "model v2: matchup x0.987"
    ],
    "id": 69,
-   "matchup": 0.987
+   "matchup": 0.987,
+   "mr": [
+    55,
+    80,
+    28,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Matas Buzelis",
@@ -2171,7 +2657,14 @@
     "trans_factor": 0.985,
     "teammate_out_ast": -0.12
    },
-   "matchup": 0.952
+   "matchup": 0.952,
+   "mr": [
+    51,
+    64,
+    12,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Duncan Robinson",
@@ -2201,7 +2694,14 @@
     "model v2: matchup x1.021"
    ],
    "id": 71,
-   "matchup": 1.021
+   "matchup": 1.021,
+   "mr": [
+    20,
+    80,
+    2,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Lauri Markkanen",
@@ -2230,7 +2730,14 @@
     "model v2: matchup x0.955"
    ],
    "id": 72,
-   "matchup": 0.955
+   "matchup": 0.955,
+   "mr": [
+    70,
+    80,
+    23,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Matas Buzelis",
@@ -2260,7 +2767,14 @@
     "model v2: matchup x0.960"
    ],
    "id": 73,
-   "matchup": 0.96
+   "matchup": 0.96,
+   "mr": [
+    67,
+    80,
+    20,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Kevin Huerter",
@@ -2289,7 +2803,14 @@
     "model v2: matchup x1.022"
    ],
    "id": 74,
-   "matchup": 1.022
+   "matchup": 1.022,
+   "mr": [
+    19,
+    80,
+    16,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Ace Bailey",
@@ -2301,24 +2822,31 @@
    "odds": -155,
    "book": "Fanatics",
    "S": 69.1,
-   "U": 56.2,
-   "C0": 64.4,
-   "C": 64.4,
+   "U": 56.5,
+   "C0": 64.5,
+   "C": 64.5,
    "be": 60.8,
    "minutes": 34.0,
    "starter": true,
    "questionable": false,
    "sam_proj": 2.6,
-   "model_proj": 2.03,
+   "model_proj": 2.04,
    "source": "board",
    "tier": "board",
    "flags": [
     "price -150 or worse (edge shrunk 3 points)",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.012"
+    "model v2: matchup x1.017"
    ],
    "id": 75,
-   "matchup": 1.012
+   "matchup": 1.017,
+   "mr": [
+    7,
+    41,
+    3,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Yaxel Lendeborg",
@@ -2348,7 +2876,14 @@
     "model v2: matchup x0.987"
    ],
    "id": 76,
-   "matchup": 0.987
+   "matchup": 0.987,
+   "mr": [
+    55,
+    80,
+    28,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Lauri Markkanen",
@@ -2378,7 +2913,14 @@
     "model v2: matchup x0.955"
    ],
    "id": 77,
-   "matchup": 0.955
+   "matchup": 0.955,
+   "mr": [
+    70,
+    80,
+    23,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Duncan Robinson",
@@ -2407,7 +2949,14 @@
     "model v2: matchup x1.002"
    ],
    "id": 78,
-   "matchup": 1.002
+   "matchup": 1.002,
+   "mr": [
+    22,
+    41,
+    8,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Tre Jones",
@@ -2443,7 +2992,14 @@
     "trans_factor": 0.985,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.954
+   "matchup": 0.954,
+   "mr": [
+    50,
+    64,
+    30,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Lauri Markkanen",
@@ -2473,7 +3029,14 @@
     "model v2: matchup x0.955"
    ],
    "id": 80,
-   "matchup": 0.955
+   "matchup": 0.955,
+   "mr": [
+    70,
+    80,
+    23,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jamison Battle",
@@ -2503,7 +3066,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 81,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    32,
+    80,
+    8,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Isaac Okoro",
@@ -2533,7 +3103,14 @@
     "model v2: matchup x0.958"
    ],
    "id": 82,
-   "matchup": 0.958
+   "matchup": 0.958,
+   "mr": [
+    69,
+    80,
+    22,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Karl-Anthony Towns",
@@ -2562,7 +3139,14 @@
     "model v2: matchup x1.004"
    ],
    "id": 83,
-   "matchup": 1.004
+   "matchup": 1.004,
+   "mr": [
+    32,
+    72,
+    17,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Lauri Markkanen",
@@ -2590,7 +3174,14 @@
     "model v2: matchup x0.955"
    ],
    "id": 84,
-   "matchup": 0.955
+   "matchup": 0.955,
+   "mr": [
+    70,
+    80,
+    23,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Isaiah Joe",
@@ -2620,7 +3211,14 @@
     "model v2: matchup x1.002"
    ],
    "id": 85,
-   "matchup": 1.002
+   "matchup": 1.002,
+   "mr": [
+    23,
+    41,
+    9,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Norman Powell",
@@ -2650,7 +3248,14 @@
     "model v2: matchup x0.959"
    ],
    "id": 86,
-   "matchup": 0.959
+   "matchup": 0.959,
+   "mr": [
+    68,
+    80,
+    21,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Duncan Robinson",
@@ -2680,7 +3285,14 @@
     "model v2: matchup x1.021"
    ],
    "id": 87,
-   "matchup": 1.021
+   "matchup": 1.021,
+   "mr": [
+    20,
+    80,
+    2,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Ausar Thompson",
@@ -2710,7 +3322,14 @@
     "model v2: matchup x1.037"
    ],
    "id": 88,
-   "matchup": 1.037
+   "matchup": 1.037,
+   "mr": [
+    7,
+    80,
+    5,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Landry Shamet",
@@ -2740,7 +3359,14 @@
     "model v2: matchup x1.012"
    ],
    "id": 89,
-   "matchup": 1.012
+   "matchup": 1.012,
+   "mr": [
+    29,
+    72,
+    7,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Norman Powell",
@@ -2769,7 +3395,14 @@
     "model v2: matchup x0.959"
    ],
    "id": 90,
-   "matchup": 0.959
+   "matchup": 0.959,
+   "mr": [
+    68,
+    80,
+    21,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Duncan Robinson",
@@ -2803,7 +3436,14 @@
     "trans_factor": 1.005,
     "teammate_out_ast": 0.21
    },
-   "matchup": 1.026
+   "matchup": 1.026,
+   "mr": [
+    15,
+    64,
+    4,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Karl-Anthony Towns",
@@ -2831,7 +3471,14 @@
     "model v2: matchup x1.004"
    ],
    "id": 92,
-   "matchup": 1.004
+   "matchup": 1.004,
+   "mr": [
+    32,
+    72,
+    17,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Jordan Goodwin",
@@ -2866,7 +3513,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": 0.0
    },
-   "matchup": 1.013
+   "matchup": 1.013,
+   "mr": [
+    20,
+    64,
+    11,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Kevin Huerter",
@@ -2899,7 +3553,14 @@
     "trans_factor": 1.01,
     "teammate_out_ast": 0.09
    },
-   "matchup": 1.027
+   "matchup": 1.027,
+   "mr": [
+    14,
+    64,
+    8,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Collin Gillespie",
@@ -2929,7 +3590,14 @@
     "model v2: matchup x1.066"
    ],
    "id": 95,
-   "matchup": 1.066
+   "matchup": 1.066,
+   "mr": [
+    6,
+    72,
+    3,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Jamison Battle",
@@ -2958,7 +3626,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 96,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    32,
+    80,
+    8,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Kevin Huerter",
@@ -2987,7 +3662,14 @@
     "model v2: matchup x1.022"
    ],
    "id": 97,
-   "matchup": 1.022
+   "matchup": 1.022,
+   "mr": [
+    19,
+    80,
+    16,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Oso Ighodaro",
@@ -3021,7 +3703,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": -0.04
    },
-   "matchup": 1.004
+   "matchup": 1.004,
+   "mr": [
+    25,
+    64,
+    16,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Ja'Kobe Walter",
@@ -3054,7 +3743,14 @@
     "trans_factor": 0.99,
     "teammate_out_ast": -0.05
    },
-   "matchup": 1.038
+   "matchup": 1.038,
+   "mr": [
+    7,
+    64,
+    2,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Karl-Anthony Towns",
@@ -3083,7 +3779,14 @@
     "model v2: matchup x1.004"
    ],
    "id": 100,
-   "matchup": 1.004
+   "matchup": 1.004,
+   "mr": [
+    32,
+    72,
+    17,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Lauri Markkanen",
@@ -3112,7 +3815,14 @@
     "model v2: matchup x0.955"
    ],
    "id": 101,
-   "matchup": 0.955
+   "matchup": 0.955,
+   "mr": [
+    70,
+    80,
+    23,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Michael Porter Jr.",
@@ -3141,7 +3851,14 @@
     "model v2: matchup x1.043"
    ],
    "id": 102,
-   "matchup": 1.043
+   "matchup": 1.043,
+   "mr": [
+    15,
+    72,
+    5,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Ausar Thompson",
@@ -3169,7 +3886,14 @@
     "model v2: matchup x1.037"
    ],
    "id": 103,
-   "matchup": 1.037
+   "matchup": 1.037,
+   "mr": [
+    7,
+    80,
+    5,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Yaxel Lendeborg",
@@ -3203,7 +3927,14 @@
     "trans_factor": 1.007,
     "teammate_out_ast": -0.02
    },
-   "matchup": 0.977
+   "matchup": 0.977,
+   "mr": [
+    41,
+    64,
+    26,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Matas Buzelis",
@@ -3234,7 +3965,14 @@
     "model v2: matchup x0.960"
    ],
    "id": 105,
-   "matchup": 0.96
+   "matchup": 0.96,
+   "mr": [
+    67,
+    80,
+    20,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Keyonte George",
@@ -3262,7 +4000,14 @@
     "model v2: matchup x1.000"
    ],
    "id": 106,
-   "matchup": 1.0
+   "matchup": 1.0,
+   "mr": [
+    36,
+    72,
+    19,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Immanuel Quickley",
@@ -3290,7 +4035,14 @@
     "model v2: matchup x1.044"
    ],
    "id": 107,
-   "matchup": 1.044
+   "matchup": 1.044,
+   "mr": [
+    14,
+    72,
+    7,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Yaxel Lendeborg",
@@ -3321,7 +4073,14 @@
     "model v2: matchup x0.987"
    ],
    "id": 108,
-   "matchup": 0.987
+   "matchup": 0.987,
+   "mr": [
+    55,
+    80,
+    28,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Miles Bridges",
@@ -3351,7 +4110,14 @@
     "model v2: matchup x1.035"
    ],
    "id": 109,
-   "matchup": 1.035
+   "matchup": 1.035,
+   "mr": [
+    17,
+    72,
+    7,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Matas Buzelis",
@@ -3382,7 +4148,14 @@
     "model v2: matchup x0.993"
    ],
    "id": 110,
-   "matchup": 0.993
+   "matchup": 0.993,
+   "mr": [
+    51,
+    72,
+    17,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Isaac Okoro",
@@ -3411,7 +4184,14 @@
     "model v2: matchup x0.958"
    ],
    "id": 111,
-   "matchup": 0.958
+   "matchup": 0.958,
+   "mr": [
+    69,
+    80,
+    22,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Khaman Maluach",
@@ -3441,7 +4221,14 @@
     "model v2: matchup x1.045"
    ],
    "id": 112,
-   "matchup": 1.045
+   "matchup": 1.045,
+   "mr": [
+    13,
+    72,
+    4,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Saddiq Bey",
@@ -3471,7 +4258,14 @@
     "model v2: matchup x0.974"
    ],
    "id": 113,
-   "matchup": 0.974
+   "matchup": 0.974,
+   "mr": [
+    63,
+    80,
+    19,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jamison Battle",
@@ -3501,7 +4295,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 114,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    32,
+    80,
+    8,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Matas Buzelis",
@@ -3530,7 +4331,14 @@
     "model v2: matchup x0.960"
    ],
    "id": 115,
-   "matchup": 0.96
+   "matchup": 0.96,
+   "mr": [
+    67,
+    80,
+    20,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jeremiah Fears",
@@ -3558,7 +4366,14 @@
     "model v2: matchup x1.023"
    ],
    "id": 116,
-   "matchup": 1.023
+   "matchup": 1.023,
+   "mr": [
+    25,
+    72,
+    12,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Cam Thomas",
@@ -3591,7 +4406,14 @@
     "trans_factor": 0.999,
     "teammate_out_ast": -0.09
    },
-   "matchup": 0.946
+   "matchup": 0.946,
+   "mr": [
+    56,
+    64,
+    33,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Jaxson Hayes",
@@ -3621,7 +4443,14 @@
     "model v2: matchup x0.986"
    ],
    "id": 118,
-   "matchup": 0.986
+   "matchup": 0.986,
+   "mr": [
+    57,
+    72,
+    16,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Michael Porter Jr.",
@@ -3650,7 +4479,14 @@
     "model v2: matchup x1.043"
    ],
    "id": 119,
-   "matchup": 1.043
+   "matchup": 1.043,
+   "mr": [
+    15,
+    72,
+    5,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Norman Powell",
@@ -3679,7 +4515,14 @@
     "model v2: matchup x0.959"
    ],
    "id": 120,
-   "matchup": 0.959
+   "matchup": 0.959,
+   "mr": [
+    68,
+    80,
+    21,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Yaxel Lendeborg",
@@ -3709,7 +4552,14 @@
     "model v2: matchup x0.944"
    ],
    "id": 121,
-   "matchup": 0.944
+   "matchup": 0.944,
+   "mr": [
+    72,
+    72,
+    31,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Jaxson Hayes",
@@ -3739,7 +4589,14 @@
     "model v2: matchup x0.947"
    ],
    "id": 122,
-   "matchup": 0.947
+   "matchup": 0.947,
+   "mr": [
+    74,
+    80,
+    17,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Devin Booker",
@@ -3767,7 +4624,14 @@
     "model v2: matchup x1.013"
    ],
    "id": 123,
-   "matchup": 1.013
+   "matchup": 1.013,
+   "mr": [
+    36,
+    80,
+    23,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Kevin Huerter",
@@ -3798,7 +4662,14 @@
     "model v2: matchup x1.019"
    ],
    "id": 124,
-   "matchup": 1.019
+   "matchup": 1.019,
+   "mr": [
+    28,
+    72,
+    15,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Collin Gillespie",
@@ -3810,25 +4681,32 @@
    "odds": 115,
    "book": "Fanatics",
    "S": 49.6,
-   "U": 30.7,
-   "C0": 42.2,
-   "C": 42.2,
+   "U": 30.9,
+   "C0": 42.3,
+   "C": 42.3,
    "be": 46.5,
    "minutes": 21.0,
    "starter": false,
    "questionable": false,
    "sam_proj": 2.8,
-   "model_proj": 1.94,
+   "model_proj": 1.95,
    "source": "board",
    "tier": "board",
    "flags": [
     "plus-money rung (tail assumptions)",
     "bench role",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.009"
+    "model v2: matchup x1.013"
    ],
    "id": 125,
-   "matchup": 1.009
+   "matchup": 1.013,
+   "mr": [
+    10,
+    41,
+    6,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Devin Booker",
@@ -3857,7 +4735,14 @@
     "model v2: matchup x1.013"
    ],
    "id": 126,
-   "matchup": 1.013
+   "matchup": 1.013,
+   "mr": [
+    36,
+    80,
+    23,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Norman Powell",
@@ -3887,7 +4772,14 @@
     "model v2: matchup x0.959"
    ],
    "id": 127,
-   "matchup": 0.959
+   "matchup": 0.959,
+   "mr": [
+    68,
+    80,
+    21,
+    26,
+    "W"
+   ]
   },
   {
    "player": "LeBron James",
@@ -3899,7 +4791,7 @@
    "odds": -105,
    "book": "Fanatics",
    "S": 55.8,
-   "U": 52.6,
+   "U": 52.7,
    "C0": 54.5,
    "C": 54.5,
    "be": 51.2,
@@ -3912,10 +4804,17 @@
    "tier": "board",
    "flags": [
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.030"
+    "model v2: matchup x1.031"
    ],
    "id": 128,
-   "matchup": 1.03
+   "matchup": 1.031,
+   "mr": [
+    4,
+    41,
+    2,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Devin Booker",
@@ -3927,24 +4826,31 @@
    "odds": 115,
    "book": "BetMGM",
    "S": 49.1,
-   "U": 39.5,
-   "C0": 45.4,
-   "C": 45.4,
+   "U": 39.9,
+   "C0": 45.6,
+   "C": 45.6,
    "be": 46.5,
    "minutes": 34.0,
    "starter": true,
    "questionable": false,
    "sam_proj": 2.8,
-   "model_proj": 2.35,
+   "model_proj": 2.37,
    "source": "board",
    "tier": "board",
    "flags": [
     "plus-money rung (tail assumptions)",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.009"
+    "model v2: matchup x1.016"
    ],
    "id": 129,
-   "matchup": 1.009
+   "matchup": 1.016,
+   "mr": [
+    9,
+    41,
+    5,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Kevin Huerter",
@@ -3970,11 +4876,19 @@
    "flags": [
     "plus-money rung (tail assumptions)",
     "bench role",
+    "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
     "model v2: matchup x1.010"
    ],
    "id": 130,
-   "matchup": 1.01
+   "matchup": 1.01,
+   "mr": [
+    16,
+    41,
+    9,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Saddiq Bey",
@@ -4005,7 +4919,14 @@
     "model v2: matchup x0.974"
    ],
    "id": 131,
-   "matchup": 0.974
+   "matchup": 0.974,
+   "mr": [
+    63,
+    80,
+    19,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Karl-Anthony Towns",
@@ -4035,7 +4956,14 @@
     "model v2: matchup x1.026"
    ],
    "id": 132,
-   "matchup": 1.026
+   "matchup": 1.026,
+   "mr": [
+    8,
+    80,
+    6,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Saddiq Bey",
@@ -4066,7 +4994,14 @@
     "model v2: matchup x0.974"
    ],
    "id": 133,
-   "matchup": 0.974
+   "matchup": 0.974,
+   "mr": [
+    63,
+    80,
+    19,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Khaman Maluach",
@@ -4096,7 +5031,14 @@
     "model v2: matchup x1.045"
    ],
    "id": 134,
-   "matchup": 1.045
+   "matchup": 1.045,
+   "mr": [
+    13,
+    72,
+    4,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Collin Gillespie",
@@ -4126,7 +5068,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 135,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    26,
+    80,
+    20,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jaxson Hayes",
@@ -4155,7 +5104,14 @@
     "model v2: matchup x0.986"
    ],
    "id": 136,
-   "matchup": 0.986
+   "matchup": 0.986,
+   "mr": [
+    57,
+    72,
+    16,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Karl-Anthony Towns",
@@ -4183,7 +5139,14 @@
     "model v2: matchup x1.026"
    ],
    "id": 137,
-   "matchup": 1.026
+   "matchup": 1.026,
+   "mr": [
+    8,
+    80,
+    6,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Matas Buzelis",
@@ -4195,7 +5158,7 @@
    "odds": -162,
    "book": "FanDuel",
    "S": 59.8,
-   "U": 44.7,
+   "U": 44.8,
    "C0": 54.2,
    "C": 54.2,
    "be": 61.8,
@@ -4210,10 +5173,17 @@
     "price -150 or worse (edge shrunk 3 points)",
     "spread 9+ (blowout minutes risk)",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.011"
+    "model v2: matchup x1.013"
    ],
    "id": 138,
-   "matchup": 1.011
+   "matchup": 1.013,
+   "mr": [
+    12,
+    41,
+    5,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Devin Booker",
@@ -4242,7 +5212,14 @@
     "model v2: matchup x1.013"
    ],
    "id": 139,
-   "matchup": 1.013
+   "matchup": 1.013,
+   "mr": [
+    36,
+    80,
+    23,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Ausar Thompson",
@@ -4271,7 +5248,14 @@
     "model v2: matchup x1.037"
    ],
    "id": 140,
-   "matchup": 1.037
+   "matchup": 1.037,
+   "mr": [
+    7,
+    80,
+    5,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Mikal Bridges",
@@ -4304,7 +5288,14 @@
     "trans_factor": 1.013,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.969
+   "matchup": 0.969,
+   "mr": [
+    48,
+    64,
+    10,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Isaac Okoro",
@@ -4334,7 +5325,14 @@
     "model v2: matchup x0.994"
    ],
    "id": 142,
-   "matchup": 0.994
+   "matchup": 0.994,
+   "mr": [
+    47,
+    72,
+    14,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Jordan Goodwin",
@@ -4364,7 +5362,14 @@
     "model v2: matchup x1.065"
    ],
    "id": 143,
-   "matchup": 1.065
+   "matchup": 1.065,
+   "mr": [
+    8,
+    72,
+    5,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Miles Bridges",
@@ -4398,7 +5403,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": -0.03
    },
-   "matchup": 1.0
+   "matchup": 1.0,
+   "mr": [
+    27,
+    64,
+    6,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Matas Buzelis",
@@ -4428,7 +5440,14 @@
     "model v2: matchup x0.960"
    ],
    "id": 145,
-   "matchup": 0.96
+   "matchup": 0.96,
+   "mr": [
+    67,
+    80,
+    20,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Immanuel Quickley",
@@ -4457,7 +5476,14 @@
     "model v2: matchup x1.024"
    ],
    "id": 146,
-   "matchup": 1.024
+   "matchup": 1.024,
+   "mr": [
+    14,
+    80,
+    12,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Karl-Anthony Towns",
@@ -4485,7 +5511,14 @@
     "model v2: matchup x1.026"
    ],
    "id": 147,
-   "matchup": 1.026
+   "matchup": 1.026,
+   "mr": [
+    8,
+    80,
+    6,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Karl-Anthony Towns",
@@ -4514,7 +5547,14 @@
     "model v2: matchup x1.026"
    ],
    "id": 148,
-   "matchup": 1.026
+   "matchup": 1.026,
+   "mr": [
+    8,
+    80,
+    6,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Yaxel Lendeborg",
@@ -4526,7 +5566,7 @@
    "odds": -111,
    "book": "FanDuel",
    "S": 53.5,
-   "U": 50.5,
+   "U": 50.6,
    "C0": 52.4,
    "C": 49.4,
    "be": 52.6,
@@ -4541,10 +5581,17 @@
     "no teammate-out adjustment (new-team outs, no sample)",
     "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.968"
+    "model v2: matchup x0.970"
    ],
    "id": 149,
-   "matchup": 0.968
+   "matchup": 0.97,
+   "mr": [
+    31,
+    41,
+    14,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Collin Murray-Boyles",
@@ -4573,7 +5620,14 @@
     "model v2: matchup x1.068"
    ],
    "id": 150,
-   "matchup": 1.068
+   "matchup": 1.068,
+   "mr": [
+    4,
+    72,
+    1,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Miles Bridges",
@@ -4603,7 +5657,14 @@
     "model v2: matchup x1.035"
    ],
    "id": 151,
-   "matchup": 1.035
+   "matchup": 1.035,
+   "mr": [
+    17,
+    72,
+    7,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Devin Booker",
@@ -4631,7 +5692,14 @@
     "model v2: matchup x1.013"
    ],
    "id": 152,
-   "matchup": 1.013
+   "matchup": 1.013,
+   "mr": [
+    36,
+    80,
+    23,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Matas Buzelis",
@@ -4661,7 +5729,14 @@
     "model v2: matchup x0.993"
    ],
    "id": 153,
-   "matchup": 0.993
+   "matchup": 0.993,
+   "mr": [
+    51,
+    72,
+    17,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Landry Shamet",
@@ -4694,7 +5769,14 @@
     "trans_factor": 1.013,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.97
+   "matchup": 0.97,
+   "mr": [
+    44,
+    64,
+    8,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Collin Gillespie",
@@ -4723,7 +5805,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 155,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    26,
+    80,
+    20,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Collin Gillespie",
@@ -4752,7 +5841,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 156,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    26,
+    80,
+    20,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Brandon Williams",
@@ -4784,7 +5880,14 @@
     "model v2: matchup x0.990"
    ],
    "id": 157,
-   "matchup": 0.99
+   "matchup": 0.99,
+   "mr": [
+    54,
+    80,
+    27,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Brandin Podziemski",
@@ -4819,7 +5922,14 @@
     "trans_factor": 1.007,
     "teammate_out_ast": 0.1
    },
-   "matchup": 0.978
+   "matchup": 0.978,
+   "mr": [
+    39,
+    64,
+    6,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Devin Booker",
@@ -4849,7 +5959,14 @@
     "model v2: matchup x1.067"
    ],
    "id": 159,
-   "matchup": 1.067
+   "matchup": 1.067,
+   "mr": [
+    5,
+    72,
+    2,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Brandin Podziemski",
@@ -4878,7 +5995,14 @@
     "model v2: matchup x0.968"
    ],
    "id": 160,
-   "matchup": 0.968
+   "matchup": 0.968,
+   "mr": [
+    65,
+    72,
+    21,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Josh Hart",
@@ -4890,25 +6014,32 @@
    "odds": 120,
    "book": "BetMGM",
    "S": 46.6,
-   "U": 46.2,
-   "C0": 46.9,
-   "C": 46.1,
+   "U": 46.0,
+   "C0": 46.8,
+   "C": 46.0,
    "be": 45.5,
    "minutes": 34.0,
    "starter": true,
    "questionable": false,
    "sam_proj": 1.7,
-   "model_proj": 1.65,
+   "model_proj": 1.64,
    "source": "board",
    "tier": "board",
    "flags": [
     "plus-money rung (tail assumptions)",
     "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.011"
+    "model v2: matchup x1.006"
    ],
    "id": 161,
-   "matchup": 1.011
+   "matchup": 1.006,
+   "mr": [
+    18,
+    41,
+    10,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Immanuel Quickley",
@@ -4937,7 +6068,14 @@
     "model v2: matchup x1.024"
    ],
    "id": 162,
-   "matchup": 1.024
+   "matchup": 1.024,
+   "mr": [
+    14,
+    80,
+    12,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Devin Booker",
@@ -4966,7 +6104,14 @@
     "model v2: matchup x1.013"
    ],
    "id": 163,
-   "matchup": 1.013
+   "matchup": 1.013,
+   "mr": [
+    36,
+    80,
+    23,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Gui Santos",
@@ -4999,7 +6144,14 @@
     "trans_factor": 1.006,
     "teammate_out_ast": 0.1
    },
-   "matchup": 0.976
+   "matchup": 0.976,
+   "mr": [
+    42,
+    64,
+    7,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Brandon Williams",
@@ -5030,7 +6182,14 @@
     "model v2: matchup x0.990"
    ],
    "id": 165,
-   "matchup": 0.99
+   "matchup": 0.99,
+   "mr": [
+    54,
+    80,
+    27,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Saddiq Bey",
@@ -5061,7 +6220,14 @@
     "model v2: matchup x0.974"
    ],
    "id": 166,
-   "matchup": 0.974
+   "matchup": 0.974,
+   "mr": [
+    63,
+    80,
+    19,
+    26,
+    "W"
+   ]
   },
   {
    "player": "R.J. Barrett",
@@ -5090,7 +6256,14 @@
     "model v2: matchup x1.054"
    ],
    "id": 167,
-   "matchup": 1.054
+   "matchup": 1.054,
+   "mr": [
+    9,
+    72,
+    6,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Ja'Kobe Walter",
@@ -5102,7 +6275,7 @@
    "odds": -155,
    "book": "Fanatics",
    "S": 59.8,
-   "U": 52.3,
+   "U": 52.2,
    "C0": 57.3,
    "C": 55.8,
    "be": 60.8,
@@ -5117,10 +6290,17 @@
     "price -150 or worse (edge shrunk 3 points)",
     "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.983"
+    "model v2: matchup x0.981"
    ],
    "id": 168,
-   "matchup": 0.983
+   "matchup": 0.981,
+   "mr": [
+    28,
+    41,
+    14,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Collin Murray-Boyles",
@@ -5149,7 +6329,14 @@
     "model v2: matchup x1.068"
    ],
    "id": 169,
-   "matchup": 1.068
+   "matchup": 1.068,
+   "mr": [
+    4,
+    72,
+    1,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jalen Green",
@@ -5179,7 +6366,14 @@
     "model v2: matchup x1.032"
    ],
    "id": 170,
-   "matchup": 1.032
+   "matchup": 1.032,
+   "mr": [
+    20,
+    72,
+    6,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Kevin Huerter",
@@ -5210,7 +6404,14 @@
     "model v2: matchup x1.019"
    ],
    "id": 171,
-   "matchup": 1.019
+   "matchup": 1.019,
+   "mr": [
+    28,
+    72,
+    15,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Mikal Bridges",
@@ -5238,7 +6439,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 172,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    28,
+    80,
+    5,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Zion Williamson",
@@ -5268,7 +6476,14 @@
     "model v2: matchup x1.032"
    ],
    "id": 173,
-   "matchup": 1.032
+   "matchup": 1.032,
+   "mr": [
+    19,
+    72,
+    5,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Lauri Markkanen",
@@ -5296,7 +6511,14 @@
     "model v2: matchup x1.000"
    ],
    "id": 174,
-   "matchup": 1.0
+   "matchup": 1.0,
+   "mr": [
+    37,
+    72,
+    9,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Mikal Bridges",
@@ -5325,7 +6547,14 @@
     "model v2: matchup x1.003"
    ],
    "id": 175,
-   "matchup": 1.003
+   "matchup": 1.003,
+   "mr": [
+    33,
+    72,
+    8,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Ace Bailey",
@@ -5354,7 +6583,14 @@
     "model v2: matchup x0.995"
    ],
    "id": 176,
-   "matchup": 0.995
+   "matchup": 0.995,
+   "mr": [
+    45,
+    72,
+    13,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Mikal Bridges",
@@ -5383,7 +6619,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 177,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    28,
+    80,
+    5,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Brandon Williams",
@@ -5415,7 +6658,14 @@
     "model v2: matchup x0.990"
    ],
    "id": 178,
-   "matchup": 0.99
+   "matchup": 0.99,
+   "mr": [
+    54,
+    80,
+    27,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Josh Hart",
@@ -5444,7 +6694,14 @@
     "model v2: matchup x1.008"
    ],
    "id": 179,
-   "matchup": 1.008
+   "matchup": 1.008,
+   "mr": [
+    31,
+    72,
+    16,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Daniss Jenkins",
@@ -5474,7 +6731,14 @@
     "model v2: matchup x1.027"
    ],
    "id": 180,
-   "matchup": 1.027
+   "matchup": 1.027,
+   "mr": [
+    22,
+    72,
+    9,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Jamal Shead",
@@ -5508,7 +6772,14 @@
     "trans_factor": 0.989,
     "teammate_out_ast": -0.1
    },
-   "matchup": 1.037
+   "matchup": 1.037,
+   "mr": [
+    9,
+    64,
+    5,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Joel Embiid",
@@ -5537,7 +6808,14 @@
     "model v2: matchup x1.020"
    ],
    "id": 182,
-   "matchup": 1.02
+   "matchup": 1.02,
+   "mr": [
+    26,
+    72,
+    13,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Jamal Shead",
@@ -5571,7 +6849,14 @@
     "trans_factor": 0.989,
     "teammate_out_ast": -0.1
    },
-   "matchup": 1.037
+   "matchup": 1.037,
+   "mr": [
+    9,
+    64,
+    5,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Immanuel Quickley",
@@ -5600,7 +6885,14 @@
     "model v2: matchup x1.024"
    ],
    "id": 184,
-   "matchup": 1.024
+   "matchup": 1.024,
+   "mr": [
+    14,
+    80,
+    12,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Collin Gillespie",
@@ -5630,7 +6922,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 185,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    26,
+    80,
+    20,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Ace Bailey",
@@ -5663,7 +6962,14 @@
     "trans_factor": 0.998,
     "teammate_out_ast": -0.05
    },
-   "matchup": 0.948
+   "matchup": 0.948,
+   "mr": [
+    55,
+    64,
+    14,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Immanuel Quickley",
@@ -5675,7 +6981,7 @@
    "odds": -101,
    "book": "DraftKings",
    "S": 45.8,
-   "U": 38.4,
+   "U": 38.5,
    "C0": 42.8,
    "C": 42.8,
    "be": 50.2,
@@ -5688,10 +6994,17 @@
    "tier": "board",
    "flags": [
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.004"
+    "model v2: matchup x1.006"
    ],
    "id": 187,
-   "matchup": 1.004
+   "matchup": 1.006,
+   "mr": [
+    19,
+    41,
+    11,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Miles Bridges",
@@ -5720,7 +7033,14 @@
     "model v2: matchup x1.003"
    ],
    "id": 188,
-   "matchup": 1.003
+   "matchup": 1.003,
+   "mr": [
+    45,
+    80,
+    10,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jakob Poeltl",
@@ -5749,7 +7069,14 @@
     "model v2: matchup x1.044"
    ],
    "id": 189,
-   "matchup": 1.044
+   "matchup": 1.044,
+   "mr": [
+    2,
+    80,
+    2,
+    19,
+    "B"
+   ]
   },
   {
    "player": "OG Anunoby",
@@ -5779,7 +7106,14 @@
     "model v2: matchup x0.993"
    ],
    "id": 190,
-   "matchup": 0.993
+   "matchup": 0.993,
+   "mr": [
+    48,
+    72,
+    15,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Joel Embiid",
@@ -5807,7 +7141,14 @@
     "model v2: matchup x1.020"
    ],
    "id": 191,
-   "matchup": 1.02
+   "matchup": 1.02,
+   "mr": [
+    26,
+    72,
+    13,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Jaren Jackson Jr",
@@ -5836,7 +7177,14 @@
     "model v2: matchup x0.972"
    ],
    "id": 192,
-   "matchup": 0.972
+   "matchup": 0.972,
+   "mr": [
+    63,
+    72,
+    17,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Immanuel Quickley",
@@ -5866,7 +7214,14 @@
     "model v2: matchup x1.024"
    ],
    "id": 193,
-   "matchup": 1.024
+   "matchup": 1.024,
+   "mr": [
+    14,
+    80,
+    12,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Miles Bridges",
@@ -5895,7 +7250,14 @@
     "model v2: matchup x1.003"
    ],
    "id": 194,
-   "matchup": 1.003
+   "matchup": 1.003,
+   "mr": [
+    45,
+    80,
+    10,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Baylor Scheierman",
@@ -5929,7 +7291,14 @@
     "trans_factor": 1.014,
     "teammate_out_ast": 0.0
    },
-   "matchup": 1.015
+   "matchup": 1.015,
+   "mr": [
+    19,
+    64,
+    5,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Jakob Poeltl",
@@ -5957,7 +7326,14 @@
     "model v2: matchup x1.044"
    ],
    "id": 196,
-   "matchup": 1.044
+   "matchup": 1.044,
+   "mr": [
+    2,
+    80,
+    2,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Josh Hart",
@@ -5985,7 +7361,14 @@
     "model v2: matchup x1.008"
    ],
    "id": 197,
-   "matchup": 1.008
+   "matchup": 1.008,
+   "mr": [
+    31,
+    72,
+    16,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Josh Hart",
@@ -6014,7 +7397,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 198,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    10,
+    80,
+    8,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Cam Thomas",
@@ -6045,7 +7435,14 @@
     "model v2: matchup x0.932"
    ],
    "id": 199,
-   "matchup": 0.932
+   "matchup": 0.932,
+   "mr": [
+    78,
+    80,
+    33,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Mikal Bridges",
@@ -6073,7 +7470,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 200,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    28,
+    80,
+    5,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jordan Goodwin",
@@ -6085,24 +7489,31 @@
    "odds": -114,
    "book": "DraftKings",
    "S": 51.8,
-   "U": 47.2,
-   "C0": 50.0,
-   "C": 50.0,
+   "U": 47.0,
+   "C0": 49.9,
+   "C": 49.9,
    "be": 53.3,
    "minutes": 22.0,
    "starter": false,
    "questionable": false,
    "sam_proj": 1.9,
-   "model_proj": 1.72,
+   "model_proj": 1.71,
    "source": "board",
    "tier": "board",
    "flags": [
     "bench role",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.009"
+    "model v2: matchup x1.004"
    ],
    "id": 201,
-   "matchup": 1.009
+   "matchup": 1.004,
+   "mr": [
+    21,
+    41,
+    13,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Cam Thomas",
@@ -6133,7 +7544,14 @@
     "model v2: matchup x0.932"
    ],
    "id": 202,
-   "matchup": 0.932
+   "matchup": 0.932,
+   "mr": [
+    78,
+    80,
+    33,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Zion Williamson",
@@ -6163,7 +7581,14 @@
     "model v2: matchup x1.032"
    ],
    "id": 203,
-   "matchup": 1.032
+   "matchup": 1.032,
+   "mr": [
+    19,
+    72,
+    5,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Cam Thomas",
@@ -6192,7 +7617,14 @@
     "model v2: matchup x0.932"
    ],
    "id": 204,
-   "matchup": 0.932
+   "matchup": 0.932,
+   "mr": [
+    78,
+    80,
+    33,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Duncan Robinson",
@@ -6222,7 +7654,14 @@
     "model v2: matchup x1.078"
    ],
    "id": 205,
-   "matchup": 1.078
+   "matchup": 1.078,
+   "mr": [
+    2,
+    72,
+    2,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Ace Bailey",
@@ -6251,7 +7690,14 @@
     "model v2: matchup x0.995"
    ],
    "id": 206,
-   "matchup": 0.995
+   "matchup": 0.995,
+   "mr": [
+    45,
+    72,
+    13,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Ja'Kobe Walter",
@@ -6280,7 +7726,14 @@
     "model v2: matchup x1.049"
    ],
    "id": 207,
-   "matchup": 1.049
+   "matchup": 1.049,
+   "mr": [
+    11,
+    72,
+    3,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Mikal Bridges",
@@ -6292,24 +7745,31 @@
    "odds": 128,
    "book": "FanDuel",
    "S": 40.3,
-   "U": 35.1,
-   "C0": 38.2,
-   "C": 38.2,
+   "U": 34.7,
+   "C0": 38.0,
+   "C": 38.0,
    "be": 43.9,
    "minutes": 34.0,
    "starter": true,
    "questionable": false,
    "sam_proj": 2.4,
-   "model_proj": 2.2,
+   "model_proj": 2.18,
    "source": "board",
    "tier": "board",
    "flags": [
     "plus-money rung (tail assumptions)",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.997"
+    "model v2: matchup x0.990"
    ],
    "id": 208,
-   "matchup": 0.997
+   "matchup": 0.99,
+   "mr": [
+    25,
+    41,
+    11,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Lauri Markkanen",
@@ -6341,7 +7801,14 @@
     "trans_factor": 0.998,
     "teammate_out_ast": 0.04
    },
-   "matchup": 0.95
+   "matchup": 0.95,
+   "mr": [
+    54,
+    64,
+    13,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Jaren Jackson Jr",
@@ -6371,7 +7838,14 @@
     "model v2: matchup x0.936"
    ],
    "id": 210,
-   "matchup": 0.936
+   "matchup": 0.936,
+   "mr": [
+    76,
+    80,
+    19,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Miles Bridges",
@@ -6399,7 +7873,14 @@
     "model v2: matchup x1.003"
    ],
    "id": 211,
-   "matchup": 1.003
+   "matchup": 1.003,
+   "mr": [
+    45,
+    80,
+    10,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Oso Ighodaro",
@@ -6429,7 +7910,14 @@
     "model v2: matchup x1.066"
    ],
    "id": 212,
-   "matchup": 1.066
+   "matchup": 1.066,
+   "mr": [
+    7,
+    72,
+    4,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Svi Mykhailiuk",
@@ -6458,7 +7946,14 @@
     "model v2: matchup x0.953"
    ],
    "id": 213,
-   "matchup": 0.953
+   "matchup": 0.953,
+   "mr": [
+    71,
+    80,
+    24,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Cam Thomas",
@@ -6488,7 +7983,14 @@
     "model v2: matchup x0.932"
    ],
    "id": 214,
-   "matchup": 0.932
+   "matchup": 0.932,
+   "mr": [
+    78,
+    80,
+    33,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Josh Giddey",
@@ -6518,7 +8020,14 @@
     "model v2: matchup x0.932"
    ],
    "id": 215,
-   "matchup": 0.932
+   "matchup": 0.932,
+   "mr": [
+    79,
+    80,
+    34,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jaren Jackson Jr",
@@ -6548,7 +8057,14 @@
     "model v2: matchup x0.972"
    ],
    "id": 216,
-   "matchup": 0.972
+   "matchup": 0.972,
+   "mr": [
+    63,
+    72,
+    17,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Alperen Sengun",
@@ -6578,7 +8094,14 @@
     "model v2: matchup x1.002"
    ],
    "id": 217,
-   "matchup": 1.002
+   "matchup": 1.002,
+   "mr": [
+    46,
+    80,
+    24,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Mikal Bridges",
@@ -6607,7 +8130,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 218,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    28,
+    80,
+    5,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jaren Jackson Jr",
@@ -6636,7 +8166,14 @@
     "model v2: matchup x0.936"
    ],
    "id": 219,
-   "matchup": 0.936
+   "matchup": 0.936,
+   "mr": [
+    76,
+    80,
+    19,
+    19,
+    "B"
+   ]
   },
   {
    "player": "OG Anunoby",
@@ -6665,7 +8202,14 @@
     "model v2: matchup x0.993"
    ],
    "id": 220,
-   "matchup": 0.993
+   "matchup": 0.993,
+   "mr": [
+    48,
+    72,
+    15,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Jaren Jackson Jr",
@@ -6698,7 +8242,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": -0.12
    },
-   "matchup": 0.939
+   "matchup": 0.939,
+   "mr": [
+    58,
+    64,
+    11,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Cam Thomas",
@@ -6729,7 +8280,14 @@
     "model v2: matchup x1.001"
    ],
    "id": 222,
-   "matchup": 1.001
+   "matchup": 1.001,
+   "mr": [
+    34,
+    72,
+    18,
+    31,
+    "G"
+   ]
   },
   {
    "player": "OG Anunoby",
@@ -6758,7 +8316,14 @@
     "model v2: matchup x1.016"
    ],
    "id": 223,
-   "matchup": 1.016
+   "matchup": 1.016,
+   "mr": [
+    30,
+    80,
+    7,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Mitchell Robinson",
@@ -6788,7 +8353,14 @@
     "model v2: matchup x0.989"
    ],
    "id": 224,
-   "matchup": 0.989
+   "matchup": 0.989,
+   "mr": [
+    53,
+    72,
+    14,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Baylor Scheierman",
@@ -6819,7 +8391,14 @@
     "model v2: matchup x1.009"
    ],
    "id": 225,
-   "matchup": 1.009
+   "matchup": 1.009,
+   "mr": [
+    40,
+    80,
+    7,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Devin Booker",
@@ -6853,7 +8432,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": 0.04
    },
-   "matchup": 1.005
+   "matchup": 1.005,
+   "mr": [
+    24,
+    64,
+    15,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Jaren Jackson Jr",
@@ -6881,7 +8467,14 @@
     "model v2: matchup x0.936"
    ],
    "id": 227,
-   "matchup": 0.936
+   "matchup": 0.936,
+   "mr": [
+    76,
+    80,
+    19,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Isaiah Joe",
@@ -6909,7 +8502,14 @@
     "model v2: matchup x1.085"
    ],
    "id": 228,
-   "matchup": 1.085
+   "matchup": 1.085,
+   "mr": [
+    1,
+    72,
+    1,
+    22,
+    "W"
+   ]
   },
   {
    "player": "OG Anunoby",
@@ -6937,7 +8537,14 @@
     "model v2: matchup x1.016"
    ],
    "id": 229,
-   "matchup": 1.016
+   "matchup": 1.016,
+   "mr": [
+    30,
+    80,
+    7,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Neemias Queta",
@@ -6971,7 +8578,14 @@
     "trans_factor": 1.002,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.999
+   "matchup": 0.999,
+   "mr": [
+    28,
+    64,
+    7,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Joel Embiid",
@@ -7003,7 +8617,14 @@
     "trans_factor": 0.999,
     "teammate_out_ast": 0.02
    },
-   "matchup": 0.997
+   "matchup": 0.997,
+   "mr": [
+    29,
+    64,
+    18,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Alperen Sengun",
@@ -7032,7 +8653,14 @@
     "model v2: matchup x1.002"
    ],
    "id": 232,
-   "matchup": 1.002
+   "matchup": 1.002,
+   "mr": [
+    46,
+    80,
+    24,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jaren Jackson Jr",
@@ -7062,7 +8690,14 @@
     "model v2: matchup x0.936"
    ],
    "id": 233,
-   "matchup": 0.936
+   "matchup": 0.936,
+   "mr": [
+    76,
+    80,
+    19,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Miles Bridges",
@@ -7074,7 +8709,7 @@
    "odds": -140,
    "book": "BetMGM",
    "S": 55.3,
-   "U": 53.6,
+   "U": 53.5,
    "C0": 54.7,
    "C": 54.7,
    "be": 58.3,
@@ -7086,12 +8721,18 @@
    "source": "board",
    "tier": "board",
    "flags": [
-    "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.970"
+    "model v2: matchup x0.968"
    ],
    "id": 234,
-   "matchup": 0.97
+   "matchup": 0.968,
+   "mr": [
+    32,
+    41,
+    3,
+    6,
+    "B"
+   ]
   },
   {
    "player": "OG Anunoby",
@@ -7119,7 +8760,14 @@
     "model v2: matchup x1.016"
    ],
    "id": 235,
-   "matchup": 1.016
+   "matchup": 1.016,
+   "mr": [
+    30,
+    80,
+    7,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Svi Mykhailiuk",
@@ -7147,7 +8795,14 @@
     "model v2: matchup x0.953"
    ],
    "id": 236,
-   "matchup": 0.953
+   "matchup": 0.953,
+   "mr": [
+    71,
+    80,
+    24,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Derrick White",
@@ -7177,7 +8832,14 @@
     "model v2: matchup x1.020"
    ],
    "id": 237,
-   "matchup": 1.02
+   "matchup": 1.02,
+   "mr": [
+    21,
+    80,
+    17,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jordan Walsh",
@@ -7189,25 +8851,32 @@
    "odds": -160,
    "book": "FanDuel",
    "S": 54.0,
-   "U": 51.9,
-   "C0": 53.2,
-   "C": 53.2,
+   "U": 52.2,
+   "C0": 53.3,
+   "C": 53.3,
    "be": 61.5,
    "minutes": 17.0,
    "starter": true,
    "questionable": false,
    "sam_proj": 1.0,
-   "model_proj": 0.98,
+   "model_proj": 0.99,
    "source": "board",
    "tier": "board",
    "flags": [
     "price -150 or worse (edge shrunk 3 points)",
     "spread 9+ (blowout minutes risk)",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.939"
+    "model v2: matchup x0.948"
    ],
    "id": 238,
-   "matchup": 0.939
+   "matchup": 0.948,
+   "mr": [
+    40,
+    41,
+    5,
+    6,
+    "B"
+   ]
   },
   {
    "player": "Miles Bridges",
@@ -7236,7 +8905,14 @@
     "model v2: matchup x1.003"
    ],
    "id": 239,
-   "matchup": 1.003
+   "matchup": 1.003,
+   "mr": [
+    45,
+    80,
+    10,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Karl-Anthony Towns",
@@ -7268,7 +8944,14 @@
     "trans_factor": 1.006,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.969
+   "matchup": 0.969,
+   "mr": [
+    47,
+    64,
+    29,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Kyshawn George",
@@ -7301,7 +8984,14 @@
     "trans_factor": 0.985,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.99
+   "matchup": 0.99,
+   "mr": [
+    35,
+    64,
+    23,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Jalen Brunson",
@@ -7329,7 +9019,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 242,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    11,
+    80,
+    9,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jakob Poeltl",
@@ -7359,7 +9056,14 @@
     "model v2: matchup x1.044"
    ],
    "id": 243,
-   "matchup": 1.044
+   "matchup": 1.044,
+   "mr": [
+    2,
+    80,
+    2,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Nic Claxton",
@@ -7389,7 +9093,14 @@
     "model v2: matchup x0.940"
    ],
    "id": 244,
-   "matchup": 0.94
+   "matchup": 0.94,
+   "mr": [
+    75,
+    80,
+    18,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Saddiq Bey",
@@ -7401,24 +9112,31 @@
    "odds": -105,
    "book": "Fanatics",
    "S": 46.4,
-   "U": 45.3,
-   "C0": 46.0,
-   "C": 46.0,
+   "U": 45.5,
+   "C0": 46.1,
+   "C": 46.1,
    "be": 51.2,
    "minutes": 24.0,
    "starter": false,
    "questionable": true,
    "sam_proj": 1.7,
-   "model_proj": 1.68,
+   "model_proj": 1.69,
    "source": "board",
    "tier": "board",
    "flags": [
     "bench role",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.956"
+    "model v2: matchup x0.960"
    ],
    "id": 245,
-   "matchup": 0.956
+   "matchup": 0.96,
+   "mr": [
+    34,
+    41,
+    16,
+    17,
+    "W"
+   ]
   },
   {
    "player": "OG Anunoby",
@@ -7451,7 +9169,14 @@
     "trans_factor": 1.015,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.969
+   "matchup": 0.969,
+   "mr": [
+    46,
+    64,
+    9,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Josh Giddey",
@@ -7480,7 +9205,14 @@
     "model v2: matchup x0.932"
    ],
    "id": 247,
-   "matchup": 0.932
+   "matchup": 0.932,
+   "mr": [
+    79,
+    80,
+    34,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Baylor Scheierman",
@@ -7510,7 +9242,14 @@
     "model v2: matchup x1.009"
    ],
    "id": 248,
-   "matchup": 1.009
+   "matchup": 1.009,
+   "mr": [
+    40,
+    80,
+    7,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Gui Santos",
@@ -7541,7 +9280,14 @@
     "model v2: matchup x0.998"
    ],
    "id": 249,
-   "matchup": 0.998
+   "matchup": 0.998,
+   "mr": [
+    51,
+    80,
+    14,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Svi Mykhailiuk",
@@ -7570,7 +9316,14 @@
     "model v2: matchup x0.953"
    ],
    "id": 250,
-   "matchup": 0.953
+   "matchup": 0.953,
+   "mr": [
+    71,
+    80,
+    24,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jalen Brunson",
@@ -7599,7 +9352,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 251,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    11,
+    80,
+    9,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jalen Brunson",
@@ -7627,7 +9387,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 252,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    11,
+    80,
+    9,
+    35,
+    "G"
+   ]
   },
   {
    "player": "OG Anunoby",
@@ -7656,7 +9423,14 @@
     "model v2: matchup x1.016"
    ],
    "id": 253,
-   "matchup": 1.016
+   "matchup": 1.016,
+   "mr": [
+    30,
+    80,
+    7,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jalen Green",
@@ -7688,7 +9462,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": -0.05
    },
-   "matchup": 0.938
+   "matchup": 0.938,
+   "mr": [
+    59,
+    64,
+    15,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Josh Hart",
@@ -7716,7 +9497,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 255,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    10,
+    80,
+    8,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Nic Claxton",
@@ -7746,7 +9534,14 @@
     "model v2: matchup x0.940"
    ],
    "id": 256,
-   "matchup": 0.94
+   "matchup": 0.94,
+   "mr": [
+    75,
+    80,
+    18,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Derrick White",
@@ -7776,7 +9571,14 @@
     "model v2: matchup x1.020"
    ],
    "id": 257,
-   "matchup": 1.02
+   "matchup": 1.02,
+   "mr": [
+    21,
+    80,
+    17,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jayson Tatum",
@@ -7806,7 +9608,14 @@
     "model v2: matchup x1.022"
    ],
    "id": 258,
-   "matchup": 1.022
+   "matchup": 1.022,
+   "mr": [
+    17,
+    80,
+    14,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Gui Santos",
@@ -7835,7 +9644,14 @@
     "model v2: matchup x0.998"
    ],
    "id": 259,
-   "matchup": 0.998
+   "matchup": 0.998,
+   "mr": [
+    51,
+    80,
+    14,
+    26,
+    "W"
+   ]
   },
   {
    "player": "R.J. Barrett",
@@ -7867,7 +9683,14 @@
     "trans_factor": 0.992,
     "teammate_out_ast": -0.06
    },
-   "matchup": 1.036
+   "matchup": 1.036,
+   "mr": [
+    11,
+    64,
+    6,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Jalen Brunson",
@@ -7896,7 +9719,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 261,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    11,
+    80,
+    9,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jeremiah Fears",
@@ -7928,7 +9758,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": 0.02
    },
-   "matchup": 0.937
+   "matchup": 0.937,
+   "mr": [
+    60,
+    64,
+    34,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Kyshawn George",
@@ -7959,7 +9796,14 @@
     "model v2: matchup x0.957"
    ],
    "id": 263,
-   "matchup": 0.957
+   "matchup": 0.957,
+   "mr": [
+    69,
+    72,
+    29,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Gui Santos",
@@ -7990,7 +9834,14 @@
     "model v2: matchup x0.970"
    ],
    "id": 264,
-   "matchup": 0.97
+   "matchup": 0.97,
+   "mr": [
+    64,
+    72,
+    20,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Alperen Sengun",
@@ -8019,7 +9870,14 @@
     "model v2: matchup x1.002"
    ],
    "id": 265,
-   "matchup": 1.002
+   "matchup": 1.002,
+   "mr": [
+    46,
+    80,
+    24,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Alperen Sengun",
@@ -8049,7 +9907,14 @@
     "model v2: matchup x1.002"
    ],
    "id": 266,
-   "matchup": 1.002
+   "matchup": 1.002,
+   "mr": [
+    46,
+    80,
+    24,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Josh Giddey",
@@ -8079,7 +9944,14 @@
     "model v2: matchup x0.932"
    ],
    "id": 267,
-   "matchup": 0.932
+   "matchup": 0.932,
+   "mr": [
+    79,
+    80,
+    34,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jakob Poeltl",
@@ -8112,7 +9984,14 @@
     "trans_factor": 0.999,
     "teammate_out_ast": 0.04
    },
-   "matchup": 1.038
+   "matchup": 1.038,
+   "mr": [
+    6,
+    64,
+    2,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Georges Niang",
@@ -8144,7 +10023,14 @@
     "model v2: matchup x0.995"
    ],
    "id": 269,
-   "matchup": 0.995
+   "matchup": 0.995,
+   "mr": [
+    52,
+    80,
+    15,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Alperen Sengun",
@@ -8177,7 +10063,14 @@
     "trans_factor": 1.009,
     "teammate_out_ast": 0.0
    },
-   "matchup": 1.05
+   "matchup": 1.05,
+   "mr": [
+    2,
+    64,
+    2,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Alex Sarr",
@@ -8205,10 +10098,17 @@
     "no teammate-out adjustment (new-team outs, no sample)",
     "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.972"
+    "model v2: matchup x0.971"
    ],
    "id": 271,
-   "matchup": 0.972
+   "matchup": 0.971,
+   "mr": [
+    30,
+    41,
+    2,
+    6,
+    "B"
+   ]
   },
   {
    "player": "Collin Murray-Boyles",
@@ -8235,10 +10135,17 @@
     "plus-money rung (tail assumptions)",
     "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.009"
+    "model v2: matchup x1.008"
    ],
    "id": 272,
-   "matchup": 1.009
+   "matchup": 1.008,
+   "mr": [
+    17,
+    41,
+    1,
+    6,
+    "B"
+   ]
   },
   {
    "player": "Zion Williamson",
@@ -8268,7 +10175,14 @@
     "model v2: matchup x0.980"
    ],
    "id": 273,
-   "matchup": 0.98
+   "matchup": 0.98,
+   "mr": [
+    60,
+    80,
+    17,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Norman Powell",
@@ -8298,7 +10212,14 @@
     "model v2: matchup x0.999"
    ],
    "id": 274,
-   "matchup": 0.999
+   "matchup": 0.999,
+   "mr": [
+    39,
+    72,
+    10,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Gui Santos",
@@ -8328,7 +10249,14 @@
     "model v2: matchup x0.998"
    ],
    "id": 275,
-   "matchup": 0.998
+   "matchup": 0.998,
+   "mr": [
+    51,
+    80,
+    14,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Derrick White",
@@ -8362,7 +10290,14 @@
     "trans_factor": 1.015,
     "teammate_out_ast": 0.0
    },
-   "matchup": 1.004
+   "matchup": 1.004,
+   "mr": [
+    26,
+    64,
+    17,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Ja'Kobe Walter",
@@ -8391,7 +10326,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 277,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    33,
+    80,
+    9,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Josh Hart",
@@ -8420,7 +10362,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 278,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    10,
+    80,
+    8,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Trae Young",
@@ -8454,7 +10403,14 @@
     "trans_factor": 0.981,
     "teammate_out_ast": 0.01
    },
-   "matchup": 0.988
+   "matchup": 0.988,
+   "mr": [
+    36,
+    64,
+    24,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Ja'Kobe Walter",
@@ -8483,7 +10439,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 280,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    33,
+    80,
+    9,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Trae Young",
@@ -8517,7 +10480,14 @@
     "trans_factor": 0.981,
     "teammate_out_ast": 0.01
    },
-   "matchup": 0.988
+   "matchup": 0.988,
+   "mr": [
+    36,
+    64,
+    24,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Michael Porter Jr.",
@@ -8546,7 +10516,14 @@
     "model v2: matchup x0.967"
    ],
    "id": 282,
-   "matchup": 0.967
+   "matchup": 0.967,
+   "mr": [
+    66,
+    80,
+    16,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Josh Hart",
@@ -8579,7 +10556,14 @@
     "trans_factor": 1.021,
     "teammate_out_ast": -0.05
    },
-   "matchup": 0.969
+   "matchup": 0.969,
+   "mr": [
+    45,
+    64,
+    28,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Zion Williamson",
@@ -8609,7 +10593,14 @@
     "model v2: matchup x0.980"
    ],
    "id": 284,
-   "matchup": 0.98
+   "matchup": 0.98,
+   "mr": [
+    60,
+    80,
+    17,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Baylor Scheierman",
@@ -8640,7 +10631,14 @@
     "model v2: matchup x1.009"
    ],
    "id": 285,
-   "matchup": 1.009
+   "matchup": 1.009,
+   "mr": [
+    40,
+    80,
+    7,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jayson Tatum",
@@ -8669,7 +10667,14 @@
     "model v2: matchup x1.022"
    ],
    "id": 286,
-   "matchup": 1.022
+   "matchup": 1.022,
+   "mr": [
+    17,
+    80,
+    14,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Zion Williamson",
@@ -8699,7 +10704,14 @@
     "model v2: matchup x0.980"
    ],
    "id": 287,
-   "matchup": 0.98
+   "matchup": 0.98,
+   "mr": [
+    60,
+    80,
+    17,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jeremiah Fears",
@@ -8728,7 +10740,14 @@
     "model v2: matchup x0.970"
    ],
    "id": 288,
-   "matchup": 0.97
+   "matchup": 0.97,
+   "mr": [
+    64,
+    80,
+    31,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Derrick White",
@@ -8757,7 +10776,14 @@
     "model v2: matchup x1.020"
    ],
    "id": 289,
-   "matchup": 1.02
+   "matchup": 1.02,
+   "mr": [
+    21,
+    80,
+    17,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jordan Goodwin",
@@ -8788,7 +10814,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 290,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    35,
+    80,
+    22,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Kyshawn George",
@@ -8802,7 +10835,7 @@
    "S": 56.9,
    "U": 58.9,
    "C0": 57.3,
-   "C": 59.3,
+   "C": 59.2,
    "be": 65.0,
    "minutes": 34.0,
    "starter": true,
@@ -8819,7 +10852,14 @@
     "model v2: matchup x0.949"
    ],
    "id": 291,
-   "matchup": 0.949
+   "matchup": 0.949,
+   "mr": [
+    39,
+    41,
+    18,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Michael Porter Jr.",
@@ -8847,7 +10887,14 @@
     "model v2: matchup x0.967"
    ],
    "id": 292,
-   "matchup": 0.967
+   "matchup": 0.967,
+   "mr": [
+    66,
+    80,
+    16,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Ryan Dunn",
@@ -8875,7 +10922,14 @@
     "model v2: matchup x1.039"
    ],
    "id": 293,
-   "matchup": 1.039
+   "matchup": 1.039,
+   "mr": [
+    16,
+    72,
+    6,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Georges Niang",
@@ -8906,7 +10960,14 @@
     "model v2: matchup x0.995"
    ],
    "id": 294,
-   "matchup": 0.995
+   "matchup": 0.995,
+   "mr": [
+    52,
+    80,
+    15,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Paul George",
@@ -8939,7 +11000,14 @@
     "trans_factor": 1.011,
     "teammate_out_ast": 0.0
    },
-   "matchup": 1.006
+   "matchup": 1.006,
+   "mr": [
+    23,
+    64,
+    14,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Derrick White",
@@ -8968,7 +11036,14 @@
     "model v2: matchup x0.996"
    ],
    "id": 296,
-   "matchup": 0.996
+   "matchup": 0.996,
+   "mr": [
+    43,
+    72,
+    21,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Zion Williamson",
@@ -8996,7 +11071,14 @@
     "model v2: matchup x0.980"
    ],
    "id": 297,
-   "matchup": 0.98
+   "matchup": 0.98,
+   "mr": [
+    60,
+    80,
+    17,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Gui Santos",
@@ -9027,7 +11109,14 @@
     "model v2: matchup x0.970"
    ],
    "id": 298,
-   "matchup": 0.97
+   "matchup": 0.97,
+   "mr": [
+    64,
+    72,
+    20,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Trae Young",
@@ -9057,7 +11146,14 @@
     "model v2: matchup x0.959"
    ],
    "id": 299,
-   "matchup": 0.959
+   "matchup": 0.959,
+   "mr": [
+    67,
+    72,
+    28,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Jayson Tatum",
@@ -9087,7 +11183,14 @@
     "model v2: matchup x1.022"
    ],
    "id": 300,
-   "matchup": 1.022
+   "matchup": 1.022,
+   "mr": [
+    17,
+    80,
+    14,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Saddiq Bey",
@@ -9120,7 +11223,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.934
+   "matchup": 0.934,
+   "mr": [
+    64,
+    64,
+    17,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Svi Mykhailiuk",
@@ -9149,7 +11259,14 @@
     "model v2: matchup x0.986"
    ],
    "id": 302,
-   "matchup": 0.986
+   "matchup": 0.986,
+   "mr": [
+    56,
+    72,
+    18,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Jayson Tatum",
@@ -9183,7 +11300,14 @@
     "trans_factor": 1.013,
     "teammate_out_ast": 0.0
    },
-   "matchup": 1.008
+   "matchup": 1.008,
+   "mr": [
+    21,
+    64,
+    12,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Jeremiah Fears",
@@ -9212,7 +11336,14 @@
     "model v2: matchup x0.970"
    ],
    "id": 304,
-   "matchup": 0.97
+   "matchup": 0.97,
+   "mr": [
+    64,
+    80,
+    31,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Ja'Kobe Walter",
@@ -9240,7 +11371,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 305,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    33,
+    80,
+    9,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Collin Murray-Boyles",
@@ -9274,7 +11412,14 @@
     "trans_factor": 0.995,
     "teammate_out_ast": -0.02
    },
-   "matchup": 1.036
+   "matchup": 1.036,
+   "mr": [
+    10,
+    64,
+    3,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Jordan Goodwin",
@@ -9304,7 +11449,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 307,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    35,
+    80,
+    22,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Derik Queen",
@@ -9334,7 +11486,14 @@
     "model v2: matchup x0.970"
    ],
    "id": 308,
-   "matchup": 0.97
+   "matchup": 0.97,
+   "mr": [
+    65,
+    80,
+    15,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jayson Tatum",
@@ -9363,7 +11522,14 @@
     "model v2: matchup x1.022"
    ],
    "id": 309,
-   "matchup": 1.022
+   "matchup": 1.022,
+   "mr": [
+    17,
+    80,
+    14,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Alperen Sengun",
@@ -9396,7 +11562,14 @@
     "trans_factor": 1.009,
     "teammate_out_ast": 0.0
    },
-   "matchup": 1.05
+   "matchup": 1.05,
+   "mr": [
+    2,
+    64,
+    2,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Karl-Anthony Towns",
@@ -9408,23 +11581,30 @@
    "odds": -110,
    "book": "Fanatics",
    "S": 44.2,
-   "U": 43.5,
-   "C0": 43.7,
-   "C": 43.5,
+   "U": 44.1,
+   "C0": 43.9,
+   "C": 43.9,
    "be": 52.4,
    "minutes": 34.0,
    "starter": true,
    "questionable": false,
    "sam_proj": 1.6,
-   "model_proj": 1.6,
+   "model_proj": 1.62,
    "source": "board",
    "tier": "board",
    "flags": [
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.011"
+    "model v2: matchup x1.023"
    ],
    "id": 311,
-   "matchup": 1.011
+   "matchup": 1.023,
+   "mr": [
+    6,
+    41,
+    4,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Paul George",
@@ -9455,7 +11635,14 @@
     "model v2: matchup x1.019"
    ],
    "id": 312,
-   "matchup": 1.019
+   "matchup": 1.019,
+   "mr": [
+    25,
+    80,
+    19,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Brandon Williams",
@@ -9486,7 +11673,14 @@
     "model v2: matchup x0.946"
    ],
    "id": 313,
-   "matchup": 0.946
+   "matchup": 0.946,
+   "mr": [
+    70,
+    72,
+    30,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Payton Pritchard",
@@ -9517,7 +11711,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 314,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    27,
+    80,
+    21,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Nic Claxton",
@@ -9548,7 +11749,14 @@
     "model v2: matchup x0.967"
    ],
    "id": 315,
-   "matchup": 0.967
+   "matchup": 0.967,
+   "mr": [
+    66,
+    72,
+    18,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jayson Tatum",
@@ -9578,7 +11786,14 @@
     "model v2: matchup x1.022"
    ],
    "id": 316,
-   "matchup": 1.022
+   "matchup": 1.022,
+   "mr": [
+    17,
+    80,
+    14,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Michael Porter Jr.",
@@ -9607,7 +11822,14 @@
     "model v2: matchup x0.967"
    ],
    "id": 317,
-   "matchup": 0.967
+   "matchup": 0.967,
+   "mr": [
+    66,
+    80,
+    16,
+    19,
+    "B"
+   ]
   },
   {
    "player": "LeBron James",
@@ -9637,7 +11859,14 @@
     "model v2: matchup x1.029"
    ],
    "id": 318,
-   "matchup": 1.029
+   "matchup": 1.029,
+   "mr": [
+    21,
+    72,
+    8,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Michael Porter Jr.",
@@ -9666,7 +11895,14 @@
     "model v2: matchup x0.967"
    ],
    "id": 319,
-   "matchup": 0.967
+   "matchup": 0.967,
+   "mr": [
+    66,
+    80,
+    16,
+    19,
+    "B"
+   ]
   },
   {
    "player": "LeBron James",
@@ -9696,7 +11932,14 @@
     "model v2: matchup x1.029"
    ],
    "id": 320,
-   "matchup": 1.029
+   "matchup": 1.029,
+   "mr": [
+    21,
+    72,
+    8,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Payton Pritchard",
@@ -9727,7 +11970,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 321,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    27,
+    80,
+    21,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Collin Murray-Boyles",
@@ -9756,7 +12006,14 @@
     "model v2: matchup x1.044"
    ],
    "id": 322,
-   "matchup": 1.044
+   "matchup": 1.044,
+   "mr": [
+    1,
+    80,
+    1,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Ja'Kobe Walter",
@@ -9785,7 +12042,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 323,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    33,
+    80,
+    9,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jalen Green",
@@ -9815,7 +12079,14 @@
     "model v2: matchup x0.956"
    ],
    "id": 324,
-   "matchup": 0.956
+   "matchup": 0.956,
+   "mr": [
+    38,
+    41,
+    17,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Jalen Green",
@@ -9845,7 +12116,14 @@
     "model v2: matchup x0.975"
    ],
    "id": 325,
-   "matchup": 0.975
+   "matchup": 0.975,
+   "mr": [
+    62,
+    80,
+    18,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jayson Tatum",
@@ -9875,7 +12153,14 @@
     "model v2: matchup x0.987"
    ],
    "id": 326,
-   "matchup": 0.987
+   "matchup": 0.987,
+   "mr": [
+    54,
+    72,
+    23,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Nic Claxton",
@@ -9905,7 +12190,14 @@
     "model v2: matchup x0.940"
    ],
    "id": 327,
-   "matchup": 0.94
+   "matchup": 0.94,
+   "mr": [
+    75,
+    80,
+    18,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Paul George",
@@ -9935,7 +12227,14 @@
     "model v2: matchup x0.975"
    ],
    "id": 328,
-   "matchup": 0.975
+   "matchup": 0.975,
+   "mr": [
+    62,
+    72,
+    27,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Jalen Green",
@@ -9964,7 +12263,14 @@
     "model v2: matchup x0.975"
    ],
    "id": 329,
-   "matchup": 0.975
+   "matchup": 0.975,
+   "mr": [
+    62,
+    80,
+    18,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Derrick White",
@@ -9994,7 +12300,14 @@
     "model v2: matchup x1.020"
    ],
    "id": 330,
-   "matchup": 1.02
+   "matchup": 1.02,
+   "mr": [
+    21,
+    80,
+    17,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Nic Claxton",
@@ -10024,7 +12337,14 @@
     "model v2: matchup x0.967"
    ],
    "id": 331,
-   "matchup": 0.967
+   "matchup": 0.967,
+   "mr": [
+    66,
+    72,
+    18,
+    19,
+    "B"
+   ]
   },
   {
    "player": "R.J. Barrett",
@@ -10036,7 +12356,7 @@
    "odds": -110,
    "book": "DraftKings",
    "S": 41.4,
-   "U": 44.3,
+   "U": 44.4,
    "C0": 42.6,
    "C": 42.6,
    "be": 52.4,
@@ -10049,10 +12369,17 @@
    "tier": "board",
    "flags": [
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.004"
+    "model v2: matchup x1.006"
    ],
    "id": 332,
-   "matchup": 1.004
+   "matchup": 1.006,
+   "mr": [
+    20,
+    41,
+    12,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Paul Reed Jr",
@@ -10112,7 +12439,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 334,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    27,
+    80,
+    21,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jayson Tatum",
@@ -10124,25 +12458,32 @@
    "odds": -170,
    "book": "Fanatics",
    "S": 48.6,
-   "U": 47.1,
-   "C0": 48.0,
-   "C": 48.0,
+   "U": 46.7,
+   "C0": 47.8,
+   "C": 47.8,
    "be": 63.0,
    "minutes": 34.0,
    "starter": true,
    "questionable": false,
    "sam_proj": 2.9,
-   "model_proj": 2.89,
+   "model_proj": 2.87,
    "source": "board",
    "tier": "board",
    "flags": [
     "price -150 or worse (edge shrunk 3 points)",
     "spread 9+ (blowout minutes risk)",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.964"
+    "model v2: matchup x0.958"
    ],
    "id": 335,
-   "matchup": 0.964
+   "matchup": 0.958,
+   "mr": [
+    37,
+    41,
+    17,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Derik Queen",
@@ -10176,7 +12517,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": -0.01
    },
-   "matchup": 0.937
+   "matchup": 0.937,
+   "mr": [
+    61,
+    64,
+    12,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Norman Powell",
@@ -10210,7 +12558,14 @@
     "trans_factor": 0.993,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.956
+   "matchup": 0.956,
+   "mr": [
+    49,
+    64,
+    11,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Zion Williamson",
@@ -10239,7 +12594,14 @@
     "model v2: matchup x0.980"
    ],
    "id": 338,
-   "matchup": 0.98
+   "matchup": 0.98,
+   "mr": [
+    60,
+    80,
+    17,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Paul George",
@@ -10269,7 +12631,14 @@
     "model v2: matchup x1.019"
    ],
    "id": 339,
-   "matchup": 1.019
+   "matchup": 1.019,
+   "mr": [
+    25,
+    80,
+    19,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Zion Williamson",
@@ -10301,7 +12670,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": -0.01
    },
-   "matchup": 0.934
+   "matchup": 0.934,
+   "mr": [
+    63,
+    64,
+    16,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Georges Niang",
@@ -10333,7 +12709,14 @@
     "model v2: matchup x0.995"
    ],
    "id": 341,
-   "matchup": 0.995
+   "matchup": 0.995,
+   "mr": [
+    52,
+    80,
+    15,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Derik Queen",
@@ -10362,7 +12745,14 @@
     "model v2: matchup x0.970"
    ],
    "id": 342,
-   "matchup": 0.97
+   "matchup": 0.97,
+   "mr": [
+    65,
+    80,
+    15,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jalen Brunson",
@@ -10391,7 +12781,14 @@
     "model v2: matchup x1.000"
    ],
    "id": 343,
-   "matchup": 1.0
+   "matchup": 1.0,
+   "mr": [
+    38,
+    72,
+    20,
+    31,
+    "G"
+   ]
   },
   {
    "player": "AJ Dybantsa",
@@ -10420,7 +12817,14 @@
     "model v2: matchup x0.987"
    ],
    "id": 344,
-   "matchup": 0.987
+   "matchup": 0.987,
+   "mr": [
+    55,
+    72,
+    15,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Charles Bassey",
@@ -10450,7 +12854,14 @@
     "model v2: matchup x0.982"
    ],
    "id": 345,
-   "matchup": 0.982
+   "matchup": 0.982,
+   "mr": [
+    57,
+    80,
+    12,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Amen Thompson",
@@ -10480,7 +12891,14 @@
     "model v2: matchup x1.010"
    ],
    "id": 346,
-   "matchup": 1.01
+   "matchup": 1.01,
+   "mr": [
+    30,
+    72,
+    8,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jalen Brunson",
@@ -10512,7 +12930,14 @@
     "trans_factor": 1.018,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.97
+   "matchup": 0.97,
+   "mr": [
+    43,
+    64,
+    27,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Jeremiah Fears",
@@ -10541,7 +12966,14 @@
     "model v2: matchup x0.970"
    ],
    "id": 348,
-   "matchup": 0.97
+   "matchup": 0.97,
+   "mr": [
+    64,
+    80,
+    31,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jordan Walsh",
@@ -10572,7 +13004,14 @@
     "model v2: matchup x1.008"
    ],
    "id": 349,
-   "matchup": 1.008
+   "matchup": 1.008,
+   "mr": [
+    42,
+    80,
+    8,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Michael Porter Jr.",
@@ -10584,24 +13023,32 @@
    "odds": 105,
    "book": "Fanatics",
    "S": 34.2,
-   "U": 41.2,
-   "C0": 37.0,
-   "C": 37.2,
+   "U": 40.8,
+   "C0": 36.8,
+   "C": 37.1,
    "be": 48.8,
    "minutes": 31.0,
    "starter": true,
    "questionable": false,
    "sam_proj": 2.3,
-   "model_proj": 2.56,
+   "model_proj": 2.54,
    "source": "board",
    "tier": "board",
    "flags": [
     "plus-money rung (tail assumptions)",
+    "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.928"
+    "model v2: matchup x0.922"
    ],
    "id": 350,
-   "matchup": 0.928
+   "matchup": 0.922,
+   "mr": [
+    41,
+    41,
+    6,
+    6,
+    "B"
+   ]
   },
   {
    "player": "Kevin Durant",
@@ -10633,7 +13080,14 @@
     "trans_factor": 1.018,
     "teammate_out_ast": -0.02
    },
-   "matchup": 1.048
+   "matchup": 1.048,
+   "mr": [
+    5,
+    64,
+    1,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Jordan Goodwin",
@@ -10664,7 +13118,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 352,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    35,
+    80,
+    22,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Collin Murray-Boyles",
@@ -10692,7 +13153,14 @@
     "model v2: matchup x1.044"
    ],
    "id": 353,
-   "matchup": 1.044
+   "matchup": 1.044,
+   "mr": [
+    1,
+    80,
+    1,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Collin Murray-Boyles",
@@ -10720,7 +13188,14 @@
     "model v2: matchup x1.044"
    ],
    "id": 354,
-   "matchup": 1.044
+   "matchup": 1.044,
+   "mr": [
+    1,
+    80,
+    1,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Reed Sheppard",
@@ -10734,7 +13209,7 @@
    "S": 51.3,
    "U": 51.1,
    "C0": 51.2,
-   "C": 49.6,
+   "C": 49.5,
    "be": 62.3,
    "minutes": 18.0,
    "starter": false,
@@ -10746,11 +13221,19 @@
    "flags": [
     "price -150 or worse (edge shrunk 3 points)",
     "bench role",
+    "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.013"
+    "model v2: matchup x1.012"
    ],
    "id": 355,
-   "matchup": 1.013
+   "matchup": 1.012,
+   "mr": [
+    13,
+    41,
+    8,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Mitchell Robinson",
@@ -10780,7 +13263,14 @@
     "model v2: matchup x1.002"
    ],
    "id": 356,
-   "matchup": 1.002
+   "matchup": 1.002,
+   "mr": [
+    47,
+    80,
+    11,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Alex Sarr",
@@ -10815,7 +13305,14 @@
     "trans_factor": 0.987,
     "teammate_out_ast": -0.05
    },
-   "matchup": 0.988
+   "matchup": 0.988,
+   "mr": [
+    37,
+    64,
+    8,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Paul George",
@@ -10846,7 +13343,14 @@
     "model v2: matchup x1.019"
    ],
    "id": 358,
-   "matchup": 1.019
+   "matchup": 1.019,
+   "mr": [
+    25,
+    80,
+    19,
+    35,
+    "G"
+   ]
   },
   {
    "player": "AJ Dybantsa",
@@ -10880,7 +13384,14 @@
     "trans_factor": 0.983,
     "teammate_out_ast": -0.02
    },
-   "matchup": 0.985
+   "matchup": 0.985,
+   "mr": [
+    38,
+    64,
+    9,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Jalen Green",
@@ -10909,7 +13420,14 @@
     "model v2: matchup x0.975"
    ],
    "id": 360,
-   "matchup": 0.975
+   "matchup": 0.975,
+   "mr": [
+    62,
+    80,
+    18,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Ryan Dunn",
@@ -10943,7 +13461,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": 0.0
    },
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    18,
+    64,
+    4,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Paul Reed Jr",
@@ -11003,7 +13528,14 @@
     "model v2: matchup x1.019"
    ],
    "id": 363,
-   "matchup": 1.019
+   "matchup": 1.019,
+   "mr": [
+    25,
+    80,
+    19,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Paul Reed Jr",
@@ -11087,7 +13619,14 @@
     "model v2: matchup x1.022"
    ],
    "id": 366,
-   "matchup": 1.022
+   "matchup": 1.022,
+   "mr": [
+    18,
+    80,
+    15,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Michael Porter Jr.",
@@ -11116,7 +13655,14 @@
     "model v2: matchup x0.967"
    ],
    "id": 367,
-   "matchup": 0.967
+   "matchup": 0.967,
+   "mr": [
+    66,
+    80,
+    16,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Georges Niang",
@@ -11147,7 +13693,14 @@
     "model v2: matchup x0.975"
    ],
    "id": 368,
-   "matchup": 0.975
+   "matchup": 0.975,
+   "mr": [
+    61,
+    72,
+    19,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Jeremiah Fears",
@@ -11177,7 +13730,14 @@
     "model v2: matchup x0.970"
    ],
    "id": 369,
-   "matchup": 0.97
+   "matchup": 0.97,
+   "mr": [
+    64,
+    80,
+    31,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Neemias Queta",
@@ -11206,7 +13766,14 @@
     "model v2: matchup x0.997"
    ],
    "id": 370,
-   "matchup": 0.997
+   "matchup": 0.997,
+   "mr": [
+    41,
+    72,
+    10,
+    19,
+    "B"
+   ]
   },
   {
    "player": "VJ Edgecombe",
@@ -11220,7 +13787,7 @@
    "S": 38.3,
    "U": 48.6,
    "C0": 42.8,
-   "C": 42.9,
+   "C": 42.8,
    "be": 50.0,
    "minutes": 34.0,
    "starter": true,
@@ -11231,11 +13798,19 @@
    "tier": "board",
    "flags": [
     "plus-money rung (tail assumptions)",
+    "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.030"
+    "model v2: matchup x1.029"
    ],
    "id": 371,
-   "matchup": 1.03
+   "matchup": 1.029,
+   "mr": [
+    5,
+    41,
+    3,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Jordan Walsh",
@@ -11265,7 +13840,14 @@
     "model v2: matchup x1.008"
    ],
    "id": 372,
-   "matchup": 1.008
+   "matchup": 1.008,
+   "mr": [
+    42,
+    80,
+    8,
+    19,
+    "B"
+   ]
   },
   {
    "player": "LeBron James",
@@ -11295,7 +13877,14 @@
     "model v2: matchup x1.038"
    ],
    "id": 373,
-   "matchup": 1.038
+   "matchup": 1.038,
+   "mr": [
+    4,
+    80,
+    2,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Khaman Maluach",
@@ -11325,7 +13914,14 @@
     "model v2: matchup x1.012"
    ],
    "id": 374,
-   "matchup": 1.012
+   "matchup": 1.012,
+   "mr": [
+    38,
+    80,
+    5,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Paul Reed Jr",
@@ -11384,7 +13980,14 @@
     "model v2: matchup x0.983"
    ],
    "id": 376,
-   "matchup": 0.983
+   "matchup": 0.983,
+   "mr": [
+    56,
+    80,
+    29,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Paul Reed Jr",
@@ -11441,7 +14044,14 @@
     "model v2: matchup x1.022"
    ],
    "id": 378,
-   "matchup": 1.022
+   "matchup": 1.022,
+   "mr": [
+    18,
+    80,
+    15,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Nic Claxton",
@@ -11475,7 +14085,14 @@
     "trans_factor": 0.992,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.946
+   "matchup": 0.946,
+   "mr": [
+    57,
+    64,
+    10,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Tari Eason",
@@ -11506,7 +14123,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 380,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    31,
+    80,
+    3,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Derik Queen",
@@ -11536,7 +14160,14 @@
     "model v2: matchup x0.970"
    ],
    "id": 381,
-   "matchup": 0.97
+   "matchup": 0.97,
+   "mr": [
+    65,
+    80,
+    15,
+    19,
+    "B"
+   ]
   },
   {
    "player": "AJ Dybantsa",
@@ -11570,7 +14201,14 @@
     "trans_factor": 0.983,
     "teammate_out_ast": -0.02
    },
-   "matchup": 0.985
+   "matchup": 0.985,
+   "mr": [
+    38,
+    64,
+    9,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Amen Thompson",
@@ -11599,7 +14237,14 @@
     "model v2: matchup x1.010"
    ],
    "id": 383,
-   "matchup": 1.01
+   "matchup": 1.01,
+   "mr": [
+    30,
+    72,
+    8,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Tari Eason",
@@ -11629,7 +14274,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 384,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    31,
+    80,
+    3,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Payton Pritchard",
@@ -11661,7 +14313,14 @@
     "model v2: matchup x1.018"
    ],
    "id": 385,
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    27,
+    80,
+    21,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Charles Bassey",
@@ -11690,7 +14349,14 @@
     "model v2: matchup x0.982"
    ],
    "id": 386,
-   "matchup": 0.982
+   "matchup": 0.982,
+   "mr": [
+    57,
+    80,
+    12,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Collin Murray-Boyles",
@@ -11719,7 +14385,14 @@
     "model v2: matchup x1.044"
    ],
    "id": 387,
-   "matchup": 1.044
+   "matchup": 1.044,
+   "mr": [
+    1,
+    80,
+    1,
+    19,
+    "B"
+   ]
   },
   {
    "player": "R.J. Barrett",
@@ -11748,7 +14421,14 @@
     "model v2: matchup x1.022"
    ],
    "id": 388,
-   "matchup": 1.022
+   "matchup": 1.022,
+   "mr": [
+    18,
+    80,
+    15,
+    35,
+    "G"
+   ]
   },
   {
    "player": "LeBron James",
@@ -11777,7 +14457,14 @@
     "model v2: matchup x1.038"
    ],
    "id": 389,
-   "matchup": 1.038
+   "matchup": 1.038,
+   "mr": [
+    4,
+    80,
+    2,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Neemias Queta",
@@ -11808,7 +14495,14 @@
     "model v2: matchup x1.010"
    ],
    "id": 390,
-   "matchup": 1.01
+   "matchup": 1.01,
+   "mr": [
+    39,
+    80,
+    6,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Dejounte Murray",
@@ -11838,7 +14532,14 @@
     "model v2: matchup x1.075"
    ],
    "id": 391,
-   "matchup": 1.075
+   "matchup": 1.075,
+   "mr": [
+    3,
+    72,
+    1,
+    31,
+    "G"
+   ]
   },
   {
    "player": "LeBron James",
@@ -11868,7 +14569,14 @@
     "model v2: matchup x1.038"
    ],
    "id": 392,
-   "matchup": 1.038
+   "matchup": 1.038,
+   "mr": [
+    4,
+    80,
+    2,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Tari Eason",
@@ -11898,7 +14606,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 393,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    31,
+    80,
+    3,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jayson Tatum",
@@ -11929,7 +14644,14 @@
     "model v2: matchup x0.987"
    ],
    "id": 394,
-   "matchup": 0.987
+   "matchup": 0.987,
+   "mr": [
+    54,
+    72,
+    23,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Jalen Green",
@@ -11959,7 +14681,14 @@
     "model v2: matchup x0.975"
    ],
    "id": 395,
-   "matchup": 0.975
+   "matchup": 0.975,
+   "mr": [
+    62,
+    80,
+    18,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Kyshawn George",
@@ -11989,7 +14718,14 @@
     "model v2: matchup x0.983"
    ],
    "id": 396,
-   "matchup": 0.983
+   "matchup": 0.983,
+   "mr": [
+    56,
+    80,
+    29,
+    35,
+    "G"
+   ]
   },
   {
    "player": "VJ Edgecombe",
@@ -12023,7 +14759,14 @@
     "trans_factor": 0.995,
     "teammate_out_ast": -0.03
    },
-   "matchup": 0.996
+   "matchup": 0.996,
+   "mr": [
+    33,
+    64,
+    21,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Alperen Sengun",
@@ -12053,7 +14796,14 @@
     "model v2: matchup x0.979"
    ],
    "id": 398,
-   "matchup": 0.979
+   "matchup": 0.979,
+   "mr": [
+    59,
+    72,
+    25,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Dejounte Murray",
@@ -12087,7 +14837,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": 0.0
    },
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    17,
+    64,
+    10,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Kevin Durant",
@@ -12115,7 +14872,14 @@
     "model v2: matchup x1.023"
    ],
    "id": 400,
-   "matchup": 1.023
+   "matchup": 1.023,
+   "mr": [
+    16,
+    80,
+    1,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jose Alvarado",
@@ -12146,7 +14910,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 401,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    9,
+    80,
+    7,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Payton Pritchard",
@@ -12180,7 +14951,14 @@
     "trans_factor": 1.008,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.997
+   "matchup": 0.997,
+   "mr": [
+    30,
+    64,
+    19,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Kevin Durant",
@@ -12209,7 +14987,14 @@
     "model v2: matchup x1.023"
    ],
    "id": 403,
-   "matchup": 1.023
+   "matchup": 1.023,
+   "mr": [
+    16,
+    80,
+    1,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Charles Bassey",
@@ -12239,7 +15024,14 @@
     "model v2: matchup x0.982"
    ],
    "id": 404,
-   "matchup": 0.982
+   "matchup": 0.982,
+   "mr": [
+    57,
+    80,
+    12,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Khaman Maluach",
@@ -12268,7 +15060,14 @@
     "model v2: matchup x1.012"
    ],
    "id": 405,
-   "matchup": 1.012
+   "matchup": 1.012,
+   "mr": [
+    38,
+    80,
+    5,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Paul Reed Jr",
@@ -12328,7 +15127,14 @@
     "model v2: matchup x1.010"
    ],
    "id": 407,
-   "matchup": 1.01
+   "matchup": 1.01,
+   "mr": [
+    39,
+    80,
+    6,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jordan Walsh",
@@ -12359,7 +15165,14 @@
     "model v2: matchup x1.008"
    ],
    "id": 408,
-   "matchup": 1.008
+   "matchup": 1.008,
+   "mr": [
+    42,
+    80,
+    8,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Brandon Williams",
@@ -12394,7 +15207,14 @@
     "trans_factor": 1.007,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.978
+   "matchup": 0.978,
+   "mr": [
+    40,
+    64,
+    25,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Jamal Shead",
@@ -12424,7 +15244,14 @@
     "model v2: matchup x1.023"
    ],
    "id": 410,
-   "matchup": 1.023
+   "matchup": 1.023,
+   "mr": [
+    15,
+    80,
+    13,
+    35,
+    "G"
+   ]
   },
   {
    "player": "R.J. Barrett",
@@ -12453,7 +15280,14 @@
     "model v2: matchup x1.022"
    ],
    "id": 411,
-   "matchup": 1.022
+   "matchup": 1.022,
+   "mr": [
+    18,
+    80,
+    15,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Marcus Smart",
@@ -12482,7 +15316,14 @@
     "model v2: matchup x0.983"
    ],
    "id": 412,
-   "matchup": 0.983
+   "matchup": 0.983,
+   "mr": [
+    58,
+    72,
+    24,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Kyshawn George",
@@ -12512,7 +15353,14 @@
     "model v2: matchup x0.983"
    ],
    "id": 413,
-   "matchup": 0.983
+   "matchup": 0.983,
+   "mr": [
+    56,
+    80,
+    29,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Paul George",
@@ -12524,7 +15372,7 @@
    "odds": -165,
    "book": "BetMGM",
    "S": 41.1,
-   "U": 45.5,
+   "U": 45.4,
    "C0": 42.9,
    "C": 45.9,
    "be": 62.3,
@@ -12540,10 +15388,17 @@
     "spread 9+ (blowout minutes risk)",
     "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.964"
+    "model v2: matchup x0.963"
    ],
    "id": 414,
-   "matchup": 0.964
+   "matchup": 0.963,
+   "mr": [
+    33,
+    41,
+    15,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Alperen Sengun",
@@ -12573,7 +15428,14 @@
     "model v2: matchup x0.979"
    ],
    "id": 415,
-   "matchup": 0.979
+   "matchup": 0.979,
+   "mr": [
+    59,
+    72,
+    25,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Tari Eason",
@@ -12603,7 +15465,14 @@
     "model v2: matchup x1.001"
    ],
    "id": 416,
-   "matchup": 1.001
+   "matchup": 1.001,
+   "mr": [
+    35,
+    72,
+    9,
+    19,
+    "B"
+   ]
   },
   {
    "player": "LeBron James",
@@ -12635,7 +15504,14 @@
     "trans_factor": 0.996,
     "teammate_out_ast": 0.01
    },
-   "matchup": 0.996
+   "matchup": 0.996,
+   "mr": [
+    32,
+    64,
+    20,
+    34,
+    "G"
+   ]
   },
   {
    "player": "VJ Edgecombe",
@@ -12665,7 +15541,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 418,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    23,
+    72,
+    10,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Dejounte Murray",
@@ -12695,7 +15578,14 @@
     "model v2: matchup x1.019"
    ],
    "id": 419,
-   "matchup": 1.019
+   "matchup": 1.019,
+   "mr": [
+    24,
+    80,
+    18,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Tari Eason",
@@ -12726,7 +15616,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 420,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    31,
+    80,
+    3,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Amen Thompson",
@@ -12754,7 +15651,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 421,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    34,
+    80,
+    4,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Amen Thompson",
@@ -12782,7 +15686,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 422,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    34,
+    80,
+    4,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jordan Walsh",
@@ -12812,7 +15723,14 @@
     "model v2: matchup x0.993"
    ],
    "id": 423,
-   "matchup": 0.993
+   "matchup": 0.993,
+   "mr": [
+    49,
+    72,
+    12,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Mitchell Robinson",
@@ -12843,7 +15761,14 @@
     "model v2: matchup x1.002"
    ],
    "id": 424,
-   "matchup": 1.002
+   "matchup": 1.002,
+   "mr": [
+    47,
+    80,
+    11,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Dejounte Murray",
@@ -12873,7 +15798,14 @@
     "model v2: matchup x1.075"
    ],
    "id": 425,
-   "matchup": 1.075
+   "matchup": 1.075,
+   "mr": [
+    3,
+    72,
+    1,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Payton Pritchard",
@@ -12885,25 +15817,33 @@
    "odds": -105,
    "book": "Fanatics",
    "S": 35.3,
-   "U": 42.9,
-   "C0": 38.8,
-   "C": 39.0,
+   "U": 42.6,
+   "C0": 38.7,
+   "C": 38.9,
    "be": 51.2,
    "minutes": 31.0,
    "starter": false,
    "questionable": false,
    "sam_proj": 2.1,
-   "model_proj": 2.44,
+   "model_proj": 2.43,
    "source": "board",
    "tier": "board",
    "flags": [
     "bench role",
     "spread 9+ (blowout minutes risk)",
+    "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.964"
+    "model v2: matchup x0.959"
    ],
    "id": 426,
-   "matchup": 0.964
+   "matchup": 0.959,
+   "mr": [
+    35,
+    41,
+    16,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Jabari Smith Jr",
@@ -12932,7 +15872,14 @@
     "model v2: matchup x1.020"
    ],
    "id": 427,
-   "matchup": 1.02
+   "matchup": 1.02,
+   "mr": [
+    23,
+    80,
+    4,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Charles Bassey",
@@ -12962,7 +15909,14 @@
     "model v2: matchup x0.958"
    ],
    "id": 428,
-   "matchup": 0.958
+   "matchup": 0.958,
+   "mr": [
+    68,
+    72,
+    19,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Kevin Durant",
@@ -12992,7 +15946,14 @@
     "model v2: matchup x1.023"
    ],
    "id": 429,
-   "matchup": 1.023
+   "matchup": 1.023,
+   "mr": [
+    16,
+    80,
+    1,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Dejounte Murray",
@@ -13025,7 +15986,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": 0.0
    },
-   "matchup": 1.018
+   "matchup": 1.018,
+   "mr": [
+    17,
+    64,
+    10,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Kyshawn George",
@@ -13056,7 +16024,14 @@
     "model v2: matchup x0.983"
    ],
    "id": 431,
-   "matchup": 0.983
+   "matchup": 0.983,
+   "mr": [
+    56,
+    80,
+    29,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Kevin Durant",
@@ -13085,7 +16060,14 @@
     "model v2: matchup x1.023"
    ],
    "id": 432,
-   "matchup": 1.023
+   "matchup": 1.023,
+   "mr": [
+    16,
+    80,
+    1,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jabari Smith Jr",
@@ -13113,7 +16095,14 @@
     "model v2: matchup x1.020"
    ],
    "id": 433,
-   "matchup": 1.02
+   "matchup": 1.02,
+   "mr": [
+    23,
+    80,
+    4,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jose Alvarado",
@@ -13143,7 +16132,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 434,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    9,
+    80,
+    7,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Amen Thompson",
@@ -13173,7 +16169,14 @@
     "model v2: matchup x1.014"
    ],
    "id": 435,
-   "matchup": 1.014
+   "matchup": 1.014,
+   "mr": [
+    34,
+    80,
+    4,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jabari Smith Jr",
@@ -13202,7 +16205,14 @@
     "model v2: matchup x1.034"
    ],
    "id": 436,
-   "matchup": 1.034
+   "matchup": 1.034,
+   "mr": [
+    2,
+    41,
+    1,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Neemias Queta",
@@ -13232,7 +16242,14 @@
     "model v2: matchup x1.010"
    ],
    "id": 437,
-   "matchup": 1.01
+   "matchup": 1.01,
+   "mr": [
+    39,
+    80,
+    6,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jamal Shead",
@@ -13261,7 +16278,14 @@
     "model v2: matchup x1.023"
    ],
    "id": 438,
-   "matchup": 1.023
+   "matchup": 1.023,
+   "mr": [
+    15,
+    80,
+    13,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Ryan Dunn",
@@ -13290,7 +16314,14 @@
     "model v2: matchup x1.005"
    ],
    "id": 439,
-   "matchup": 1.005
+   "matchup": 1.005,
+   "mr": [
+    44,
+    80,
+    9,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Michael Porter Jr.",
@@ -13323,7 +16354,14 @@
     "trans_factor": 1.0,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.935
+   "matchup": 0.935,
+   "mr": [
+    62,
+    64,
+    13,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Ryan Dunn",
@@ -13335,23 +16373,30 @@
    "odds": -125,
    "book": "BetMGM",
    "S": 42.3,
-   "U": 52.5,
-   "C0": 46.6,
-   "C": 46.6,
+   "U": 52.1,
+   "C0": 46.4,
+   "C": 46.4,
    "be": 55.6,
    "minutes": 21.0,
    "starter": true,
    "questionable": false,
    "sam_proj": 0.6,
-   "model_proj": 0.81,
+   "model_proj": 0.8,
    "source": "board",
    "tier": "board",
    "flags": [
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x0.970"
+    "model v2: matchup x0.959"
    ],
    "id": 441,
-   "matchup": 0.97
+   "matchup": 0.959,
+   "mr": [
+    36,
+    41,
+    4,
+    6,
+    "B"
+   ]
   },
   {
    "player": "VJ Edgecombe",
@@ -13380,7 +16425,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 442,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    23,
+    72,
+    10,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Tyrese Maxey",
@@ -13408,7 +16460,14 @@
     "model v2: matchup x1.024"
    ],
    "id": 443,
-   "matchup": 1.024
+   "matchup": 1.024,
+   "mr": [
+    24,
+    72,
+    11,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Kevin Durant",
@@ -13437,7 +16496,14 @@
     "model v2: matchup x0.993"
    ],
    "id": 444,
-   "matchup": 0.993
+   "matchup": 0.993,
+   "mr": [
+    50,
+    72,
+    16,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Oso Ighodaro",
@@ -13466,7 +16532,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 445,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    13,
+    80,
+    11,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Trae Young",
@@ -13497,7 +16570,14 @@
     "model v2: matchup x0.982"
    ],
    "id": 446,
-   "matchup": 0.982
+   "matchup": 0.982,
+   "mr": [
+    59,
+    80,
+    30,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jabari Smith Jr",
@@ -13527,7 +16607,14 @@
     "model v2: matchup x0.997"
    ],
    "id": 447,
-   "matchup": 0.997
+   "matchup": 0.997,
+   "mr": [
+    40,
+    72,
+    11,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Tyrese Maxey",
@@ -13560,7 +16647,14 @@
     "trans_factor": 0.995,
     "teammate_out_ast": 0.06
    },
-   "matchup": 0.995
+   "matchup": 0.995,
+   "mr": [
+    34,
+    64,
+    22,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Jaylen Brown",
@@ -13590,7 +16684,14 @@
     "model v2: matchup x0.996"
    ],
    "id": 449,
-   "matchup": 0.996
+   "matchup": 0.996,
+   "mr": [
+    42,
+    72,
+    12,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Ryan Dunn",
@@ -13618,7 +16719,14 @@
     "model v2: matchup x1.005"
    ],
    "id": 450,
-   "matchup": 1.005
+   "matchup": 1.005,
+   "mr": [
+    44,
+    80,
+    9,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jabari Smith Jr",
@@ -13646,7 +16754,14 @@
     "model v2: matchup x1.020"
    ],
    "id": 451,
-   "matchup": 1.02
+   "matchup": 1.02,
+   "mr": [
+    23,
+    80,
+    4,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jamal Shead",
@@ -13676,7 +16791,14 @@
     "model v2: matchup x1.023"
    ],
    "id": 452,
-   "matchup": 1.023
+   "matchup": 1.023,
+   "mr": [
+    15,
+    80,
+    13,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Will Riley",
@@ -13707,7 +16829,14 @@
     "model v2: matchup x1.008"
    ],
    "id": 453,
-   "matchup": 1.008
+   "matchup": 1.008,
+   "mr": [
+    43,
+    80,
+    12,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jaylen Brown",
@@ -13741,7 +16870,14 @@
     "trans_factor": 0.994,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.996
+   "matchup": 0.996,
+   "mr": [
+    31,
+    64,
+    5,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Jabari Smith Jr",
@@ -13771,7 +16907,14 @@
     "model v2: matchup x0.997"
    ],
    "id": 455,
-   "matchup": 0.997
+   "matchup": 0.997,
+   "mr": [
+    40,
+    72,
+    11,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Dejounte Murray",
@@ -13799,7 +16942,14 @@
     "model v2: matchup x1.019"
    ],
    "id": 456,
-   "matchup": 1.019
+   "matchup": 1.019,
+   "mr": [
+    24,
+    80,
+    18,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Payton Pritchard",
@@ -13831,7 +16981,14 @@
     "model v2: matchup x0.996"
    ],
    "id": 457,
-   "matchup": 0.996
+   "matchup": 0.996,
+   "mr": [
+    44,
+    72,
+    22,
+    31,
+    "G"
+   ]
   },
   {
    "player": "Trae Young",
@@ -13861,7 +17018,14 @@
     "model v2: matchup x0.982"
    ],
    "id": 458,
-   "matchup": 0.982
+   "matchup": 0.982,
+   "mr": [
+    59,
+    80,
+    30,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Oso Ighodaro",
@@ -13891,7 +17055,14 @@
     "model v2: matchup x1.025"
    ],
    "id": 459,
-   "matchup": 1.025
+   "matchup": 1.025,
+   "mr": [
+    13,
+    80,
+    11,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Khaman Maluach",
@@ -13920,7 +17091,14 @@
     "model v2: matchup x1.012"
    ],
    "id": 460,
-   "matchup": 1.012
+   "matchup": 1.012,
+   "mr": [
+    38,
+    80,
+    5,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Reed Sheppard",
@@ -13951,7 +17129,14 @@
     "model v2: matchup x0.999"
    ],
    "id": 461,
-   "matchup": 0.999
+   "matchup": 0.999,
+   "mr": [
+    50,
+    80,
+    26,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Kevin Durant",
@@ -13980,7 +17165,14 @@
     "model v2: matchup x0.993"
    ],
    "id": 462,
-   "matchup": 0.993
+   "matchup": 0.993,
+   "mr": [
+    50,
+    72,
+    16,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Charles Bassey",
@@ -14009,7 +17201,14 @@
     "model v2: matchup x0.958"
    ],
    "id": 463,
-   "matchup": 0.958
+   "matchup": 0.958,
+   "mr": [
+    68,
+    72,
+    19,
+    19,
+    "B"
+   ]
   },
   {
    "player": "VJ Edgecombe",
@@ -14039,7 +17238,14 @@
     "model v2: matchup x1.038"
    ],
    "id": 464,
-   "matchup": 1.038
+   "matchup": 1.038,
+   "mr": [
+    5,
+    80,
+    3,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Neemias Queta",
@@ -14070,7 +17276,14 @@
     "model v2: matchup x1.010"
    ],
    "id": 465,
-   "matchup": 1.01
+   "matchup": 1.01,
+   "mr": [
+    39,
+    80,
+    6,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jabari Smith Jr",
@@ -14100,7 +17313,14 @@
     "model v2: matchup x1.020"
    ],
    "id": 466,
-   "matchup": 1.02
+   "matchup": 1.02,
+   "mr": [
+    23,
+    80,
+    4,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jaylen Brown",
@@ -14130,7 +17350,14 @@
     "model v2: matchup x0.996"
    ],
    "id": 467,
-   "matchup": 0.996
+   "matchup": 0.996,
+   "mr": [
+    42,
+    72,
+    12,
+    22,
+    "W"
+   ]
   },
   {
    "player": "VJ Edgecombe",
@@ -14159,7 +17386,14 @@
     "model v2: matchup x1.038"
    ],
    "id": 468,
-   "matchup": 1.038
+   "matchup": 1.038,
+   "mr": [
+    5,
+    80,
+    3,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Tre Johnson",
@@ -14190,7 +17424,14 @@
     "model v2: matchup x0.975"
    ],
    "id": 469,
-   "matchup": 0.975
+   "matchup": 0.975,
+   "mr": [
+    29,
+    41,
+    15,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Joel Embiid",
@@ -14219,7 +17460,14 @@
     "model v2: matchup x1.038"
    ],
    "id": 470,
-   "matchup": 1.038
+   "matchup": 1.038,
+   "mr": [
+    6,
+    80,
+    4,
+    35,
+    "G"
+   ]
   },
   {
    "player": "AJ Dybantsa",
@@ -14250,7 +17498,14 @@
     "model v2: matchup x0.979"
    ],
    "id": 471,
-   "matchup": 0.979
+   "matchup": 0.979,
+   "mr": [
+    61,
+    80,
+    14,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Joel Embiid",
@@ -14278,7 +17533,14 @@
     "model v2: matchup x1.038"
    ],
    "id": 472,
-   "matchup": 1.038
+   "matchup": 1.038,
+   "mr": [
+    6,
+    80,
+    4,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Trae Young",
@@ -14308,7 +17570,14 @@
     "model v2: matchup x0.982"
    ],
    "id": 473,
-   "matchup": 0.982
+   "matchup": 0.982,
+   "mr": [
+    59,
+    80,
+    30,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Dejounte Murray",
@@ -14337,7 +17606,14 @@
     "model v2: matchup x1.019"
    ],
    "id": 474,
-   "matchup": 1.019
+   "matchup": 1.019,
+   "mr": [
+    24,
+    80,
+    18,
+    35,
+    "G"
+   ]
   },
   {
    "player": "AJ Dybantsa",
@@ -14366,7 +17642,14 @@
     "model v2: matchup x0.979"
    ],
    "id": 475,
-   "matchup": 0.979
+   "matchup": 0.979,
+   "mr": [
+    61,
+    80,
+    14,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Reed Sheppard",
@@ -14396,7 +17679,14 @@
     "model v2: matchup x0.999"
    ],
    "id": 476,
-   "matchup": 0.999
+   "matchup": 0.999,
+   "mr": [
+    50,
+    80,
+    26,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Trae Young",
@@ -14426,7 +17716,14 @@
     "model v2: matchup x0.982"
    ],
    "id": 477,
-   "matchup": 0.982
+   "matchup": 0.982,
+   "mr": [
+    59,
+    80,
+    30,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Joel Embiid",
@@ -14455,7 +17752,14 @@
     "model v2: matchup x1.038"
    ],
    "id": 478,
-   "matchup": 1.038
+   "matchup": 1.038,
+   "mr": [
+    6,
+    80,
+    4,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Will Riley",
@@ -14485,7 +17789,14 @@
     "model v2: matchup x1.008"
    ],
    "id": 479,
-   "matchup": 1.008
+   "matchup": 1.008,
+   "mr": [
+    43,
+    80,
+    12,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Tyrese Maxey",
@@ -14519,7 +17830,14 @@
     "trans_factor": 0.995,
     "teammate_out_ast": 0.06
    },
-   "matchup": 0.995
+   "matchup": 0.995,
+   "mr": [
+    34,
+    64,
+    22,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Reed Sheppard",
@@ -14553,7 +17871,14 @@
     "trans_factor": 1.016,
     "teammate_out_ast": -0.04
    },
-   "matchup": 1.052
+   "matchup": 1.052,
+   "mr": [
+    1,
+    64,
+    1,
+    34,
+    "G"
+   ]
   },
   {
    "player": "Alex Sarr",
@@ -14584,7 +17909,14 @@
     "model v2: matchup x0.982"
    ],
    "id": 482,
-   "matchup": 0.982
+   "matchup": 0.982,
+   "mr": [
+    58,
+    80,
+    13,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Tyrese Maxey",
@@ -14596,25 +17928,32 @@
    "odds": 100,
    "book": "BetMGM",
    "S": 25.8,
-   "U": 37.6,
-   "C0": 30.2,
-   "C": 32.7,
+   "U": 37.9,
+   "C0": 30.3,
+   "C": 32.8,
    "be": 50.0,
    "minutes": 34.0,
    "starter": true,
    "questionable": false,
    "sam_proj": 1.8,
-   "model_proj": 2.28,
+   "model_proj": 2.29,
    "source": "board",
    "tier": "board",
    "flags": [
     "plus-money rung (tail assumptions)",
     "hit-rate nudge applied",
     "does not qualify (Sam or model side under 2 points over break-even, or blended edge under 6)",
-    "model v2: matchup x1.030"
+    "model v2: matchup x1.035"
    ],
    "id": 483,
-   "matchup": 1.03
+   "matchup": 1.035,
+   "mr": [
+    1,
+    41,
+    1,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Amen Thompson",
@@ -14648,7 +17987,14 @@
     "trans_factor": 1.022,
     "teammate_out_ast": 0.0
    },
-   "matchup": 1.049
+   "matchup": 1.049,
+   "mr": [
+    3,
+    64,
+    1,
+    13,
+    "B"
+   ]
   },
   {
    "player": "Joel Embiid",
@@ -14676,7 +18022,14 @@
     "model v2: matchup x1.038"
    ],
    "id": 485,
-   "matchup": 1.038
+   "matchup": 1.038,
+   "mr": [
+    6,
+    80,
+    4,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Bilal Coulibaly",
@@ -14707,7 +18060,14 @@
     "model v2: matchup x0.946"
    ],
    "id": 486,
-   "matchup": 0.946
+   "matchup": 0.946,
+   "mr": [
+    71,
+    72,
+    22,
+    22,
+    "W"
+   ]
   },
   {
    "player": "Trae Young",
@@ -14738,7 +18098,14 @@
     "model v2: matchup x0.982"
    ],
    "id": 487,
-   "matchup": 0.982
+   "matchup": 0.982,
+   "mr": [
+    59,
+    80,
+    30,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jaylen Brown",
@@ -14772,7 +18139,14 @@
     "trans_factor": 0.994,
     "teammate_out_ast": 0.0
    },
-   "matchup": 0.996
+   "matchup": 0.996,
+   "mr": [
+    31,
+    64,
+    5,
+    17,
+    "W"
+   ]
   },
   {
    "player": "Will Riley",
@@ -14802,7 +18176,14 @@
     "model v2: matchup x1.008"
    ],
    "id": 489,
-   "matchup": 1.008
+   "matchup": 1.008,
+   "mr": [
+    43,
+    80,
+    12,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Kevin Durant",
@@ -14830,7 +18211,14 @@
     "model v2: matchup x1.034"
    ],
    "id": 490,
-   "matchup": 1.034
+   "matchup": 1.034,
+   "mr": [
+    3,
+    41,
+    2,
+    17,
+    "W"
+   ]
   },
   {
    "player": "AJ Dybantsa",
@@ -14861,7 +18249,14 @@
     "model v2: matchup x0.979"
    ],
    "id": 491,
-   "matchup": 0.979
+   "matchup": 0.979,
+   "mr": [
+    61,
+    80,
+    14,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Tyrese Maxey",
@@ -14891,7 +18286,14 @@
     "model v2: matchup x1.039"
    ],
    "id": 492,
-   "matchup": 1.039
+   "matchup": 1.039,
+   "mr": [
+    3,
+    80,
+    1,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Marcus Smart",
@@ -14921,7 +18323,14 @@
     "model v2: matchup x1.013"
    ],
    "id": 493,
-   "matchup": 1.013
+   "matchup": 1.013,
+   "mr": [
+    11,
+    41,
+    7,
+    18,
+    "G"
+   ]
   },
   {
    "player": "Reed Sheppard",
@@ -14951,7 +18360,14 @@
     "model v2: matchup x0.999"
    ],
    "id": 494,
-   "matchup": 0.999
+   "matchup": 0.999,
+   "mr": [
+    50,
+    80,
+    26,
+    35,
+    "G"
+   ]
   },
   {
    "player": "VJ Edgecombe",
@@ -14980,7 +18396,14 @@
     "model v2: matchup x1.038"
    ],
    "id": 495,
-   "matchup": 1.038
+   "matchup": 1.038,
+   "mr": [
+    5,
+    80,
+    3,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Alex Sarr",
@@ -15011,7 +18434,14 @@
     "model v2: matchup x0.992"
    ],
    "id": 496,
-   "matchup": 0.992
+   "matchup": 0.992,
+   "mr": [
+    52,
+    72,
+    13,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Marcus Smart",
@@ -15044,7 +18474,14 @@
     "trans_factor": 1.021,
     "teammate_out_ast": -0.03
    },
-   "matchup": 1.049
+   "matchup": 1.049,
+   "mr": [
+    4,
+    64,
+    3,
+    34,
+    "G"
+   ]
   },
   {
    "player": "AJ Dybantsa",
@@ -15074,7 +18511,14 @@
     "model v2: matchup x0.979"
    ],
    "id": 498,
-   "matchup": 0.979
+   "matchup": 0.979,
+   "mr": [
+    61,
+    80,
+    14,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Bilal Coulibaly",
@@ -15105,7 +18549,14 @@
     "model v2: matchup x1.009"
    ],
    "id": 499,
-   "matchup": 1.009
+   "matchup": 1.009,
+   "mr": [
+    41,
+    80,
+    11,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Tyrese Maxey",
@@ -15134,7 +18585,14 @@
     "model v2: matchup x1.039"
    ],
    "id": 500,
-   "matchup": 1.039
+   "matchup": 1.039,
+   "mr": [
+    3,
+    80,
+    1,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Ryan Dunn",
@@ -15163,7 +18621,14 @@
     "model v2: matchup x1.005"
    ],
    "id": 501,
-   "matchup": 1.005
+   "matchup": 1.005,
+   "mr": [
+    44,
+    80,
+    9,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Tyrese Maxey",
@@ -15192,7 +18657,14 @@
     "model v2: matchup x1.039"
    ],
    "id": 502,
-   "matchup": 1.039
+   "matchup": 1.039,
+   "mr": [
+    3,
+    80,
+    1,
+    35,
+    "G"
+   ]
   },
   {
    "player": "VJ Edgecombe",
@@ -15222,7 +18694,14 @@
     "model v2: matchup x1.038"
    ],
    "id": 503,
-   "matchup": 1.038
+   "matchup": 1.038,
+   "mr": [
+    5,
+    80,
+    3,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Marcus Smart",
@@ -15253,7 +18732,14 @@
     "model v2: matchup x1.001"
    ],
    "id": 504,
-   "matchup": 1.001
+   "matchup": 1.001,
+   "mr": [
+    49,
+    80,
+    25,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Tyrese Maxey",
@@ -15282,7 +18768,14 @@
     "model v2: matchup x1.039"
    ],
    "id": 505,
-   "matchup": 1.039
+   "matchup": 1.039,
+   "mr": [
+    3,
+    80,
+    1,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Jaylen Brown",
@@ -15311,7 +18804,14 @@
     "model v2: matchup x1.012"
    ],
    "id": 506,
-   "matchup": 1.012
+   "matchup": 1.012,
+   "mr": [
+    37,
+    80,
+    10,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Tre Johnson",
@@ -15343,7 +18843,14 @@
     "model v2: matchup x1.002"
    ],
    "id": 507,
-   "matchup": 1.002
+   "matchup": 1.002,
+   "mr": [
+    48,
+    80,
+    13,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Alex Sarr",
@@ -15373,7 +18880,14 @@
     "model v2: matchup x0.982"
    ],
    "id": 508,
-   "matchup": 0.982
+   "matchup": 0.982,
+   "mr": [
+    58,
+    80,
+    13,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Jaylen Brown",
@@ -15402,7 +18916,14 @@
     "model v2: matchup x1.012"
    ],
    "id": 509,
-   "matchup": 1.012
+   "matchup": 1.012,
+   "mr": [
+    37,
+    80,
+    10,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jaylen Brown",
@@ -15430,7 +18951,14 @@
     "model v2: matchup x1.012"
    ],
    "id": 510,
-   "matchup": 1.012
+   "matchup": 1.012,
+   "mr": [
+    37,
+    80,
+    10,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Marcus Smart",
@@ -15459,7 +18987,14 @@
     "model v2: matchup x1.001"
    ],
    "id": 511,
-   "matchup": 1.001
+   "matchup": 1.001,
+   "mr": [
+    49,
+    80,
+    25,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Alex Sarr",
@@ -15490,7 +19025,14 @@
     "model v2: matchup x0.992"
    ],
    "id": 512,
-   "matchup": 0.992
+   "matchup": 0.992,
+   "mr": [
+    52,
+    72,
+    13,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Tre Johnson",
@@ -15521,7 +19063,14 @@
     "model v2: matchup x1.002"
    ],
    "id": 513,
-   "matchup": 1.002
+   "matchup": 1.002,
+   "mr": [
+    48,
+    80,
+    13,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Tyrese Maxey",
@@ -15551,7 +19100,14 @@
     "model v2: matchup x1.039"
    ],
    "id": 514,
-   "matchup": 1.039
+   "matchup": 1.039,
+   "mr": [
+    3,
+    80,
+    1,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Alex Sarr",
@@ -15582,7 +19138,14 @@
     "model v2: matchup x0.982"
    ],
    "id": 515,
-   "matchup": 0.982
+   "matchup": 0.982,
+   "mr": [
+    58,
+    80,
+    13,
+    19,
+    "B"
+   ]
   },
   {
    "player": "Bilal Coulibaly",
@@ -15612,7 +19175,14 @@
     "model v2: matchup x1.009"
    ],
    "id": 516,
-   "matchup": 1.009
+   "matchup": 1.009,
+   "mr": [
+    41,
+    80,
+    11,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jaylen Brown",
@@ -15641,7 +19211,14 @@
     "model v2: matchup x1.012"
    ],
    "id": 517,
-   "matchup": 1.012
+   "matchup": 1.012,
+   "mr": [
+    37,
+    80,
+    10,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Tre Johnson",
@@ -15673,7 +19250,14 @@
     "model v2: matchup x1.002"
    ],
    "id": 518,
-   "matchup": 1.002
+   "matchup": 1.002,
+   "mr": [
+    48,
+    80,
+    13,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jaylen Brown",
@@ -15702,7 +19286,14 @@
     "model v2: matchup x1.012"
    ],
    "id": 519,
-   "matchup": 1.012
+   "matchup": 1.012,
+   "mr": [
+    37,
+    80,
+    10,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Marcus Smart",
@@ -15733,7 +19324,14 @@
     "model v2: matchup x1.001"
    ],
    "id": 520,
-   "matchup": 1.001
+   "matchup": 1.001,
+   "mr": [
+    49,
+    80,
+    25,
+    35,
+    "G"
+   ]
   },
   {
    "player": "Bilal Coulibaly",
@@ -15764,7 +19362,14 @@
     "model v2: matchup x1.009"
    ],
    "id": 521,
-   "matchup": 1.009
+   "matchup": 1.009,
+   "mr": [
+    41,
+    80,
+    11,
+    26,
+    "W"
+   ]
   },
   {
    "player": "Jeremiah Fears",
@@ -15792,7 +19397,14 @@
     "model v2: matchup x0.970"
    ],
    "id": 522,
-   "matchup": 0.97
+   "matchup": 0.97,
+   "mr": [
+    64,
+    80,
+    31,
+    35,
+    "G"
+   ]
   }
  ]
 }

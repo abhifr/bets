@@ -85,7 +85,7 @@ function build(leg,B){
  if(e.p&&e.p.length){const L=['Isolation','Trans','PnR ball','PnR roll man','Post-up','Spot-up','Handoff','Cut','Off screen','Putback','Misc'];
   const pr=e.p.filter(r=>o.pl[r[0]]).map(r=>({t:L[r[0]],sh:r[1],ppp:r[2],opp:o.pl[r[0]][0],rk:o.pl[r[0]][1],x:B.lgp[r[0]]}));
   if(pr.length){const sw=pr.reduce((a,r)=>a+r.sh,0),f=pr.reduce((a,r)=>a+r.sh*r.opp/r.x,0)/sw;pr.forEach(r=>delete r.x);t.play={rows:pr,f:Math.round(f*100)/100}}}
- if(mk==='reb'&&t.rz){const c=t.rz.map(r=>({r,w:r.p*r.sh})).sort((a,b)=>b.w-a.w)[0].r;rd1=ln+' gets most of his rebounds against '+opp+' from '+c.z.toLowerCase()+' misses: he grabs '+c.p+'% of those and '+c.sh+'% of '+opp+' misses come from there (rank '+c.rk+' of 30, 30 = most).'}
+ if(mk==='reb'&&t.rz){const c=t.rz.map(r=>({r,w:r.p*r.sh})).sort((a,b)=>b.w-a.w)[0].r;rd1='His largest source of rebounds against '+opp+' is '+c.z.toLowerCase()+' misses: he grabs '+c.p+'% of those and '+c.sh+'% of '+opp+' misses come from there (rank '+c.rk+' of 30, 30 = most).'}
  else if(mk==='reb'&&t.zones)rd1=ln+' rebounds '+e.r[0]+'% of defensive 2-pt misses and '+e.r[1]+'% of 3-pt misses; '+o.m[0]+'% of '+opp+' misses are 2s (rank '+o.m[1]+' of 30, 30 = most).';
  else if(rows){const big=rows.filter(r=>r.sh>=12),fav=big.filter(r=>r.rk>=21).sort((a,b)=>b.sh-a.sh),tough=big.filter(r=>r.rk<=10).sort((a,b)=>b.sh-a.sh);
   const what=r=>mk==='ast'?'of his assists come from '+r.z.toLowerCase():'of his '+(mk==='fg3m'?'threes come from ':'shots come from ')+r.z.toLowerCase();
@@ -94,7 +94,7 @@ function build(leg,B){
   else rd1=ln+': no zone that is a large part of his mix stands out as a weakness or strength for '+opp+'.'}
  const GPb=(B.GP||{})[T];const blw=x=>{const pr=GPb?Math.max(0,Math.min(1,1-x.n/GPb)):null;return pr!=null?pr*x.base+(1-pr)*x.avg:x.base};
  const w=t.without.slice().sort((a,b)=>Math.abs(b.avg-blw(b))-Math.abs(a.avg-blw(a)))[0];
- const rd2=w&&Math.abs(w.avg-blw(w))>=0.05?' Largest gap with a teammate out: '+w.p+' out, '+w.st+' '+w.avg+' against a season baseline of '+blw(w).toFixed(2)+' ('+w.n+' games missed, already part of the baseline).':'';
+ const rd2=w&&Math.abs(w.avg-blw(w))>=0.05?' Largest gap with a teammate out: '+w.p+' out, '+w.st+' '+w.avg+' against a season baseline of '+blw(w).toFixed(2)+' ('+w.n+' games missed, and those games are counted in the baseline in proportion).':'';
  let rd3='';
  const PS=B.S&&B.S[leg.player];
  if(mk==='ast'&&PS){const rws=PS.r.map(r=>({p:r[0],sh:r[1],ast:r[2],fga:r[3],fg:r[4],f:r[5]||0}));

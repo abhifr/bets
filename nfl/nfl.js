@@ -9,7 +9,7 @@ const n1=v=>v==null||isNaN(v)?'-':(+v).toFixed(1);
 const J=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const MK={rush_yds:'rush yds',rec:'receptions',rec_yds:'rec yds',pass_yds:'pass yds',atd:'anytime TD'};
 const TIERS={high:'High',medium:'Medium',board:'Board',hold:'Hold'};
-const TABS=[['picks','Picks'],['board','Board'],['record','Record'],['method','Method']];
+const TABS=[['picks','Picks'],['board','Board'],['td','TD'],['record','Record'],['method','Method']];
 const S={tab:(location.hash||'#picks').slice(1),weeks:[],wk:null,P:null,R:null,f:{tier:'all',mk:'all',team:'all',q:'',sort:'edge'},slip:new Set()};
 if(!TABS.some(t=>t[0]===S.tab))S.tab='picks';
 const edge=x=>Math.round((x.C-x.be)*10)/10;
@@ -20,11 +20,12 @@ function drawHead(){
  const st=S.P?S.P.status:'no slate yet';
  $('#hd').innerHTML=`<div class=brand>NFL<span>edge</span></div><nav>${TABS.map(([k,v])=>`<a data-k=${k} class="${S.tab===k?'on':''}">${v}</a>`).join('')}<a href="../nba/">NBA</a></nav>
  <div class=meta>${S.weeks.length?`<select id=ws>${S.weeks.map(w=>`<option value="${esc(w.id)}" ${S.wk&&w.id===S.wk.id?'selected':''}>${esc(w.label)}</option>`).join('')}</select>`:''}<span class="chip ${S.P&&S.P.status==='valid'?'':'w'}">${esc(st)}</span><span class=chip>21+</span></div>`;
- $('#ft').innerHTML='Model output for research, not advice, and no guarantee of any result. Prices are snapshots from DraftKings; confirm at the book. Same-team and same-game legs are one correlated bet. 21+ only. If gambling stops being fun, call 1-800-GAMBLER. No sportsbook is affiliated with this site and there are no promo links.';
+ $('#ft').innerHTML='Model output for research, not advice, and no guarantee of any result. Prices are snapshots from DraftKings, FanDuel and BetMGM; confirm at the book. Same-team and same-game legs are one correlated bet. 21+ only. If gambling stops being fun, call 1-800-GAMBLER. No sportsbook is affiliated with this site and there are no promo links.';
 }
 
 function bar(x){return `<div class=nb title="Fill = blended chance. Tick = break-even."><i style="width:${Math.min(100,Math.max(0,x.C))}%"></i><b style="left:${Math.min(100,Math.max(0,x.be))}%"></b></div>`}
 function brk(x){
+ if(x.market==='atd'&&x.notes){/* touchdown notes only */}
  const L=[];
  if(x.sam_proj!=null||x.model_proj!=null)L.push(`Projection: Sam ${n1(x.sam_proj)}, model ${n1(x.model_proj)}, line ${x.line==null?'-':x.line}.`);
  if(x.mr)L.push(`Matchup: x${n1(x.matchup)} for his position group, rank ${x.mr[0]} of ${x.mr[1]} (1 = easiest).`);
@@ -53,14 +54,14 @@ function drawPicks(){
  }
  const L=P.legs.map((x,i)=>({x,i}));
  const off=L.filter(({x})=>x.tier==='high'||x.tier==='medium');
- const ov=L.filter(({x})=>x.market!=='atd'&&x.tier!=='hold').sort((a,b)=>edge(b.x)-edge(a.x)).slice(0,12);
+ const ov=L.filter(({x})=>x.market!=='atd'&&x.tier!=='hold'&&x.S!=null&&x.U!=null&&x.S>x.be&&x.U>x.be).sort((a,b)=>edge(b.x)-edge(a.x)).slice(0,12);
  const td={};L.filter(({x})=>x.market==='atd').forEach(o=>(td[o.x.game]=td[o.x.game]||[]).push(o));
  const tdl=Object.keys(td).sort().map(g=>[g,td[g].sort((a,b)=>b.x.C-a.x.C).slice(0,3)]);
  const hold=L.filter(({x})=>x.tier==='hold');
  $('#main').innerHTML=`<div class=strip><div class=stat><b>${off.length}</b><span>official plays</span></div><div class=stat><b>${L.length}</b><span>legs on board</span></div><div class=stat><b>${new Set(L.map(o=>o.x.game)).size}</b><span>games</span></div></div>
  <h2>Official plays</h2>${off.length?`<div class=cards>${off.map(o=>card(o.x,o.i)).join('')}</div>`:'<div class=card>No official plays this week: nothing cleared both Sam and the model.</div>'}
- <h2>Best overs</h2><div class=lst>${ov.map(o=>lrow(o.x,o.i)).join('')||'<div class=mut>None.</div>'}</div>
- ${tdl.length?`<h2>Anytime TD: top 3 per game</h2><div class=lst>${tdl.map(([g,a])=>`<div class=lr><span><b>${esc(g)}</b></span><span class=nums>${a.map(o=>esc(o.x.player)+' '+fo(o.x.odds)+' ('+n1(o.x.C)+'%)').join(' · ')}</span></div>`).join('')}</div>`:''}
+ <h2>Best overs</h2><p class=mut>Overs where Sam and the model are both above break-even. These are not official plays unless the tier says so.</p><div class=lst>${ov.map(o=>lrow(o.x,o.i)).join('')||'<div class=mut>None: no over has both Sam and the model above break-even.</div>'}</div>
+ ${P.td&&P.td.length?`<h2>Anytime TD: top 3 per game</h2><div class=lst>${P.td.map(g=>`<div class=lr><span><b>${esc(g.game)}</b></span><span class=nums>${g.rows.filter(r=>r.top).map(r=>esc(r.player)+' '+fo(r.odds)+' ('+n1(r.p)+'%)').join(' \u00b7 ')}</span></div>`).join('')}</div><p class=mut><a data-k=td style="cursor:pointer">See the TD tab</a> for the full list, with at most 2 from one team.</p>`:''}
  ${hold.length?`<h2>On hold</h2><div class=lst>${hold.map(o=>lrow(o.x,o.i)).join('')}</div>`:''}
  ${P.limits?`<h2>Limits</h2><div class="mut prose">${esc(P.limits)}</div>`:''}`;
 }
@@ -103,7 +104,22 @@ function drawMethod(){
  <h3>Tiers</h3><p>High: edge 10 or more, model and Sam agree, and the role is stable. Medium: edge 5 to 10. Board: everything priced but not qualified. Hold: questionable players, unresolved role changes, or a data gap. Inactives are checked before kickoff.</p>
  <h3>Matchup and scheme</h3><p>Each opponent is ranked 1 to 32 on what it allows to the player\u2019s position group per play, so a prop can read as the 4th-easiest matchup for that stat. Coverage (man, zone, two-high), blitz rate and route rate or yards per route run go into the breakdown. Lower-volume players are treated as riskier than their projection suggests, because a good matchup does not carry from game to game.</p>
  <h3>History against the opponent</h3><p>Shown on the breakdown for context. In the NBA backtest, past meetings added almost nothing once the line and the opponent were accounted for, so it is not counted in the probability. NFL meetings are rarer, so the same applies until it is tested.</p>
+ <h3>Prices</h3><p>Sam\u2019s pages can be older than the books, so prices come from The Odds API for DraftKings, FanDuel and BetMGM at the time of the run, and Sam supplies only the projection. Fanatics prices from Sam stay on the Board.</p>
+ <h3>Anytime TD page</h3><p>The TD tab lists the top 3 players per game by the model\u2019s touchdown chance, with at most 2 from one team. The chance comes from touches priced by field position, a finishing rate shrunk toward the league, and a calibration to the team\u2019s implied total. Weeks where a teammate was out are left out of a player\u2019s rate.</p>
  <h3>Limits</h3><p>About 13 to 17 games per team, so scheme reads are noisy. This season\u2019s coverage shell data is not public. QB yardage has the least confidence. Same-team and same-game legs are one correlated bet. Caps for official plays: 2 per team, 2 per player, 3 per game.</p></div>`;
+}
+
+
+function tdrow(r,top){const e=r.edge;return `<tr><td>${top?'<b>':''}${esc(r.player)}${top?'</b>':''}</td><td>${esc(r.team)}</td><td class=n>${n1(r.p)}%</td><td class=od>${fo(r.odds)}</td><td>${esc(r.book)}</td><td class=n>${n1(r.be)}%</td><td class=n>${e>0?'+':''}${e}</td><td class=n>${r.season}</td><td class=n>${r.l5in10}/${r.l5}</td><td><button class=xs data-add=${r.li}>${S.slip.has(r.li)?'Remove':'Add'}</button></td></tr>`}
+function drawTD(){
+ const P=S.P;
+ if(!P||!P.td||!P.td.length){$('#main').innerHTML='<h2>Anytime TD</h2><div class=card><b>No touchdown board yet.</b><p class=mut>It posts with the week\u2019s picks.</p></div>';return}
+ const head='<thead><tr><th>Player</th><th>Team</th><th>Model</th><th>Best price</th><th>Book</th><th>Break-even</th><th>Edge</th><th>TD this season</th><th>L5 inside 10 / touches</th><th></th></tr></thead>';
+ $('#main').innerHTML=`<h2>Anytime TD: top 3 per game</h2>
+ <p class=mut>Ranked by the model\u2019s chance of scoring, with at most 2 players from one team. Each row shows the best price across DraftKings, FanDuel and BetMGM. Edge is the model chance minus break-even, so a negative edge means the model sits below the price. These are graded on the top 3 per game by model chance, not by price. Expect big gaps to the market on quarterbacks near the goal line.</p>
+ ${P.td.map(g=>`<h3>${esc(g.game)}</h3><div class=tw><table class=bt>${head}<tbody>${g.rows.filter(r=>r.top).map(r=>tdrow(r,true)).join('')}</tbody></table></div>
+ <details><summary>Everyone else in this game (${g.rows.filter(r=>!r.top).length})</summary><div class=tw><table class=bt>${head}<tbody>${g.rows.filter(r=>!r.top).map(r=>tdrow(r,false)).join('')}</tbody></table></div></details>
+ ${g.rows.filter(r=>r.top).map(r=>`<details><summary>${esc(r.player)}: breakdown</summary>${brk(P.legs[r.li])}</details>`).join('')}`).join('')}`;
 }
 
 function drawSlip(){
@@ -121,7 +137,7 @@ function drawSlip(){
  <button class=ghost data-clr=1>Clear slip</button>`;
 }
 
-function draw(){drawHead();({picks:drawPicks,board:drawBoard,record:drawRecord,method:drawMethod})[S.tab]();drawSlip()}
+function draw(){drawHead();({picks:drawPicks,board:drawBoard,td:drawTD,record:drawRecord,method:drawMethod})[S.tab]();drawSlip()}
 async function loadWeek(id){
  S.wk=S.weeks.find(w=>w.id===id)||S.weeks[0]||null;S.slip=new Set();
  S.P=S.wk?await J('../data/nfl/'+S.wk.id+'/picks.json'):null;
@@ -131,9 +147,9 @@ async function loadWeek(id){
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-k],[data-add],[data-rm],[data-clr]');if(!t)return;
  if(t.dataset.k){S.tab=t.dataset.k;history.replaceState(null,'','#'+S.tab);draw();scrollTo(0,0);return}
- if(t.dataset.add!=null){const i=+t.dataset.add;S.slip.has(i)?S.slip.delete(i):S.slip.add(i);if(S.tab==='board'){$('#bt').innerHTML=bodyRows()}else drawPicks();drawSlip();return}
- if(t.dataset.rm!=null){S.slip.delete(+t.dataset.rm);S.tab==='board'?$('#bt').innerHTML=bodyRows():drawPicks();drawSlip();return}
- if(t.dataset.clr){S.slip.clear();S.tab==='board'?$('#bt').innerHTML=bodyRows():drawPicks();drawSlip()}
+ if(t.dataset.add!=null){const i=+t.dataset.add;S.slip.has(i)?S.slip.delete(i):S.slip.add(i);if(S.tab==='board'){$('#bt').innerHTML=bodyRows()}else if(S.tab==='td'){drawTD()}else drawPicks();drawSlip();return}
+ if(t.dataset.rm!=null){S.slip.delete(+t.dataset.rm);S.tab==='board'?$('#bt').innerHTML=bodyRows():S.tab==='td'?drawTD():drawPicks();drawSlip();return}
+ if(t.dataset.clr){S.slip.clear();S.tab==='board'?$('#bt').innerHTML=bodyRows():S.tab==='td'?drawTD():drawPicks();drawSlip()}
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='ws'){loadWeek(e.target.value);return}

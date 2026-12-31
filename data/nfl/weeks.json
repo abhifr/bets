@@ -3,13 +3,14 @@
   {
    "id": "2026-w17",
    "label": "Week 17",
-   "status": "pending",
-   "note": "Week 17 runs Thursday night through Monday night. Picks post once Sam's NFL board is up with this week's lines and injury statuses are confirmed. Inactives come out about 90 minutes before each kickoff.",
+   "status": "partial",
+   "note": "Week 17 posts game by game. The Thursday night game (Ravens at Bengals) is up: no official plays cleared, and the anytime TD board is on the TD tab. The other games post once Sam\u2019s board has current lines and injury statuses are confirmed; inactives come out about 90 minutes before each kickoff.",
    "games": [
     {
      "away": "BAL",
      "home": "CIN",
-     "kick": "2027-01-01T01:15:00Z"
+     "kick": "2027-01-01T01:15:00Z",
+     "posted": true
     },
     {
      "away": "WSH",

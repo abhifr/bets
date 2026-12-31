@@ -7,7 +7,7 @@ const fo=o=>o>0?'+'+o:String(o);
 const pc=(x,d=1)=>x.toFixed(d)+'%';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const TABS=[['picks','Picks'],['board','Board'],['odds','Odds'],['tracker','My tickets'],['record','Record'],['tools','Tools'],['method','Method']];
+const TABS=[['picks','Picks'],['board','Board'],['news','News'],['odds','Odds'],['tracker','My tickets'],['record','Record'],['tools','Tools'],['method','Method']];
 const S={tab:'picks',P:null,R:null,res:{},cl:{},T:{},dates:[],date:'',slip:new Set(),tickets:store.get('tickets',[]),limit:store.get('limit',0),
  f:{tier:'all',book:'all',game:'all',mk:'all',mt:'all',mw:false,hs:'all',q:'',start:false,noq:false,minEdge:-100,sort:'edge'},sg:{n:3,book:'any'}};
 const edge=x=>x.C-x.be;
@@ -185,6 +185,9 @@ function drawTools(){$('#main').innerHTML=`<div class=grid2>
  const ev=()=>{const o=p($('#t2a').value),q=p($('#t2b').value);if(!o||Math.abs(o)<100||!q){$('#t2o').textContent='Enter odds and your win probability.';return}const d=dec(o),e=q/100*(d-1)-(1-q/100);$('#t2o').textContent='Break-even '+pc(100/d)+' · edge '+(q-100/d).toFixed(1)+' pts · EV per unit '+(e>=0?'+':'')+e.toFixed(3)};$('#t2a').oninput=ev;$('#t2b').oninput=ev;
  $('#t3').oninput=e=>{const a=e.target.value.split(',').map(p).filter(x=>x&&Math.abs(x)>=100);if(!a.length){$('#t3o').textContent='Enter two or more odds.';return}const d=a.reduce((s,o)=>s*dec(o),1);$('#t3o').textContent=a.length+' legs · price '+am(d)+' · break-even '+pc(100/d)}}
 
+function drawNews(){const N=S.N;if(!N){$('#main').innerHTML='<div class=card><h2>Injury news</h2><p class=mut>No news file for this date.</p></div>';return}
+const cl=s=>/^out/i.test(s)?'':'w';
+$('#main').innerHTML=`<div class="sm mut" style="margin-bottom:10px">Updated ${esc(N.updated)}. ${esc(N.sources)}.</div><div class=grid2>${N.games.map(g=>`<div class=card><h2>${esc(g.game.replace('@',' @ '))}</h2><div class="sm mut">${esc(g.tip)} ET, ${esc(g.spread)}</div>${g.teams.map(t=>`<h4>${esc(t.team)}</h4><div class=sm>${t.inj.length?t.inj.map(i=>`<div><span class="chip ${cl(i.s)}">${esc(i.s)}</span> ${esc(i.p)} <span class=mut>${esc(i.c)} ${esc(i.t)}</span></div>`).join(''):'<span class=mut>No one listed</span>'}</div>`).join('')}${g.ben.length?`<h4>Who benefits (average without)</h4><table class=tt><tr><th>Player<th>With him out<th class=n>Season<th class=n>Without<th class=n>Games</tr>${g.ben.map(b=>`<tr><td>${esc(b.p)}<td>${esc(b.out)} <span class=mut>${esc(b.stat)}</span><td class=n>${esc(b.base)}<td class=n>${esc(b.avg)}<td class=n>${b.n}</tr>`).join('')}</table>`:''}</div>`).join('')}</div><div class="card sm" style="margin-top:12px">${N.notes.map(n=>`<p>${esc(n)}</p>`).join('')}</div>`}
 function drawMethod(){$('#main').innerHTML=`<div class=card style="max-width:780px"><h2>How the numbers are made</h2>
  <p><b>Inputs.</b> Sam The Model Man's projections (used with his permission), pbpstats totals and with/without-teammate splits, NBA.com tracking, FantasyPros defense vs position, ESPN box scores and injuries, RotoWire lineups and Presser Wire. Each card lists the age of every input. Stale inputs are refreshed first; if a refresh fails the card does not count toward the record.</p>
  <p><b>Data side.</b> Each player's rates per minute, shrunk toward his own season, times projected minutes. Points use his attempts and FG% by shot zone, rebounds use his rebound % by miss location, assists use his assist mix by zone plus a transition factor and the effect of teammates who are out. Minutes come from recent games, expected starters, who is out and the spread.</p>
@@ -202,7 +205,7 @@ function drawMethod(){$('#main').innerHTML=`<div class=card style="max-width:780
 
 /* ---------- router / events ---------- */
 function drawOdds(){window.NBAOdds?NBAOdds.draw($('#main')):($('#main').textContent='The odds module did not load.')}
-function draw(){document.body.classList.toggle('oddsTab',S.tab==='odds');drawHead();({picks:drawPicks,board:drawBoard,odds:drawOdds,tracker:drawTracker,record:drawRecord,tools:drawTools,method:drawMethod})[S.tab]();drawSlip()}
+function draw(){document.body.classList.toggle('oddsTab',S.tab==='odds');drawHead();({picks:drawPicks,board:drawBoard,news:drawNews,odds:drawOdds,tracker:drawTracker,record:drawRecord,tools:drawTools,method:drawMethod})[S.tab]();drawSlip()}
 function refresh(){drawHead();if(S.tab==='picks')drawPicks();else if(S.tab==='board')updTable();drawSlip()}
 function setTab(k){S.tab=k;history.replaceState(null,'','#'+k);draw();scrollTo(0,0)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=+t.dataset.id;
@@ -225,7 +228,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f==='q'){S.f
 $('#fab').onclick=()=>$('#slip').classList.toggle('open');
 
 async function load(d){
- S.P=await j('data/'+d+'/picks.json');S.date=d;S.T=(await j('data/'+d+'/trends.json',true))||{};{const B=await j('data/'+d+'/bd.json',true);if(B&&window.NBATrends)NBATrends.GP=B.GP;if(B&&window.NBATrends&&NBATrends.build)S.P.legs.forEach(x=>{try{const t=NBATrends.build(x,B);if(!t)return;const s=S.T[x.id];if(!s){S.T[x.id]=t;return}if(t.mx)s.mx=t.mx;if(t.hist){s.hist=t.hist;s.hv=t.hv}if(!s.fresh){s.fresh=1;s.read=[t.rd0,s.read,t.rdT,t.rdH].filter(Boolean).join(' ')}if(s.adj&&s.adj.why)s.adj.why=s.adj.why.replace(/(Under blend|Blend) [\d.]+%/,(m,p)=>p+' '+(+x.C).toFixed(1)+'%');s.src=t.src}catch(e){}})}
+ S.P=await j('data/'+d+'/picks.json');S.date=d;S.T=(await j('data/'+d+'/trends.json',true))||{};S.N=(await j('data/'+d+'/news.json',true))||null;{const B=await j('data/'+d+'/bd.json',true);if(B&&window.NBATrends)NBATrends.GP=B.GP;if(B&&window.NBATrends&&NBATrends.build)S.P.legs.forEach(x=>{try{const t=NBATrends.build(x,B);if(!t)return;const s=S.T[x.id];if(!s){S.T[x.id]=t;return}if(t.mx)s.mx=t.mx;if(t.hist){s.hist=t.hist;s.hv=t.hv}if(!s.fresh){s.fresh=1;s.read=[t.rd0,s.read,t.rdT,t.rdH].filter(Boolean).join(' ')}if(s.adj&&s.adj.why)s.adj.why=s.adj.why.replace(/(Under blend|Blend) [\d.]+%/,(m,p)=>p+' '+(+x.C).toFixed(1)+'%');s.src=t.src}catch(e){}})}
  const stored=store.get('slip',null);const m=location.hash.match(/slip=([\d.]+)/);
  const ids=m?m[1].split('.').map(Number):(stored&&stored.date===d?stored.ids:[]);S.slip=new Set(ids.filter(i=>S.P.legs.some(l=>l.id===i)));
  draw()}

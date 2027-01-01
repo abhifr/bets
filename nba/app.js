@@ -93,14 +93,30 @@ function drawBoard(){const L=S.P.legs,u=k=>[...new Set(L.map(x=>x[k]))].sort(),f
  updTable()}
 
 /* ---------- slip ---------- */
-function suggest(kind){const{n,book}=S.sg;const books=book==='any'?[...new Set(S.P.legs.map(x=>x.book))]:[book];let best=null;
- for(const b of books){const c=S.P.legs.filter(x=>x.book===b&&!x.hide&&x.tier!=='hold'&&!x.questionable&&!(x.flags&&x.flags.some(f=>f.startsWith('does not qualify')))).sort((a,c2)=>kind==='safe'?c2.C-a.C:edge(c2)-edge(a));
-  const pick=[],g=new Set(),p=new Set();for(const x of c){if(g.has(x.game)||p.has(x.player))continue;pick.push(x);g.add(x.game);p.add(x.player);if(pick.length===n)break}
-  if(pick.length<n)continue;const k=calc(pick);const sc=kind==='safe'?k.pj:k.pj-k.be;if(!best||sc>best.sc)best={pick,sc}}
- return best&&best.pick}
+function suggest(kind){
+ const{n,book}=S.sg;const books=book==='any'?[...new Set(S.P.legs.map(x=>x.book))]:[book];
+ const key=S.date+'|'+kind+'|'+n+'|'+book;S.seen=S.seen||{};const seen=S.seen[key]=S.seen[key]||[];
+ const sk=kind==='safe'?(x=>x.C):edge;
+ const cands=new Map();
+ const build=(c)=>{const pick=[],g=new Set(),p=new Set();for(const x of c){if(g.has(x.game)||p.has(x.player))continue;pick.push(x);g.add(x.game);p.add(x.player);if(pick.length===n)break}
+  if(pick.length<n)return;const ids=pick.map(x=>x.id).sort((a,b)=>a-b).join(',');if(cands.has(ids))return;const k=calc(pick);cands.set(ids,{pick,ids,sc:kind==='safe'?k.pj:k.pj-k.be})};
+ for(const b of books){
+  const all=S.P.legs.filter(x=>x.book===b&&!x.hide&&x.tier!=='hold'&&x.tier!=='lotto'&&!x.questionable&&!(x.flags&&x.flags.some(f=>f.startsWith('does not qualify')))).sort((a,c2)=>sk(c2)-sk(a));
+  const pool=all.slice(0,Math.min(all.length,40));if(pool.length<n)continue;
+  build(pool);
+  for(let i=0;i<220;i++){const R=pool.length*0.5;const o=pool.map((x,j)=>[x,j+Math.random()*R]).sort((a,c2)=>a[1]-c2[1]).map(a=>a[0]);build(o)}
+ }
+ const list=[...cands.values()].sort((a,c2)=>c2.sc-a.sc);if(!list.length)return null;
+ let fresh=list.filter(t=>!seen.includes(t.ids));if(!fresh.length){seen.length=0;fresh=list}
+ let t;
+ if(!seen.length)t=fresh[0];
+ else{const last=new Set((seen[seen.length-1]||'').split(','));const top=fresh.slice(0,12);
+  const w=top.map((x,i)=>Math.exp(-i/5)*Math.pow(0.5,x.pick.filter(y=>last.has(String(y.id))).length));
+  let r=Math.random()*w.reduce((a,b)=>a+b,0),j=0;while(j<top.length-1&&(r-=w[j])>0)j++;t=top[j]}
+ seen.push(t.ids);S.sgFirst=seen.length===1;return t.pick}
 function drawSlip(){const legs=slipLegs(),el=$('#slip');const books=[...new Set(S.P.legs.map(x=>x.book))].sort();
  $('#fab').textContent='Slip ('+legs.length+')';
- const sug=`<div class=sg><select data-sg=n>${[2,3,4,5].map(n=>`<option value=${n} ${S.sg.n===n?'selected':''}>${n} legs</option>`).join('')}</select><select data-sg=book><option value=any>Any book</option>${books.map(b=>`<option ${S.sg.book===b?'selected':''}>${esc(b)}</option>`).join('')}</select><button data-act=sug data-k=safe>Highest chance</button><button data-act=sug data-k=value>Best edge</button></div><div class="mut sm">Suggestions use one book, one leg per game, no questionable players.</div>`;
+ const sug=`<div class=sg><select data-sg=n>${[2,3,4,5].map(n=>`<option value=${n} ${S.sg.n===n?'selected':''}>${n} legs</option>`).join('')}</select><select data-sg=book><option value=any>Any book</option>${books.map(b=>`<option ${S.sg.book===b?'selected':''}>${esc(b)}</option>`).join('')}</select><button data-act=sug data-k=safe>Highest chance</button><button data-act=sug data-k=value>Best edge</button></div><div class="mut sm">Suggestions use one book, one leg per game, no questionable players or lottos. The first click gives the top ticket; each click after gives a different strong one.</div>`;
  if(!legs.length){el.innerHTML=`<h3>Slip</h3><p class="mut sm">Add props from Picks or Board, or let the builder suggest a ticket.</p>${sug}`;return}
  const c=calc(legs),books2=new Set(legs.map(x=>x.book)),gc={};legs.forEach(x=>gc[x.game]=(gc[x.game]||0)+1);
  const w=[];if(books2.size>1)w.push('Legs sit at '+books2.size+' books ('+[...books2].join(', ')+'). A parlay needs one book.');
@@ -232,7 +248,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  if(a==='tog'){S.slip.has(id)?S.slip.delete(id):S.slip.add(id);saveSlip();return refresh()}
  if(a==='game'){S.f.game=t.dataset.g;S.f.tier='all';return setTab('board')}
  if(a==='clear'){S.slip.clear();saveSlip();return refresh()}
- if(a==='sug'){const r=suggest(t.dataset.k);if(!r)return toast('Not enough legs at that book for '+S.sg.n+' separate games.');S.slip=new Set(r.map(x=>x.id));saveSlip();refresh();return toast('Slip set to the '+(t.dataset.k==='safe'?'highest-chance':'best-edge')+' '+S.sg.n+'-leg ticket')}
+ if(a==='sug'){const r=suggest(t.dataset.k);if(!r)return toast('Not enough legs at that book for '+S.sg.n+' separate games.');S.slip=new Set(r.map(x=>x.id));saveSlip();refresh();return toast('Slip set to '+(S.sgFirst?'the ':'another ')+(t.dataset.k==='safe'?'high-chance':'high-edge')+' '+S.sg.n+'-leg ticket'+(S.sgFirst?'. Click again for a different one.':''))}
  if(a==='save'){const legs=slipLegs(),c=calc(legs);S.tickets.push({id:Date.now(),date:S.date,legs:legs.map(x=>({player:x.player,market:x.market,line:x.line,odds:x.odds,book:x.book,game:x.game})),price:am(c.d),dec:c.d,units:+($('#units').value)||0,pj:c.pj,status:'open'});store.set('tickets',S.tickets);drawHead();return toast('Ticket saved. Track it under My tickets.')}
  if(a==='copy'){const legs=slipLegs(),c=calc(legs);const txt=legs.map(x=>`${x.player} ${MKL[x.market]} ${x.side||'over'} ${x.line} ${fo(x.odds)} (${x.book})`).join('\n')+`\nParlay ${am(c.d)} · est. ${pc(c.pj*100)} vs break-even ${pc(c.be*100)}`;try{navigator.clipboard.writeText(txt);toast('Copied')}catch(x){toast('Copy not available here')}return}
  if(a==='share'){const u=location.href.split('#')[0]+'#slip='+[...S.slip].join('.');try{navigator.clipboard.writeText(u);toast('Link copied')}catch(x){toast(u)}return}

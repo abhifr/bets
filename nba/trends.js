@@ -46,6 +46,9 @@ function passTbl(p){
  const ch=f=>f===1?' <span class="chip w">out</span>':f===2?' <span class="chip w">questionable</span>':'';
  const ex=p.rows.filter(r=>r.f).reduce((a,r)=>a+r.sh,0);
  return `<h4>Who he sets up</h4><table class=tt><tr><th>Teammate<th class=n>His passes<th class=n>AST/g<th class=n>FGA/g<th class=n>FG%</tr>${p.rows.map(r=>`<tr><td>${esc(r.p)}${ch(r.f)}<td class=n>${r.sh}%<td class=n>${r.ast.toFixed(1)}<td class=n>${r.fga.toFixed(1)}<td class=n>${r.fg}%</tr>`).join('')}</table><div class="mut sm">NBA.com passing tracking. His passes: share of his passes that go to each teammate. AST/g and FGA/g: assists and shots the teammate gets off his passes per game, with the teammate's FG% on them. He makes ${p.pass} passes and gets ${p.ast} assists per game on ${p.fga} shots created.${ex?` ${ex}% of his passes go to the listed teammates who are out or questionable tonight.`:''}</div>`}
+function dvpTbl(d,k){
+ if(!d||!d.rows||!d.rows.length)return '';
+ return `<h4>Defense against his position group</h4><table class=tt><tr><th>${esc(d.grp)}<th class=n>${esc(k)} allow/g<th class=n>League avg<th class=n>Rank</tr>${d.rows.map(r=>`<tr><td>${esc(r.m)}<td class=n>${r.v.toFixed(1)}<td class=n>${r.avg.toFixed(1)}<td class=n><span class="rk ${r.rk>=21?'good':r.rk<=10?'bad':''}">${r.rk}</span></tr>`).join('')}</table><div class="mut sm">FantasyPros defense vs position, 2026-27 season per game. Guards are PG and SG averaged, forwards are SF and PF averaged (ESPN lists only G, F and C). Rank 30 means the opponent allows the most, which favors the over.</div>`}
 function srcTbl(s){
  if(!s||!s.rows||!s.rows.length)return '';
  return `<h4>How he gets the ball</h4><table class=tt><tr><th>Touch type<th class=n>Touches/g<th class=n>His AST/g<th class=n>Share of his AST</tr>${s.rows.map(r=>`<tr><td>${esc(r.n)}<td class=n>${r.t.toFixed(1)}<td class=n>${r.ast.toFixed(1)}<td class=n>${r.sh}%</tr>`).join('')}</table><div class="mut sm">NBA.com tracking, per game: assists that came on a possession where he drove, or got a post, elbow or paint touch first. The touch types overlap, so the shares do not add to 100. He averages ${s.ast} assists per game.</div>`}
@@ -75,6 +78,7 @@ function open(leg,t){
  ${srcTbl(t.src2)}
  ${/^(pts|pra|pr|pa)$/.test(leg.market)?playTbl(t.play,t.opp||'Opponent'):''}
  ${t.zones||t.pt?'<div class="mut sm">Rank 30 means the opponent allows the largest share there, which favors him when it is where he gets his production. Green is 21 to 30, red is 1 to 10.</div>':''}
+ ${dvpTbl(t.dvp,t.opp||'Opponent')}
  ${t.read?`<div class=tbox>${esc(t.read)}</div>`:''}${pre}${adj}
  <div class="mut sm" style="margin-top:8px">${esc(t.src||'')}</div></div>`;
  document.body.appendChild(el)}

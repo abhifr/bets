@@ -1,7 +1,7 @@
 (()=>{
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fo=o=>o>0?'+'+o:String(o);
-const MKL={pts:'PTS',reb:'REB',ast:'AST',fg3m:'3PM'};
+const MKL={pts:'PTS',reb:'REB',ast:'AST',fg3m:'3PM',pra:'PRA',pr:'PR',pa:'PA',ra:'RA'};
 const sg=(v,d=1)=>(v>=0?'+':'')+v.toFixed(d);
 function chart(t,line,over){
  const L=t.log,n=L.length,bw=34,gap=12,W=n*(bw+gap)+gap,H=190,top=24,base=H-38;

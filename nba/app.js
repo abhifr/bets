@@ -11,6 +11,14 @@ const TABS=[['picks','Picks'],['board','Board'],['lotto','Lotto'],['news','News'
 const S={tab:'picks',P:null,R:null,res:{},cl:{},T:{},dates:[],date:'',slip:new Set(),tickets:store.get('tickets',[]),limit:store.get('limit',0),
  f:{tier:'all',book:'all',game:'all',mk:'all',mt:'all',mw:false,hs:'all',q:'',start:false,noq:false,star:false,hid:false,blk:'all',minEdge:-100,sort:'edge'},sg:{n:3,book:'any'}};
 const edge=x=>x.C-x.be;
+const probToAm=p=>{p=Math.max(.04,Math.min(.96,p));return p>=.5?Math.round(-100*p/(1-p)):Math.round(100*(1-p)/p)};
+function playTo(x){const lim=Math.min(x.S-2,x.U-2);let be=Math.min(x.C-6,lim);let pr=probToAm(be/100);if(pr<=-150){be=Math.min(x.C-9,lim);pr=probToAm(be/100)}
+ return {be,price:pr,gap:x.be-be,ok:x.be<=be+1e-9}}
+function ptLine(x){if(!x.C||!x.S||!x.U)return '';const t=playTo(x);if(t.be<25)return `<div class=nums><b>Play to:</b> no price clears the rule (Sam and the data side are too far apart)</div>`;
+ return t.ok?`<div class=nums><b>Play to:</b> ${fo(t.price)} or better. Today's ${fo(x.odds)} clears it.</div>`:`<div class=nums><b>Play to:</b> ${fo(t.price)} or better. Today's ${fo(x.odds)} is ${t.gap.toFixed(1)} points of break-even short.</div>`}
+function waitList(){return S.P.legs.filter(x=>x.tier==='board'&&!x.hide&&!x.questionable&&!/cap|under|price/.test(x.blk||'')&&x.minutes>=20&&x.C&&x.S&&x.U).map(x=>({x,t:playTo(x)})).filter(o=>!o.t.ok&&o.t.gap<=4&&o.t.be>=30).sort((a,b)=>a.t.gap-b.t.gap).slice(0,12)}
+function waitSec(){const w=waitList();if(!w.length)return '';return `<h2>Wait for the price</h2><p class="mut sm" style="max-width:760px">Props where Sam and the data side both like the chance but today's price is a little short of the rule. Each card shows the price that would qualify it. Prices move, so check the book before tip.</p><div class=cards>${w.map(o=>card(o.x)).join('')}</div>`}
+
 const TLB={G:'high-assist players',B:'high-rebound players',W:'other players',A0:'defensive wings and forwards',A1:'secondary guards',A2:'scoring wings',A3:'pass-first guards',A4:'lead scoring guards',A5:'3-and-D wings',A6:'forwards and stretch bigs',A7:'high-usage forwards and playmaking bigs',A8:'rim-protecting rebounders',A9:'low-usage rebounding forwards'};
 const hsr=x=>x.hv&&x.hv[0]>=5?x.hv[1]/x.hv[0]:-1;
 const hchip=x=>{const r=hsr(x);if(r<0)return'';const o=x.game.split('@').find(t=>t!==x.team);const t=`History vs ${o}: ${x.hv[1]} of the last ${x.hv[0]} meetings went ${x.side==='under'?'under':'over'} this line, averaging ${x.hv[4]} in ${x.hv[5]} minutes. Shown for context; it is not counted in the blend.`;return r>=.85?` · <span class="${x.cf?'pos':''}" title="${t}">${x.cf?'★ ':''}Hist ${x.hv[1]}/${x.hv[0]}</span>`:r<=.15?` · <span class="neg" title="${t}">Hist ${x.hv[1]}/${x.hv[0]}</span>`:''};
@@ -38,6 +46,7 @@ function card(x){const inn=S.slip.has(x.id);return `<div class="pcard ${inn?'in'
  <div class=pn>${esc(x.player)} <small>${x.team}</small></div>
  <div class=pp>${MKL[x.market]} <b>${x.side||'over'} ${x.line}</b> <span class=price>${fo(x.odds)}</span> <span class=bk>${esc(x.book)}</span></div>
  ${pbar(x)}<div class=nums>Sam <b>${x.S.toFixed(0)}</b> · Data <b>${x.U.toFixed(0)}</b> · Blend <b>${x.C.toFixed(0)}%</b> · Break-even ${x.be.toFixed(0)}% · <span class=edge>+${edge(x).toFixed(1)}</span></div>
+ ${ptLine(x)}
  <div class=nums>${Math.round(x.minutes)} min ${x.starter?'starter':'bench'} · Sam ${x.sam_proj} · Model ${x.model_proj}</div>
  ${x.hv&&x.hv[0]>=3?`<div class=nums>History vs ${x.game.split('@').find(t=>t!==x.team)}: ${x.hv[1]}/${x.hv[0]} last meetings · avg ${x.hv[4]} in ${x.hv[5]} min${x.cf?' · <b class=pos>strong history and good matchup</b>':''}</div>`:''}
  ${x.mr?`<div class=nums>Matchup x${x.matchup} · #${x.mr[0]} of ${x.mr[1]} for ${MKL[x.market]} · ${TLB[x.mr[4]]}: #${x.mr[2]} of ${x.mr[3]}</div>`:''}
@@ -52,7 +61,7 @@ function drawPicks(){
  const sec=(t,title)=>{const a=L.filter(x=>x.tier===t).sort((a,b)=>edge(b)-edge(a));return a.length?`<h2>${title}</h2><div class=cards>${a.map(card).join('')}</div>`:''};
  $('#main').innerHTML=`<div class=strip><div class=stat><b>${cnt('high')}</b><span>High</span></div><div class=stat><b>${cnt('medium')}</b><span>Medium</span></div><div class=stat><b>${cnt('hold')}</b><span>Hold for inactives</span></div><div class=stat><b>${L.length}</b><span>Props on the board</span></div></div>
  <div class=card style="margin:10px 0"><div class=sm><b>Data ages (ET).</b> ${Object.entries(S.P.data_ages).map(([k,v])=>`<span class=chip>${esc(k.replace(/_/g,' '))}: ${esc(v)}</span>`).join(' ')}</div></div>
- ${sec('high','High')}${sec('medium','Medium')}${sec('hold','Hold until inactives')}
+ ${sec('high','High')}${sec('medium','Medium')}${sec('hold','Hold until inactives')}${waitSec()}
  <h2>Tonight's games</h2><div class=games>${S.P.games.map(g=>`<div class=g data-act=game data-g="${g.game}"><b>${g.game}</b><span>${g.tip} ET · ${g.spread}</span><br><span>${L.filter(x=>x.game===g.game).length} props</span></div>`).join('')}</div>
  <h2>Limits</h2><div class=card><ul class=sm style="margin:0;padding-left:18px">${S.P.limits.map(x=>`<li>${esc(x)}`).join('')}</ul></div>`;
 }

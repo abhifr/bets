@@ -54,6 +54,9 @@ function zrecLine(z,k){
  const w=z.side==='over'?'over':'under';
  const a=z.n?`${z.hit} of ${z.n} ${w} ${z.line} against the 10 defenses that allow the largest share of ${z.kind} in his main zone (${esc(z.zone)}, ${z.sh}% of his total). Average ${z.avg}.`:`No games yet against the 10 defenses that allow the largest share of ${z.kind} in his main zone (${esc(z.zone)}, ${z.sh}% of his total).`;
  return `<div class=tbox><b>Record in his main zone</b> ${a} ${esc(k)} ${z.opp_soft?'is':'is not'} one of those defenses.${z.n<5?' <span class="chip w">small sample</span>':''} <span class="mut sm">2026-27 games of 10+ minutes. Context only, not in the blend.</span></div>`}
+function covLine(c,k){
+ if(!c)return '';
+ return `<div class=tbox><b>How ${esc(k)} defend</b> ${esc(c.text)} <span class="mut sm">${esc(c.src)}. Reporting, not tracking data. Context only, not in the blend.</span></div>`}
 function srcTbl(s){
  if(!s||!s.rows||!s.rows.length)return '';
  return `<h4>How he gets the ball</h4><table class=tt><tr><th>Touch type<th class=n>Touches/g<th class=n>His AST/g<th class=n>Share of his AST</tr>${s.rows.map(r=>`<tr><td>${esc(r.n)}<td class=n>${r.t.toFixed(1)}<td class=n>${r.ast.toFixed(1)}<td class=n>${r.sh}%</tr>`).join('')}</table><div class="mut sm">NBA.com tracking, per game: assists that came on a possession where he drove, or got a post, elbow or paint touch first. The touch types overlap, so the shares do not add to 100. He averages ${s.ast} assists per game.</div>`}
@@ -85,6 +88,7 @@ function open(leg,t){
  ${t.zones||t.pt?'<div class="mut sm">Rank 30 means the opponent allows the largest share there, which favors him when it is where he gets his production. Green is 21 to 30, red is 1 to 10.</div>':''}
  ${dvpTbl(t.dvp,t.opp||'Opponent')}
  ${zrecLine(t.zrec,t.opp||'Opponent')}
+ ${covLine(t.cov,t.opp||'Opponent')}
  ${t.read?`<div class=tbox>${esc(t.read)}</div>`:''}${pre}${adj}
  <div class="mut sm" style="margin-top:8px">${esc(t.src||'')}</div></div>`;
  document.body.appendChild(el)}

@@ -1,5 +1,15 @@
 {
- "updated": "2026-12-30",
- "note": "Weeks are added here after grading against box scores.",
- "weeks": []
+ "updated": "2027-01-01",
+ "note": "Weeks are added here after grading against box scores. Week 17 so far is the Thursday game only (BAL at CIN): no official plays cleared, so only the anytime TD top 3 counts (Chase hit, Higgins and Burrow missed).",
+ "weeks": [
+  {
+   "id": "2026-w17",
+   "label": "Week 17 (Thu game)",
+   "tiers": {},
+   "atd": [
+    1,
+    3
+   ]
+  }
+ ]
 }

@@ -1,8 +1,9 @@
 import json, sys, urllib.request, datetime
 sys.path.insert(0, '/mnt/files')
 import close_lib as C
-RAW = 'https://raw.githubusercontent.com/abhifr/nba-picks/main/'
-DATE = '2026-12-29'
+RAW = 'https://raw.githubusercontent.com/abhifr/bets/main/'
+import os
+DATE = os.environ.get('NBA_DATE') or json.loads(urllib.request.urlopen(RAW + 'data/dates.json', timeout=20).read().decode())[-1]  # latest card unless NBA_DATE is set
 
 def restore():
     """Sandbox files can vanish. Re-download the library and the game list from the repo."""
@@ -47,7 +48,7 @@ def run_wave(run_tool, games_to_pull, pull=None, commit=True):
         stat[l['st']] = stat.get(l['st'], 0) + 1
     info = {'pulled': done, 'credits': credits, 'errors': errs, 'legs': len(out['legs']), 'status': stat}
     if commit and done:
-        r, e = run_tool('GITHUB_COMMIT_MULTIPLE_FILES', {'owner': 'abhifr', 'repo': 'nba-picks', 'branch': 'main',
+        r, e = run_tool('GITHUB_COMMIT_MULTIPLE_FILES', {'owner': 'abhifr', 'repo': 'bets', 'branch': 'main',
             'message': 'Closing prices: ' + ', '.join(done), 'upserts': [{'path': 'data/%s/closing.json' % DATE, 'content': js, 'encoding': 'utf-8'}]})
         info['commit'] = str(e) if e else 'ok'
     return info, out

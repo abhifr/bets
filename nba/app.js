@@ -138,14 +138,16 @@ const gOn=(e,g)=>g.counts!==undefined?g.counts:e.counts!==false;
 const wl=(w,l,v)=>w+'-'+l+(v?'-'+v:'');
 const pct=(w,l)=>w+l?Math.round(w/(w+l)*100)+'%':'n/a';
 function drawRecord(){
- const T={nba:[0,0],nfl_plays:[0,0],nfl_td:[0,0],sam_fav:[0,0]},tiers={},days=new Set();
- S.R.entries.forEach(e=>(e.groups||[]).forEach(g=>{if(!gOn(e,g))return;if(T[g.cat]){T[g.cat][0]+=g.w;T[g.cat][1]+=g.l}if(g.cat==='nba'&&g.tiers)Object.entries(g.tiers).forEach(([k,v])=>{const t=tiers[k]=tiers[k]||[0,0];t[0]+=v[0];t[1]+=v[1]});if(g.cat!=='sam_fav')days.add(e.date)}));
+ const T={nba:[0,0],nfl_plays:[0,0],nfl_td:[0,0],sam_fav:[0,0]},tiers={},days=new Set(),U={net:0,n:0,tier:{},day:[]};
+ S.R.entries.forEach(e=>(e.groups||[]).forEach(g=>{if(!gOn(e,g))return;if(T[g.cat]){T[g.cat][0]+=g.w;T[g.cat][1]+=g.l}if(g.cat==='nba'&&g.units!=null&&g.uplays){U.net+=g.units;U.n+=g.uplays;U.day.push([e.date,g.units,g.uplays]);if(g.tu)Object.entries(g.tu).forEach(([k,v])=>{const t=U.tier[k]=U.tier[k]||[0,0];t[0]+=v[0];t[1]+=v[1]})}if(g.cat==='nba'&&g.tiers)Object.entries(g.tiers).forEach(([k,v])=>{const t=tiers[k]=tiers[k]||[0,0];t[0]+=v[0];t[1]+=v[1]});if(g.cat!=='sam_fav')days.add(e.date)}));
  const rows={market:{},band:{}};let tot=0;
  Object.entries(S.res).forEach(([d,r])=>{const p=r.__legs;if(!p)return;p.forEach(x=>{const v=r[x.id];if(v!=='W'&&v!=='L')return;if(x.tier!=='high'&&x.tier!=='medium')return;tot++;[['market',MKL[x.market]],['band',band(x.odds)]].forEach(([k,n])=>{const o=rows[k][n]=rows[k][n]||{w:0,l:0};v==='W'?o.w++:o.l++})})});
  const nb=T.nba,sf=T.sam_fav,known=Object.values(tiers).reduce((a,t)=>a+t[0]+t[1],0);
  const stat=(t,lab,sub)=>`<div class=stat><b>${wl(t[0],t[1])}</b><span>${lab} \u00b7 ${pct(t[0],t[1])}${sub?' \u00b7 '+sub:''}</span></div>`;
  const tn={high:'High',medium:'Medium',medium_low:'Medium-low',low:'Low'};
- const trs=['high','medium','medium_low','low'].filter(k=>tiers[k]).map(k=>`<tr><td>${tn[k]}<td class=n>${wl(tiers[k][0],tiers[k][1])}<td class=n>${pct(tiers[k][0],tiers[k][1])}</tr>`).join('');
+ const fu=v=>(v>=0?'+':'')+v.toFixed(2)+'u';const trs=['high','medium','medium_low','low'].filter(k=>tiers[k]).map(k=>`<tr><td>${tn[k]}<td class=n>${wl(tiers[k][0],tiers[k][1])}<td class=n>${pct(tiers[k][0],tiers[k][1])}<td class=n>${U.tier[k]?fu(U.tier[k][0])+' <span class=mut>('+U.tier[k][1]+')</span>':'<span class=mut>-</span>'}</tr>`).join('');
+ U.day.sort((a,b)=>a[0]<b[0]?-1:1);let cu=0;const udr=U.day.map(d=>{cu+=d[1];return `<tr><td>${d[0]}<td class=n>${d[2]}<td class="n ${d[1]>=0?'pos':'neg'}">${fu(d[1])}<td class="n ${cu>=0?'pos':'neg'}">${fu(cu)}</tr>`}).join('');
+ const ucard=U.n?`<div class=card style=\"margin:10px 0\"><h2>Units</h2><div class=strip><div class=stat><b class="${U.net>=0?'pos':'neg'}">${fu(U.net)}</b><span>Net, flat 1u per official play</span></div><div class=stat><b>${(U.net/U.n*100>=0?'+':'')+(U.net/U.n*100).toFixed(1)}%</b><span>ROI on ${U.n} plays</span></div><div class=stat><b>${U.n} of ${nb[0]+nb[1]}</b><span>Counted plays with prices saved</span></div></div><div class=tw><table class=tt><tr><th>Card<th class=n>Plays<th class=n>Units<th class=n>Running</tr>${udr}</table></div><div class="mut sm">${esc(S.R.units_note||'')} Small samples: a few plays at plus money move this total a lot.</div></div>`:'';
  const tb=k=>Object.entries(rows[k]).map(([n,o])=>`<tr><td>${esc(n)}<td class=n>${o.w}-${o.l}<td class=n>${pct(o.w,o.l)}</tr>`).join('');
  const log=S.R.entries.map(e=>{const gs=e.groups||[];const sum=gs.filter(g=>g.cat!=='sam_fav'&&g.cat!=='pra').map(g=>esc(g.name)+' <b>'+wl(g.w,g.l,g.v)+'</b>'+(g.units!=null?' <span class=\"mut\">('+(g.units>=0?'+':'')+g.units+'u)</span>':'')).join('<br>')||'<span class=mut>Not graded yet</span>';
   const ex=gs.filter(g=>g.cat==='sam_fav'||g.cat==='pra').map(g=>esc(g.name)+' '+wl(g.w,g.l,g.v)+(g.units!=null?' ('+(g.units>=0?'+':'')+g.units+'u)':'')).join(' \u00b7 ');
@@ -156,10 +158,11 @@ function drawRecord(){
  <div class=strip>${stat(nb,'NBA card props')}${stat(T.nfl_plays,'NFL plays')}${stat(T.nfl_td,'NFL anytime TD, top 3 per game')}<div class=stat><b>${days.size}</b><span>Days counted</span></div></div>
  <div class=card style=\"margin:10px 0\"><div class=sm><b>For comparison:</b> Sam's favorites page went ${wl(sf[0],sf[1])} (${pct(sf[0],sf[1])}) on the three days I graded it. Those are his picks, not this card. That page includes unders and different lines, and it counts days when my card was excluded.</div></div>
  ${quality()}
- <div class=grid2><div class=card><h2>NBA by tier</h2><table>${trs||'<tr><td class=mut>No tiers saved yet.</tr>'}</table><div class=\"mut sm\">Tier detail exists for ${known} of ${nb[0]+nb[1]} counted props. The early cards only saved some tiers.</div></div>
+ ${ucard}
+ <div class=grid2><div class=card><h2>NBA by tier</h2><table><tr><th>Tier<th class=n>Record<th class=n>Hit<th class=n>Units (plays)</tr>${trs||'<tr><td class=mut>No tiers saved yet.</tr>'}</table><div class=\"mut sm\">Tier detail exists for ${known} of ${nb[0]+nb[1]} counted props. The early cards only saved some tiers.</div></div>
  ${tot?`<div class=card><h2>By prop (new format)</h2><table>${tb('market')}</table></div><div class=card><h2>By price band (new format)</h2><table>${tb('band')}</table></div>`:`<div class=card><h2>By prop and price band</h2><div class=\"mut sm\">These fill in from the Dec 29 card onward, when each prop gets a graded result file.</div></div>`}</div>
  <h2>Daily log</h2><div class=card style=\"padding:0;overflow-x:auto\"><table><tr><th>Date<th>Sport<th>Card<th>Status<th>Result</tr>${log}</table></div>
- <p class=\"mut sm\">${esc(S.R.tiers.note)} Units are flat 1u at the prices on the card and were only logged on some days, so they are not summed. Hit rates are small samples and move a lot day to day.</p>`}
+ <p class=\"mut sm\">${esc(S.R.tiers.note)} Units in the log are flat 1u at the prices on the card; the unit total above only covers cards with prices saved. Hit rates are small samples and move a lot day to day.</p>`}
 
 /* ---------- price and calibration checks ---------- */
 function quality(){

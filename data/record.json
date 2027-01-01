@@ -33,7 +33,19 @@
       "Medium: Jalen Suggs o4.5 reb (-140): 4 L",
       "Medium: Quentin Grimes o11.5 pts (+100): 12 W",
       "Medium: Alex Caruso o10.5 pts (+104): 11 W"
-     ]
+     ],
+     "units": 3.82,
+     "uplays": 10,
+     "tu": {
+      "high": [
+       1.96,
+       2
+      ],
+      "medium": [
+       1.85,
+       8
+      ]
+     }
     },
     {
      "cat": "nba",
@@ -97,7 +109,15 @@
       "Medium: Daniss Jenkins o14.5 pts (-102): 15 W",
       "Medium: Tre Jones o11.5 pts (+105): 13 W",
       "Medium: Derik Queen o5.5 reb (+100): 10 W"
-     ]
+     ],
+     "units": 4.01,
+     "uplays": 6,
+     "tu": {
+      "medium": [
+       4.01,
+       6
+      ]
+     }
     },
     {
      "cat": "nba",
@@ -156,7 +176,19 @@
      "legs": [
       "High: Dyson Daniels o8.5 reb (+115): 15 W; Tristan da Silva o12.5 pts (-109): 10 L; Brayden Burries o4.5 reb (-140): 5 W",
       "Medium: Desmond Bane o3.5 3PM (+112): 0 L; Ryan Kalkbrenner o4.5 reb (-140): 3 L; Wendell Carter Jr o7.5 reb (+102): 6 L; Alex Caruso o2.5 ast (-144): 6 W; Jalen Suggs o4.5 reb (-140): 3 L; Tyler Herro o18.5 pts (-132): 21 W; Onyeka Okongwu o15.5 pts (-120): 15 L"
-     ]
+     ],
+     "units": -2.68,
+     "uplays": 10,
+     "tu": {
+      "high": [
+       0.86,
+       3
+      ],
+      "medium": [
+       -3.55,
+       7
+      ]
+     }
     },
     {
      "cat": "nba",
@@ -547,7 +579,8 @@
      "legs": [
       "High 1 of 4: Nurkic o5.5 ast 6 W; Castle pts 16 L, Mara reb 7 (25 min) L, Coward reb 6 L",
       "Medium 5 of 9: W Vassell, Bailey, Okongwu, LaVine, Wells; L Mykhailiuk 3PM, Daniels reb 6, Sensabaugh reb 2 (19 min), Wembanyama reb 12 vs 13.5"
-     ]
+     ],
+     "uplays": 13
     },
     {
      "cat": "sam_fav",
@@ -627,5 +660,6 @@
  "tiers": {
   "note": "High = edge 10+ with Sam and data each over break-even by 2+. Medium = 5 to 10. Low = under 5 and not counted. Hold = wait for inactives. Tiers are only known for part of the early cards."
  },
- "history_note": "Cards before Dec 19 have no saved results, so the record starts there. A card counts when it ran on same-day data and included Sam's projections. Cards that did not are kept in the log and marked excluded. NBA totals count High and Medium props only (changed Dec 31 2026). Medium-low and Low are logged but not counted: Low went 7-14 across the cards where it was graded, and Medium-low went 7-7 (2-0 on Dec 22, 5-7 on Dec 31). Earlier cards were restated to match."
+ "history_note": "Cards before Dec 19 have no saved results, so the record starts there. A card counts when it ran on same-day data and included Sam's projections. Cards that did not are kept in the log and marked excluded. NBA totals count High and Medium props only (changed Dec 31 2026). Medium-low and Low are logged but not counted: Low went 7-14 across the cards where it was graded, and Medium-low went 7-7 (2-0 on Dec 22, 5-7 on Dec 31). Earlier cards were restated to match.",
+ "units_note": "Units are flat 1u per official play (High and Medium) at the price on the card, profit at the posted odds, loss 1u, voids 0. Prices were saved starting Dec 29 (Dec 20 was logged as a card total), so earlier cards are not in the unit total."
 }

@@ -37,7 +37,7 @@
     },
     {
      "cat": "nba",
-     "name": "Medium-low (counted)",
+     "name": "Medium-low (not counted)",
      "w": 5,
      "l": 7,
      "v": 0,
@@ -54,7 +54,8 @@
       "Medium-low: Mikal Bridges o3.5 reb (+105): 1 L",
       "Medium-low: Aaron Nesmith o2.5 ast (+120): 3 W",
       "Medium-low: Kenrich Williams o8.5 pts (-118): 14 W"
-     ]
+     ],
+     "counts": false
     },
     {
      "cat": "nba",
@@ -69,7 +70,7 @@
     }
    ],
    "note": "Final scores: SAS 22 over CHA, ATL 17 over MIL, CLE 12 over LAC, IND 25 over ORL, MIN 9 over DEN, SAC 24 over BKN, LAL 5 over NOP, OKC 5 over MIA, PHX 19 over NYK. Board 401-403 (49.9%), lotto rungs 0-7.",
-   "lesson": "Five of the 22 counted legs were Orlando props in a 25-point loss (1-4). The other 17 went 11-6. Calibration: across Dec 29 to 31 (1,393 legs) the blend probability has a logistic slope of 0.26 on the log-odds scale, so the stated edges are about four times too spread. Treat the edge as a rough sort, not a probability."
+   "lesson": "Medium-low went 5-7 and is no longer counted, so the counted card is High 2-0 and Medium 5-3. Orlando legs: Black won and Suggs lost in the counted group; da Silva and two more Suggs legs (Medium-low) lost. Calibration: across Dec 29 to 31 (1,393 legs) the blend probability has a logistic slope of 0.26 on the log-odds scale, so the stated edges are about four times too spread. Treat the edge as a rough sort, not a probability."
   },
   {
    "date": "2026-12-30",
@@ -295,8 +296,8 @@
    "groups": [
     {
      "cat": "nba",
-     "name": "High, Medium and Medium-low",
-     "w": 4,
+     "name": "High and Medium",
+     "w": 2,
      "l": 1,
      "v": 2,
      "tiers": {
@@ -307,10 +308,6 @@
       "medium": [
        1,
        1
-      ],
-      "medium_low": [
-       2,
-       0
       ]
      },
      "legs": [
@@ -320,7 +317,25 @@
       "Martin ast: 4 W",
       "Quickley ast: 6 L",
       "Poeltl DNP void",
-      "Curry out void"
+      "Curry out void",
+      "Medium-low 2-0 on this card (names not saved by tier) moved to a not-counted group on Dec 31"
+     ]
+    },
+    {
+     "cat": "nba",
+     "name": "Medium-low (not counted)",
+     "w": 2,
+     "l": 0,
+     "v": 0,
+     "counts": false,
+     "tiers": {
+      "medium_low": [
+       2,
+       0
+      ]
+     },
+     "legs": [
+      "Names not saved by tier; moved out of the counted group on Dec 31 2026"
      ]
     },
     {
@@ -612,5 +627,5 @@
  "tiers": {
   "note": "High = edge 10+ with Sam and data each over break-even by 2+. Medium = 5 to 10. Low = under 5 and not counted. Hold = wait for inactives. Tiers are only known for part of the early cards."
  },
- "history_note": "Cards before Dec 19 have no saved results, so the record starts there. A card counts when it ran on same-day data and included Sam's projections. Cards that did not are kept in the log and marked excluded. NBA totals count High, Medium and Medium-low props only. Low-tier props are left out because they hit poorly (7-14 across the cards where they were graded)."
+ "history_note": "Cards before Dec 19 have no saved results, so the record starts there. A card counts when it ran on same-day data and included Sam's projections. Cards that did not are kept in the log and marked excluded. NBA totals count High and Medium props only (changed Dec 31 2026). Medium-low and Low are logged but not counted: Low went 7-14 across the cards where it was graded, and Medium-low went 7-7 (2-0 on Dec 22, 5-7 on Dec 31). Earlier cards were restated to match."
 }

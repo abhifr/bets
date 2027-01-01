@@ -84,7 +84,7 @@ function open(leg,t){
  ${passTbl(t.pass)}
  ${t.ap?rankTbl(t.ap,'Assist profile',t.opp||'Opponent')+`<div class="mut sm">From ESPN play-by-play, ${t.apn} of his assists this season. His share is how his assists split. The opponent column is the share of assisted baskets they have allowed. Transition means the basket came within 8 seconds of the possession starting: my approximation, not Synergy tagging.</div>`:''}
  ${srcTbl(t.src2)}
- ${/^(pts|pra|pr|pa)$/.test(leg.market)?playTbl(t.play,t.opp||'Opponent'):''}
+ ${/^(pts|pra|pr|pa|fg3m)$/.test(leg.market)?playTbl(t.play,t.opp||'Opponent'):''}
  ${t.zones||t.pt?'<div class="mut sm">Rank 30 means the opponent allows the largest share there, which favors him when it is where he gets his production. Green is 21 to 30, red is 1 to 10.</div>':''}
  ${dvpTbl(t.dvp,t.opp||'Opponent')}
  ${zrecLine(t.zrec,t.opp||'Opponent')}

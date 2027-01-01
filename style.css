@@ -56,3 +56,12 @@ tr.orow{cursor:pointer}tr.orow:hover,tr.orow.op{background:var(--p2)}tr.od td{ba
 .newsg .card{min-width:0;overflow:hidden}
 .tw{overflow-x:auto;max-width:100%}
 .newsg .tt{width:100%;border-collapse:collapse}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.hero .stat{padding:14px 16px}.hero .stat b{display:block;font-size:28px;line-height:1.1;font-weight:700}.hero .stat span{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
+.fold{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);margin:12px 0}
+.fold>summary{cursor:pointer;padding:11px 14px;font-size:13px;color:var(--mut);list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:'+';display:inline-block;width:16px;color:var(--acc)}
+.fold[open]>summary::before{content:'\2212'}
+.fold>div{padding:0 14px 14px}
+.fold .card{border:0;padding:0;background:transparent}

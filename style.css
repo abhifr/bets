@@ -51,3 +51,8 @@ tr.orow{cursor:pointer}tr.orow:hover,tr.orow.op{background:var(--p2)}tr.od td{ba
 .tmc{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;max-width:640px;width:100%;position:relative}.tmc h3{margin:0 0 4px;font-size:18px}.tmc h4{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 .tmx{position:absolute;top:12px;right:12px}.tbox{background:var(--p2);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:13.5px}.tchart{min-width:300px;height:190px;width:auto}
 .tt{margin:6px 0}.rk{display:inline-block;min-width:26px;text-align:center;border-radius:6px;padding:0 6px;font-weight:700;border:1px solid var(--ln)}.rk.good{color:var(--acc);border-color:var(--acc)}.rk.bad{color:var(--bad);border-color:var(--bad)}
+/* news tab: cards wide enough for the tables, tables scroll inside the card instead of spilling out */
+.newsg{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));align-items:start}
+.newsg .card{min-width:0;overflow:hidden}
+.tw{overflow-x:auto;max-width:100%}
+.newsg .tt{width:100%;border-collapse:collapse}

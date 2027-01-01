@@ -110,8 +110,8 @@ function suggest(kind){
  let fresh=list.filter(t=>!seen.includes(t.ids));if(!fresh.length){seen.length=0;fresh=list}
  let t;
  if(!seen.length)t=fresh[0];
- else{const last=new Set((seen[seen.length-1]||'').split(','));const top=fresh.slice(0,12);
-  const w=top.map((x,i)=>Math.exp(-i/5)*Math.pow(0.5,x.pick.filter(y=>last.has(String(y.id))).length));
+ else{const cnt={};seen.slice(-4).forEach(s=>s.split(',').forEach(i=>cnt[i]=(cnt[i]||0)+1));const top=fresh.slice(0,40);
+  const w=top.map((x,i)=>Math.exp(-i/14)*x.pick.reduce((a,y)=>a*Math.pow(0.4,cnt[y.id]||0),1));
   let r=Math.random()*w.reduce((a,b)=>a+b,0),j=0;while(j<top.length-1&&(r-=w[j])>0)j++;t=top[j]}
  seen.push(t.ids);S.sgFirst=seen.length===1;return t.pick}
 function drawSlip(){const legs=slipLegs(),el=$('#slip');const books=[...new Set(S.P.legs.map(x=>x.book))].sort();

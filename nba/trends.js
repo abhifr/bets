@@ -15,9 +15,9 @@ function chart(t,line,over){
   <text x=${x+bw/2} y=${base+26} text-anchor=middle font-size=10 fill="var(--mut)">${esc(g.o)}</text>`});
  return s+`<line x1=0 x2=${W} y1=${Y(line)} y2=${Y(line)} stroke="var(--warn)" stroke-dasharray="4 3"/><text x=${W-4} y=${Y(line)-4} text-anchor=end font-size=10 fill="var(--warn)">line ${line}</text></svg>`}
 function histTbl(h,leg,t){
- if(!h||!h.length)return '';
- const ix={pts:2,reb:3,ast:4,fg3m:5}[leg.market],ov=leg.side!=='under',ln=leg.line,hv=t.hv;
- const rows=h.slice().reverse().map(r=>{const v=r[ix],hit=ov?v>ln:v<ln;return `<tr><td>${esc(r[0])}${r[6]?' <span class="chip">playoffs</span>':''}<td class=n>${r[1]}<td class="n ${hit?'pos':'neg'}">${v}</tr>`}).join('');
+ if(!h||!h.length)return `<h4>History against ${esc(t.opp||'them')}</h4><div class="mut sm">No past meetings with 10+ minutes in the seasons checked.</div>`;
+ const IXM={pts:[2],reb:[3],ast:[4],fg3m:[5],pra:[2,3,4],pr:[2,3],pa:[2,4],ra:[3,4]},ix=IXM[leg.market],ov=leg.side!=='under',ln=leg.line,hv=t.hv;
+ const rows=h.slice().reverse().map(r=>{const v=Math.round(ix.reduce((a,i)=>a+r[i],0)*10)/10,hit=ov?v>ln:v<ln;return `<tr><td>${esc(r[0])}${r[6]?' <span class="chip">playoffs</span>':''}<td class=n>${r[1]}<td class="n ${hit?'pos':'neg'}">${v}</tr>`}).join('');
  const sum=hv?`<div class="sm" style="margin:6px 0"><b>${hv[1]} of ${hv[0]}</b> last meetings ${ov?'over':'under'} ${ln} · ${hv[3]} of ${hv[2]} in all meetings with 10+ minutes</div>`:'';
  return `<h4>History against ${esc(t.opp||'them')}</h4>${sum}<table class=tt><tr><th>Date<th class=n>Min<th class=n>${esc(MKL[leg.market])}</tr>${rows}</table><div class="mut sm">Any season, playoffs included, games with 10+ minutes, latest 10. On about 15,000 past meetings, once the team's overall effect and his own level that season are removed, his last 7 meetings explain almost none of the next one (slope 0.01 to 0.04). It is shown for context and is not counted in the blend.</div>`}
 function rankTbl(rows,head,k){
@@ -26,6 +26,12 @@ function rankTbl(rows,head,k){
 function rebTbl(rows,k){
  if(!rows||!rows.length)return '';
  return `<h4>Rebounds by miss location</h4><table class=tt><tr><th>Miss location<th class=n>His rebound %<th class=n>Share of ${esc(k)} misses<th class=n>Rank</tr>${rows.map(r=>`<tr><td>${esc(r.z)}<td class=n>${r.p}%<td class=n>${r.sh}%<td class=n><span class="rk ${r.rk>=21?'good':r.rk<=10?'bad':''}">${r.rk}</span></tr>`).join('')}</table><div class="mut sm">His rebound % is the share of defensive misses from that spot he grabs while on the floor. Rank 30 means the opponent misses the largest share of its shots from there. Opponent offensive rebounding is included in the matchup factor.</div>`}
+function mxcTbl(m,k){
+ if(!m)return '';
+ const TL={G:'high-assist players',B:'high-rebound players',W:'other players',A0:'defensive wings and forwards',A1:'secondary guards',A2:'scoring wings',A3:'pass-first guards',A4:'lead scoring guards',A5:'3-and-D wings',A6:'forwards and stretch bigs',A7:'high-usage forwards and playmaking bigs',A8:'rim-protecting rebounders',A9:'low-usage rebounding forwards'};
+ const p=v=>(v>=0?'+':'')+(v/10).toFixed(1)+'%',nm={pts:'Points',reb:'Rebounds',ast:'Assists'};
+ const rows=m.comps.map(c=>`<tr><td>${nm[c.mk]}${c.est?' <span class="chip w">estimated</span>':''}<td class=n>${c.sh}%<td class=n>${p(c.raw[0])}<td class=n>${p(c.raw[1])}<td class=n>${p(c.raw[2])}<td class=n>x${(c.M/1000).toFixed(3)}</tr>`).join('');
+ return `<h4>Matchup</h4><table class=tt><tr><th>Component<th class=n>Share of his total<th class=n>All players<th class=n>Players like him<th class=n>His mix<th class=n>Factor</tr>${rows}<tr><td><b>Combined factor</b><td><td><td><td><td class=n><b>x${(m.M/1000).toFixed(3)}</b></tr></table>${m.rk?`<div class="sm" style="margin:6px 0">Rank: <b>#${m.rk[0]} of ${m.rk[1]}</b> ${esc(m.lab)} props tonight (1 is easiest). Among ${esc(TL[m.rk[4]]||'players like him')}: <b>#${m.rk[2]} of ${m.rk[3]}</b>.</div>`:''}<div class="mut sm">Each stat has its own factor, built the same way as on single props: how much more or less than usual players have produced against ${esc(k)} this season (all players, players like him, and his own mix of shot zones or assist types), weighted by what held up on games it had not seen. The combined factor is the average of the three, weighted by his projected share of each stat, so it equals the projected total with matchup divided by the projected total without.</div>`}
 function mxTbl(m,k){
  if(!m)return '';
  const TL={G:'high-assist players',B:'high-rebound players',W:'other players',A0:'defensive wings and forwards',A1:'secondary guards',A2:'scoring wings',A3:'pass-first guards',A4:'lead scoring guards',A5:'3-and-D wings',A6:'forwards and stretch bigs',A7:'high-usage forwards and playmaking bigs',A8:'rim-protecting rebounders',A9:'low-usage rebounding forwards'};const w=m.w||[1,1,1];const p=v=>(v>=0?'+':'')+(v/10).toFixed(1)+'%';
@@ -59,7 +65,7 @@ function open(leg,t){
  <div class=pp>${MKL[leg.market]} <b>${over?'over':'under'} ${line}</b> <span class=price>${fo(leg.odds)}</span> <span class=bk>${esc(leg.book)}</span></div>
  ${L.length?`<div class=tbox><b>${hits} of ${L.length}</b> ${over?'over':'under'} ${line} · avg ${avg.toFixed(1)} (${sg(avg-line)} vs line)</div><div style="overflow-x:auto">${chart(t,line,over)}</div>`:''}
  ${wo?`<h4>Without a teammate</h4><table class=tt><tr><th>Teammate<th class=n>Avg without<th class=n>Season baseline<th class=n>Gap<th class=n>Games out</tr>${wo}</table><div class="mut sm">The baseline is his season average with the games the teammate missed already counted. Only the gap to it is new tonight, so a teammate who has been out for most of the season changes little.</div>`:''}
- ${mxTbl(t.mx,t.opp||'Opponent')}
+ ${t.mxc?mxcTbl(t.mxc,t.opp||'Opponent'):mxTbl(t.mx,t.opp||'Opponent')}
  ${histTbl(t.hist,leg,t)}
  ${rebTbl(t.rz,t.opp||'Opponent')}
  ${rankTbl(t.zones,t.zone_head||'Zone',t.opp||'Opponent')}
@@ -67,7 +73,7 @@ function open(leg,t){
  ${passTbl(t.pass)}
  ${t.ap?rankTbl(t.ap,'Assist profile',t.opp||'Opponent')+`<div class="mut sm">From ESPN play-by-play, ${t.apn} of his assists this season. His share is how his assists split. The opponent column is the share of assisted baskets they have allowed. Transition means the basket came within 8 seconds of the possession starting: my approximation, not Synergy tagging.</div>`:''}
  ${srcTbl(t.src2)}
- ${leg.market==='pts'?playTbl(t.play,t.opp||'Opponent'):''}
+ ${/^(pts|pra|pr|pa)$/.test(leg.market)?playTbl(t.play,t.opp||'Opponent'):''}
  ${t.zones||t.pt?'<div class="mut sm">Rank 30 means the opponent allows the largest share there, which favors him when it is where he gets his production. Green is 21 to 30, red is 1 to 10.</div>':''}
  ${t.read?`<div class=tbox>${esc(t.read)}</div>`:''}${pre}${adj}
  <div class="mut sm" style="margin-top:8px">${esc(t.src||'')}</div></div>`;

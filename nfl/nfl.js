@@ -69,7 +69,8 @@ function drawPicks(){
 function rows(){
  const f=S.f;
  let L=S.P.legs.map((x,i)=>({x,i})).filter(({x})=>(f.tier==='all'||x.tier===f.tier)&&(f.mk==='all'||x.market===f.mk)&&(f.team==='all'||x.team===f.team||x.opp===f.team)&&(!f.q||x.player.toLowerCase().includes(f.q.toLowerCase())));
- const k={edge:o=>-edge(o.x),odds:o=>-o.x.odds,blend:o=>-o.x.C,match:o=>o.x.mr?o.x.mr[0]:999}[f.sort];
+ const gi={};(S.P.games||[]).forEach((g,n)=>gi[g.game]=n);
+ const k={edge:o=>-edge(o.x),odds:o=>-o.x.odds,blend:o=>-o.x.C,match:o=>o.x.mr?o.x.mr[0]:999,game:o=>(gi[o.x.game]==null?99:gi[o.x.game])*1000-edge(o.x)}[f.sort];
  return L.sort((a,b)=>k(a)-k(b));
 }
 function bodyRows(){
@@ -80,7 +81,7 @@ function drawBoard(){
  if(!S.P){drawPicks();return}
  const teams=[...new Set(S.P.legs.map(x=>x.team))].sort(),f=S.f;
  const sel=(k,opts)=>`<select data-f=${k}>${opts.map(([v,t])=>`<option value="${esc(v)}" ${f[k]===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
- $('#main').innerHTML=`<div class=filters>${sel('tier',[['all','All tiers'],['high','High'],['medium','Medium'],['board','Board'],['hold','Hold']])}${sel('mk',[['all','All props']].concat(Object.keys(MK).map(k=>[k,MK[k]])))}${sel('team',[['all','All teams']].concat(teams.map(t=>[t,t])))}${sel('sort',[['edge','Sort: edge'],['blend','Sort: blend'],['odds','Sort: odds'],['match','Sort: matchup']])}<input data-f=q placeholder="Search player" value="${esc(f.q)}"></div><div id=bt>${bodyRows()}</div>`;
+ $('#main').innerHTML=`<div class=filters>${sel('tier',[['all','All tiers'],['high','High'],['medium','Medium'],['board','Board'],['hold','Hold']])}${sel('mk',[['all','All props']].concat(Object.keys(MK).map(k=>[k,MK[k]])))}${sel('team',[['all','All teams']].concat(teams.map(t=>[t,t])))}${sel('sort',[['edge','Sort: edge'],['blend','Sort: blend'],['odds','Sort: odds'],['game','Sort: game (kickoff order)'],['match','Sort: matchup']])}<input data-f=q placeholder="Search player" value="${esc(f.q)}"></div><div id=bt>${bodyRows()}</div>`;
 }
 
 function drawRecord(){

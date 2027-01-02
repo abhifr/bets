@@ -68,7 +68,7 @@ function drawPicks(){
 
 function rows(){
  const f=S.f;
- let L=S.P.legs.map((x,i)=>({x,i})).filter(({x})=>(f.tier==='all'||x.tier===f.tier)&&(f.mk==='all'||x.market===f.mk)&&(f.team==='all'||x.team===f.team||x.opp===f.team)&&(!f.q||x.player.toLowerCase().includes(f.q.toLowerCase())));
+ let L=S.P.legs.map((x,i)=>({x,i})).filter(({x})=>(f.tier==='all'||x.tier===f.tier)&&(f.mk==='all'||x.market===f.mk)&&(f.team==='all'||x.team===f.team||x.opp===f.team)&&(!f.game||f.game==='all'||x.game===f.game)&&(!f.q||x.player.toLowerCase().includes(f.q.toLowerCase())));
  const gi={};(S.P.games||[]).forEach((g,n)=>gi[g.game]=n);
  const k={edge:o=>-edge(o.x),odds:o=>-o.x.odds,blend:o=>-o.x.C,match:o=>o.x.mr?o.x.mr[0]:999,game:o=>(gi[o.x.game]==null?99:gi[o.x.game])*1000-edge(o.x)}[f.sort];
  return L.sort((a,b)=>k(a)-k(b));
@@ -81,7 +81,7 @@ function drawBoard(){
  if(!S.P){drawPicks();return}
  const teams=[...new Set(S.P.legs.map(x=>x.team))].sort(),f=S.f;
  const sel=(k,opts)=>`<select data-f=${k}>${opts.map(([v,t])=>`<option value="${esc(v)}" ${f[k]===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
- $('#main').innerHTML=`<div class=filters>${sel('tier',[['all','All tiers'],['high','High'],['medium','Medium'],['board','Board'],['hold','Hold']])}${sel('mk',[['all','All props']].concat(Object.keys(MK).map(k=>[k,MK[k]])))}${sel('team',[['all','All teams']].concat(teams.map(t=>[t,t])))}${sel('sort',[['edge','Sort: edge'],['blend','Sort: blend'],['odds','Sort: odds'],['game','Sort: game (kickoff order)'],['match','Sort: matchup']])}<input data-f=q placeholder="Search player" value="${esc(f.q)}"></div><div id=bt>${bodyRows()}</div>`;
+ $('#main').innerHTML=`<div class=filters>${sel('tier',[['all','All tiers'],['high','High'],['medium','Medium'],['board','Board'],['hold','Hold']])}${sel('mk',[['all','All props']].concat(Object.keys(MK).map(k=>[k,MK[k]])))}${sel('team',[['all','All teams']].concat(teams.map(t=>[t,t])))}${sel('sort',[['edge','Sort: edge'],['blend','Sort: blend'],['odds','Sort: odds'],['game','Sort: game (kickoff order)'],['match','Sort: matchup']])}<input data-f=q placeholder="Search player" value="${esc(f.q)}"></div><div class=gchips style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px">${[['all','All games']].concat((S.P.games||[]).map(g=>[g.game,g.game.replace('@',' @ ')])).map(([v,t])=>`<button class=xs data-gc="${esc(v)}" style="padding:5px 10px;font-size:12.5px;${(f.game||'all')===v?'background:var(--acc2);color:#04130c;border-color:var(--acc2)':''}">${esc(t)}</button>`).join('')}</div><div id=bt>${bodyRows()}</div>`;
 }
 
 function drawRecord(){
@@ -146,7 +146,8 @@ async function loadWeek(id){
  draw();
 }
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-k],[data-add],[data-rm],[data-clr]');if(!t)return;
+ const t=e.target.closest('[data-k],[data-add],[data-rm],[data-clr],[data-gc]');if(!t)return;
+ if(t.dataset.gc!=null){S.f.game=t.dataset.gc;drawBoard();return}
  if(t.dataset.k){S.tab=t.dataset.k;history.replaceState(null,'','#'+S.tab);draw();scrollTo(0,0);return}
  if(t.dataset.add!=null){const i=+t.dataset.add;S.slip.has(i)?S.slip.delete(i):S.slip.add(i);if(S.tab==='board'){$('#bt').innerHTML=bodyRows()}else if(S.tab==='td'){drawTD()}else drawPicks();drawSlip();return}
  if(t.dataset.rm!=null){S.slip.delete(+t.dataset.rm);S.tab==='board'?$('#bt').innerHTML=bodyRows():S.tab==='td'?drawTD():drawPicks();drawSlip();return}

@@ -3,8 +3,8 @@
   {
    "id": "2026-w17",
    "label": "Week 17",
-   "status": "partial",
-   "note": "Week 17 posts game by game. The Thursday night game (Ravens at Bengals) is up: no official plays cleared, and the anytime TD board is on the TD tab. The other games post once Sam\u2019s board has current lines and injury statuses are confirmed; inactives come out about 90 minutes before each kickoff.",
+   "status": "valid",
+   "note": "Week 17 is posted for the whole slate (12 official plays, all Medium). Anyone listed questionable is on the Board until inactives, about 90 minutes before each kickoff. The Thursday game is unchanged.",
    "games": [
     {
      "away": "BAL",
@@ -13,79 +13,94 @@
      "posted": true
     },
     {
-     "away": "WSH",
+     "away": "WAS",
      "home": "JAX",
-     "kick": "2027-01-02T21:30:00Z"
+     "kick": "2027-01-02T21:30:00Z",
+     "posted": true
     },
     {
      "away": "KC",
      "home": "LAC",
-     "kick": "2027-01-03T01:00:00Z"
+     "kick": "2027-01-03T01:00:00Z",
+     "posted": true
     },
     {
      "away": "NO",
      "home": "ATL",
-     "kick": "2027-01-03T18:00:00Z"
+     "kick": "2027-01-03T18:00:00Z",
+     "posted": true
     },
     {
      "away": "IND",
      "home": "CLE",
-     "kick": "2027-01-03T18:00:00Z"
+     "kick": "2027-01-03T18:00:00Z",
+     "posted": true
     },
     {
      "away": "NYG",
      "home": "DAL",
-     "kick": "2027-01-03T18:00:00Z"
+     "kick": "2027-01-03T18:00:00Z",
+     "posted": true
     },
     {
      "away": "PIT",
      "home": "TEN",
-     "kick": "2027-01-03T18:00:00Z"
+     "kick": "2027-01-03T18:00:00Z",
+     "posted": true
     },
     {
      "away": "BUF",
      "home": "MIA",
-     "kick": "2027-01-03T18:00:00Z"
+     "kick": "2027-01-03T18:00:00Z",
+     "posted": true
     },
     {
      "away": "MIN",
      "home": "NYJ",
-     "kick": "2027-01-03T18:00:00Z"
+     "kick": "2027-01-03T18:00:00Z",
+     "posted": true
     },
     {
-     "away": "LAR",
+     "away": "LA",
      "home": "TB",
-     "kick": "2027-01-03T18:00:00Z"
+     "kick": "2027-01-03T18:00:00Z",
+     "posted": true
     },
     {
      "away": "SEA",
      "home": "CAR",
-     "kick": "2027-01-03T18:00:00Z"
+     "kick": "2027-01-03T18:00:00Z",
+     "posted": true
     },
     {
      "away": "LV",
      "home": "ARI",
-     "kick": "2027-01-03T21:05:00Z"
+     "kick": "2027-01-03T21:05:00Z",
+     "posted": true
     },
     {
      "away": "DET",
      "home": "CHI",
-     "kick": "2027-01-03T21:25:00Z"
+     "kick": "2027-01-03T21:25:00Z",
+     "posted": true
     },
     {
      "away": "PHI",
      "home": "SF",
-     "kick": "2027-01-03T21:25:00Z"
+     "kick": "2027-01-03T21:25:00Z",
+     "posted": true
     },
     {
      "away": "DEN",
      "home": "NE",
-     "kick": "2027-01-04T01:20:00Z"
+     "kick": "2027-01-04T01:20:00Z",
+     "posted": true
     },
     {
      "away": "HOU",
      "home": "GB",
-     "kick": "2027-01-05T01:15:00Z"
+     "kick": "2027-01-05T01:15:00Z",
+     "posted": true
     }
    ]
   }

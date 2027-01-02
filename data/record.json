@@ -1,6 +1,98 @@
 {
  "entries": [
   {
+   "date": "2027-01-01",
+   "sport": "NBA",
+   "card": "Jan 1 NBA (frozen 2:22 PM card, 12 official plays at published prices)",
+   "counts": true,
+   "groups": [
+    {
+     "cat": "nba",
+     "name": "High and Medium",
+     "w": 8,
+     "l": 4,
+     "v": 0,
+     "tiers": {
+      "high": [
+       2,
+       2
+      ],
+      "medium": [
+       6,
+       2
+      ]
+     },
+     "legs": [
+      "High: Victor Wembanyama o11.5 reb (-115): 10 L",
+      "High: Immanuel Quickley o17.5 pts (-110): 19 W",
+      "High: Isaiah Joe o2.5 ast (-147): 6 W",
+      "High: Jalen Suggs o4.5 reb (+108): 4 L",
+      "Medium: Joel Embiid o3.5 ast (+115): 1 L",
+      "Medium: Daniss Jenkins o1.5 3PM (-150): 5 W",
+      "Medium: Svi Mykhailiuk o8.5 pts (-108): 14 W",
+      "Medium: Kel'el Ware o9.5 reb (-135): 11 W",
+      "Medium: Tari Eason o7.5 pts (-155): 15 W",
+      "Medium: Keyonte George o20.5 pts (+120): 14 L",
+      "Medium: Trae Young o7.5 ast (-120): 8 W",
+      "Medium: Kel'el Ware o15.5 pts (-120): 17 W"
+     ],
+     "units": 2.23,
+     "uplays": 12,
+     "tu": {
+      "high": [
+       -0.41,
+       4
+      ],
+      "medium": [
+       2.65,
+       8
+      ]
+     }
+    },
+    {
+     "cat": "nba",
+     "name": "Board picks flagged official (not counted)",
+     "w": 2,
+     "l": 3,
+     "v": 0,
+     "counts": false,
+     "legs": [
+      "Board: Amen Thompson u8.5 reb (-138): 8 W",
+      "Board: Santi Aldama u3.5 ast (-200): 5 L",
+      "Board: Bilal Coulibaly u8.5 pts (-129): 16 L",
+      "Board: Jordan Walsh o5.5 pts (+117): 12 W",
+      "Board: Keyonte George o19.5 pts (+115): 14 L"
+     ]
+    },
+    {
+     "cat": "nba",
+     "name": "Lotto singles (not counted)",
+     "w": 2,
+     "l": 12,
+     "v": 0,
+     "counts": false,
+     "legs": [
+      "Isaiah Joe o5.5 ast (+800): 6 W",
+      "Brice Sensabaugh o7.5 reb (+1000): 6 L",
+      "Victor Wembanyama o16.5 reb (+700): 10 L",
+      "Tyler Herro o6.5 reb (+500): 4 L",
+      "Anthony Black o7.5 reb (+900): 6 L",
+      "Kevin Huerter o15.5 pts (+550): 14 L",
+      "Daniss Jenkins o4.5 3PM (+1200): 5 W",
+      "Joel Embiid o6.5 ast (+860): 1 L",
+      "Victor Wembanyama o39.5 pts (+600): 24 L",
+      "LeBron James o3.5 3PM (+870): 1 L",
+      "Keyonte George o29.5 pts (+800): 14 L",
+      "Trae Young o12.5 ast (+1060): 8 L",
+      "Svi Mykhailiuk o4.5 3PM (+950): 4 L",
+      "Cam Thomas o5.5 ast (+1000): 3 L"
+     ]
+    }
+   ],
+   "note": "Graded Jan 2 from box scores for the six games (SAS 19 over WAS, TOR 35 over LAC, DET 15 over ORL, PHI 12 over MIL, DAL 10 over HOU, BOS 14 over UTA) taken from a sports-data feed, not ESPN. No voids. Closing-line value: average +1.3 points of implied probability over the 12 plays, better than the close on 6, worse on 3, unchanged on 3 (the three Fanatics prices were never confirmed). Lotto singles 2-12, +8.0u at flat 1u. The rest of the 994-leg board was not re-graded in this pass.",
+   "lesson": "Counted card 8-4: High 2-2 (Wembanyama reb 10 in 28 minutes in a 19-point win, Suggs reb 4 in 24 minutes), Medium 6-2 (Embiid 1 assist with Jaylen Brown back and scoring 30, George 14 on a Fanatics price). Blend probability averaged 66.7% on the counted plays against a 66.7% hit rate, so one day shows no miscalibration, but two High misses were minutes cuts in lopsided games. Trae Young assists (7.5, after the Davis trade) hit with 8. Sam-only, data-only and 60/40 all picked winners at similar rates on 12 plays; that is too small to rank them."
+  },
+  {
    "date": "2026-12-31",
    "sport": "NBA",
    "card": "Dec 31 NBA (full-data card, 1:15 PM refresh)",
